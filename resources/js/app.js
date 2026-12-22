@@ -1,0 +1,19 @@
+import './bootstrap';
+
+import Alpine from 'alpinejs';
+import Chart from 'chart.js/auto';
+import {
+    createIcons, LayoutDashboard, Users, Settings, ShoppingBasket, Truck,
+    Wallet, TrendingUp, CircleDollarSign, Package, HandCoins, ReceiptText, Leaf,
+} from 'lucide';
+
+window.Alpine = Alpine;
+window.Chart = Chart;
+
+Alpine.start();
+createIcons({
+    icons: {
+        LayoutDashboard, Users, Settings, ShoppingBasket, Truck, Wallet,
+        TrendingUp, CircleDollarSign, Package, HandCoins, ReceiptText, Leaf,
+    },
+});
