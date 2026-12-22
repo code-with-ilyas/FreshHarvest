@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
             RolePermissionSeeder::class,
             SettingsSeeder::class,
             SuperAdminSeeder::class,
+            ExpenseCategorySeeder::class,
         ]);
 
         if (filter_var(env('SEED_DEMO', false), FILTER_VALIDATE_BOOLEAN)
