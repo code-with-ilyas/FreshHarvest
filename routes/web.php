@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\InventoryController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\PurchaseController;
 use App\Http\Controllers\Admin\SupplierController;
+use App\Http\Controllers\Admin\WastageController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\DashboardController;
@@ -74,6 +76,19 @@ Route::middleware('auth')->group(function () {
         Route::get('/purchases/{purchase}', [PurchaseController::class, 'show'])->middleware('can:purchases.view')->name('purchases.show');
         Route::get('/purchases/{purchase}/print', [PurchaseController::class, 'print'])->middleware('can:purchases.view')->name('purchases.print');
         Route::post('/purchases/{purchase}/returns', [PurchaseController::class, 'storeReturn'])->middleware('can:purchases.update')->name('purchases.returns.store');
+
+        // Phase 5: Inventory, Batches, Wastage
+        Route::get('/inventory', [InventoryController::class, 'index'])->middleware('can:inventory.view')->name('inventory.index');
+        Route::get('/inventory/batches', [InventoryController::class, 'batches'])->middleware('can:inventory.view')->name('inventory.batches');
+        Route::get('/inventory/movements', [InventoryController::class, 'movements'])->middleware('can:inventory.view')->name('inventory.movements');
+        Route::get('/inventory/adjust', [InventoryController::class, 'adjustForm'])->middleware('can:inventory.update')->name('inventory.adjust');
+        Route::post('/inventory/adjust', [InventoryController::class, 'storeAdjustment'])->middleware('can:inventory.update')->name('inventory.adjust.store');
+        Route::post('/inventory/count', [InventoryController::class, 'storeCount'])->middleware('can:inventory.update')->name('inventory.count.store');
+        Route::get('/inventory/products/{product}/ledger', [InventoryController::class, 'ledger'])->middleware('can:inventory.view')->name('inventory.ledger');
+
+        Route::get('/wastage', [WastageController::class, 'index'])->middleware('can:wastage.view')->name('wastage.index');
+        Route::get('/wastage/create', [WastageController::class, 'create'])->middleware('can:wastage.create')->name('wastage.create');
+        Route::post('/wastage', [WastageController::class, 'store'])->middleware('can:wastage.create')->name('wastage.store');
 
         Route::get('/users', [UserController::class, 'index'])
             ->middleware('can:users.view')
