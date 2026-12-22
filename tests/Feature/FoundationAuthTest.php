@@ -18,12 +18,13 @@ test('guests are redirected from the dashboard to login', function () {
     $this->get('/dashboard')->assertRedirect('/login');
 });
 
-test('root sends guests to login and staff to the dashboard', function () {
-    $this->get('/')->assertRedirect('/login');
+test('root is the public home page for guests and staff', function () {
+    $this->get('/')->assertOk()->assertSee('Staff Login');
 
     $this->actingAs(foundationUser('Cashier'))
         ->get('/')
-        ->assertRedirect('/dashboard');
+        ->assertOk()
+        ->assertSee('Dashboard');
 });
 
 test('public registration is closed', function () {

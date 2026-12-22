@@ -1,0 +1,46 @@
+<?php
+
+use App\Models\Setting;
+use App\Models\User;
+use Database\Seeders\RolePermissionSeeder;
+
+test('guest sees premium home page with brand and features', function () {
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('FreshHarvest')
+        ->assertSee('Freshness Meets')
+        ->assertSee('Staff Login')
+        ->assertSee('FIFO Batch Inventory')
+        ->assertSee('Wastage Control')
+        ->assertDontSee('Open Dashboard');
+});
+
+test('home page uses shop name and tagline from settings', function () {
+    Setting::set('shop_name', 'Al-Noor Fruits');
+    Setting::set('shop_tagline', 'Fresh Daily, Honest Prices');
+
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('Al-Noor Fruits')
+        ->assertSee('Fresh Daily, Honest Prices');
+});
+
+test('authenticated user sees dashboard link on home page', function () {
+    $this->seed(RolePermissionSeeder::class);
+    $user = User::factory()->create(['is_active' => true]);
+    $user->syncRoles(['Cashier']);
+
+    $this->actingAs($user)
+        ->get('/')
+        ->assertOk()
+        ->assertSee('Dashboard')
+        ->assertDontSee('Staff Login');
+});
+
+test('login page loads with redesigned form', function () {
+    $this->get('/login')
+        ->assertOk()
+        ->assertSee('Staff Sign In')
+        ->assertSee('Remember me')
+        ->assertSee('Forgot your password?');
+});
