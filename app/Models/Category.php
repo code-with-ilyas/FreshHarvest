@@ -26,6 +26,11 @@ class Category extends Model
         ];
     }
 
+    public function imageUrl(): ?string
+    {
+        return \App\Support\PublicImage::url($this->image);
+    }
+
     public function products()
     {
         return $this->hasMany(Product::class);

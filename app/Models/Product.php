@@ -16,6 +16,7 @@ class Product extends Model
         'barcode',
         'image',
         'unit',
+        'unit_conversion_factor',
         'purchase_price',
         'selling_price',
         'wholesale_price',
@@ -36,10 +37,49 @@ class Product extends Model
             'current_stock' => 'decimal:3',
             'minimum_stock' => 'decimal:3',
             'is_active' => 'boolean',
+            'unit_conversion_factor' => 'decimal:4',
         ];
     }
 
     public const UNITS = ['kg', 'g', 'piece', 'dozen', 'box', 'crate'];
+
+    public const UNIT_LABELS = [
+        'kg' => 'Kilogram (KG)', 'g' => 'Gram (G)', 'piece' => 'Piece',
+        'dozen' => 'Dozen', 'box' => 'Box', 'crate' => 'Crate',
+    ];
+
+    /** Base unit each selling unit converts into. */
+    public const BASE_UNITS = [
+        'kg' => 'kg', 'g' => 'kg', 'piece' => 'piece',
+        'dozen' => 'piece', 'box' => 'kg', 'crate' => 'kg',
+    ];
+
+    public function unitLabel(): string
+    {
+        return self::UNIT_LABELS[$this->unit] ?? strtoupper((string) $this->unit);
+    }
+
+    public function baseUnit(): string
+    {
+        return self::BASE_UNITS[$this->unit] ?? (string) $this->unit;
+    }
+
+    /** Convert a quantity in selling units to base units (fractional-safe). */
+    public function toBaseQuantity(float|string $quantity): float
+    {
+        return round((float) $quantity * (float) ($this->unit_conversion_factor ?: 1), 3);
+    }
+
+    public function imageUrl(): ?string
+    {
+        return \App\Support\PublicImage::url($this->image);
+    }
+
+    public function isLowStock(): bool
+    {
+        return (float) $this->minimum_stock > 0
+            && (float) $this->current_stock <= (float) $this->minimum_stock;
+    }
 
     public function category()
     {
