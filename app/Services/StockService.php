@@ -146,6 +146,72 @@ class StockService
         });
     }
 
+    /**
+     * Sell stock FIFO (Phase 6 POS). Caller must hold product lock inside
+     * a transaction. Returns allocations with exact COGS per batch.
+     *
+     * @return array<int, array{batch: ?PurchaseBatch, quantity: float, unit_cost: float, cogs: float}>
+     */
+    public function sell(Product $product, float $quantity, int $saleId, string $invoiceNo, int $userId): array
+    {
+        $quantity = round($quantity, 3);
+        $allocations = $this->planStockOut($product, $quantity, null);
+        $balance = (float) $product->current_stock;
+        $result = [];
+
+        foreach ($allocations as $allocation) {
+            $batch = $allocation['batch'];
+            $qty = $allocation['quantity'];
+            $unitCost = $batch ? (float) $batch->unit_cost : $this->fallbackUnitCost($product);
+            if ($batch) {
+                $batch->update(['quantity_remaining' => round((float) $batch->quantity_remaining - $qty, 3)]);
+            }
+            $balance = round($balance - $qty, 3);
+            StockMovement::create([
+                'product_id' => $product->id,
+                'purchase_batch_id' => $batch?->id,
+                'type' => 'sale',
+                'quantity' => -$qty,
+                'balance_after' => $balance,
+                'unit_cost' => $unitCost,
+                'reference_type' => \App\Models\Sale::class,
+                'reference_id' => $saleId,
+                'movement_date' => now(),
+                'notes' => 'Sale '.$invoiceNo,
+                'created_by' => $userId,
+            ]);
+            $result[] = ['batch' => $batch, 'quantity' => $qty, 'unit_cost' => $unitCost,
+                'cogs' => round($qty * $unitCost, 2)];
+        }
+        $product->update(['current_stock' => $balance]);
+
+        return $result;
+    }
+
+    /** Return sold stock to its original batch (Phase 6 sale return). */
+    public function returnSaleStock(Product $product, ?PurchaseBatch $batch, float $quantity, float $unitCost, int $saleId, string $invoiceNo, int $userId): void
+    {
+        if ($batch) {
+            $batch = PurchaseBatch::whereKey($batch->id)->lockForUpdate()->first();
+            $batch?->update(['quantity_remaining' => round((float) $batch->quantity_remaining + $quantity, 3)]);
+        }
+        $balance = round((float) $product->current_stock + $quantity, 3);
+        $product->update(['current_stock' => $balance]);
+        StockMovement::create([
+            'product_id' => $product->id,
+            'purchase_batch_id' => $batch?->id,
+            'type' => 'sale_return',
+            'quantity' => $quantity,
+            'balance_after' => $balance,
+            'unit_cost' => $unitCost,
+            'reference_type' => \App\Models\Sale::class,
+            'reference_id' => $saleId,
+            'movement_date' => now(),
+            'notes' => 'Sale return '.$invoiceNo,
+            'created_by' => $userId,
+        ]);
+    }
+
     /** Stock value at remaining FIFO batch landed cost, per product. */
     public static function stockValueFor(Product $product): float
     {

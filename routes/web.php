@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\InventoryController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\PurchaseController;
+use App\Http\Controllers\Admin\SalesController;
 use App\Http\Controllers\Admin\SupplierController;
 use App\Http\Controllers\Admin\WastageController;
 use App\Http\Controllers\Admin\SettingsController;
@@ -78,6 +79,16 @@ Route::middleware('auth')->group(function () {
         Route::post('/purchases/{purchase}/returns', [PurchaseController::class, 'storeReturn'])->middleware('can:purchases.update')->name('purchases.returns.store');
 
         // Phase 5: Inventory, Batches, Wastage
+
+        Route::get('/pos', [SalesController::class, 'pos'])->middleware('can:sales.create')->name('pos.index');
+        Route::post('/pos/sales', [SalesController::class, 'store'])->middleware('can:sales.create')->name('pos.store');
+        Route::get('/pos/barcode/{code}', [SalesController::class, 'barcode'])->middleware('can:sales.create')->name('pos.barcode');
+        Route::post('/pos/customers', [SalesController::class, 'quickCustomer'])->middleware('can:sales.create')->name('pos.customers.store');
+        Route::get('/sales', [SalesController::class, 'index'])->middleware('can:sales.view')->name('sales.index');
+        Route::get('/sales/{sale}', [SalesController::class, 'show'])->middleware('can:sales.view')->name('sales.show');
+        Route::get('/sales/{sale}/print', [SalesController::class, 'print'])->middleware('can:sales.view')->name('sales.print');
+        Route::post('/sales/{sale}/returns', [SalesController::class, 'storeReturn'])->middleware('can:sales.update')->name('sales.returns.store');
+
         Route::get('/inventory', [InventoryController::class, 'index'])->middleware('can:inventory.view')->name('inventory.index');
         Route::get('/inventory/batches', [InventoryController::class, 'batches'])->middleware('can:inventory.view')->name('inventory.batches');
         Route::get('/inventory/movements', [InventoryController::class, 'movements'])->middleware('can:inventory.view')->name('inventory.movements');
