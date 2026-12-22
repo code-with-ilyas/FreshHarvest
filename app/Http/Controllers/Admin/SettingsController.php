@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
+use App\Support\ActivityLogger;
 use App\Support\PublicImage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -68,6 +69,8 @@ class SettingsController extends Controller
             PublicImage::delete(Setting::get('shop_logo'));
             Setting::set('shop_logo', '');
         }
+
+        ActivityLogger::log('settings.updated', 'Shop settings updated.');
 
         return redirect()
             ->route('admin.settings.edit')

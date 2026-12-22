@@ -4,6 +4,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Attendance;
 use App\Models\Employee;
 use App\Models\SalaryPayment;
+use App\Support\ActivityLogger;
 use App\Support\PublicImage;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -109,6 +110,7 @@ class EmployeeController extends Controller
             'net_paid'=>$data['amount'],'payment_date'=>$data['payment_date'],
             'method'=>$data['method'],'notes'=>$data['notes']??null,'created_by'=>$request->user()->id,
         ]);
+        ActivityLogger::log('employee.advance','Advance recorded for '.$employee->name.'.',$employee);
         return back()->with('success','Advance recorded.');
     }
     public function storeSalary(Request $request, Employee $employee): RedirectResponse
@@ -135,6 +137,7 @@ class EmployeeController extends Controller
             'net_paid'=>$net,'payment_date'=>$data['payment_date'],'method'=>$data['method'],
             'notes'=>$data['notes']??null,'created_by'=>$request->user()->id,
         ]);
+        ActivityLogger::log('employee.salary','Salary paid to '.$employee->name.' for '.$data['month'].'.',$employee);
         return back()->with('success','Salary paid: net Rs '.number_format($net,2).' (advance deducted Rs '.number_format($advanceDeducted,2).').');
     }
     private function attendanceSummary(Employee $employee,string $month): array
