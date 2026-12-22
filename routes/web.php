@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\CashbookController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\ExpenseController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\InventoryController;
 use App\Http\Controllers\Admin\ProductController;
@@ -113,6 +115,24 @@ Route::middleware('auth')->group(function () {
         Route::get('/wastage', [WastageController::class, 'index'])->middleware('can:wastage.view')->name('wastage.index');
         Route::get('/wastage/create', [WastageController::class, 'create'])->middleware('can:wastage.create')->name('wastage.create');
         Route::post('/wastage', [WastageController::class, 'store'])->middleware('can:wastage.create')->name('wastage.store');
+
+        // Phase 8: Expenses + Daily Cashbook
+        Route::get('/expenses', [ExpenseController::class, 'index'])->middleware('can:expenses.view')->name('expenses.index');
+        Route::get('/expenses/create', [ExpenseController::class, 'create'])->middleware('can:expenses.create')->name('expenses.create');
+        Route::post('/expenses', [ExpenseController::class, 'store'])->middleware('can:expenses.create')->name('expenses.store');
+        Route::get('/expenses/{expense}/edit', [ExpenseController::class, 'edit'])->middleware('can:expenses.update')->name('expenses.edit');
+        Route::put('/expenses/{expense}', [ExpenseController::class, 'update'])->middleware('can:expenses.update')->name('expenses.update');
+        Route::delete('/expenses/{expense}', [ExpenseController::class, 'destroy'])->middleware('can:expenses.delete')->name('expenses.destroy');
+        Route::get('/expense-categories', [ExpenseController::class, 'categories'])->middleware('can:expenses.view')->name('expense-categories.index');
+        Route::post('/expense-categories', [ExpenseController::class, 'storeCategory'])->middleware('can:expenses.create')->name('expense-categories.store');
+        Route::put('/expense-categories/{category}', [ExpenseController::class, 'updateCategory'])->middleware('can:expenses.update')->name('expense-categories.update');
+        Route::patch('/expense-categories/{category}/toggle-active', [ExpenseController::class, 'toggleCategory'])->middleware('can:expenses.update')->name('expense-categories.toggle-active');
+        Route::delete('/expense-categories/{category}', [ExpenseController::class, 'destroyCategory'])->middleware('can:expenses.delete')->name('expense-categories.destroy');
+
+        Route::get('/cashbook', [CashbookController::class, 'index'])->middleware('can:reports.view')->name('cashbook.index');
+        Route::get('/cashbook/print', [CashbookController::class, 'print'])->middleware('can:reports.view')->name('cashbook.print');
+        Route::post('/cashbook/reconciliation', [CashbookController::class, 'storeReconciliation'])->middleware('can:expenses.update')->name('cashbook.reconciliation.store');
+        Route::post('/cashbook/opening', [CashbookController::class, 'updateOpening'])->middleware('can:expenses.update')->name('cashbook.opening.update');
 
         Route::get('/users', [UserController::class, 'index'])
             ->middleware('can:users.view')
