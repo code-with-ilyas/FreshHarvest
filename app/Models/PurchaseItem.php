@@ -10,6 +10,10 @@ class PurchaseItem extends Model
         'purchase_id',
         'product_id',
         'quantity',
+        'unit',
+        'base_quantity',
+        'returned_quantity',
+        'landed_unit_cost',
         'rate',
         'total',
     ];
@@ -18,6 +22,9 @@ class PurchaseItem extends Model
     {
         return [
             'quantity' => 'decimal:3',
+            'base_quantity' => 'decimal:3',
+            'returned_quantity' => 'decimal:3',
+            'landed_unit_cost' => 'decimal:4',
             'rate' => 'decimal:2',
             'total' => 'decimal:2',
         ];

@@ -36,6 +36,12 @@ class DemoProductSeeder extends Seeder
         ];
 
         foreach ($fruits as [$name, $cat, $unit, $factor, $buy, $sell, $wholesale, $retail, $min]) {
+            // DemoDashboardSeeder may already have created this fruit
+            // (DEMO-* SKU). Never create a second product with the same
+            // name — that was the duplicate-demo-fruits bug.
+            if (Product::whereRaw('LOWER(name) = ?', [strtolower($name)])->exists()) {
+                continue;
+            }
             Product::updateOrCreate(
                 ['sku' => 'FRUIT-'.strtoupper(Str::slug($name))],
                 [
