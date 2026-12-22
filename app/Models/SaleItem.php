@@ -15,6 +15,7 @@ class SaleItem extends Model
         'cost_rate',
         'total',
         'profit',
+        'returned_quantity',
     ];
 
     protected function casts(): array

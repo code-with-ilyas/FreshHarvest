@@ -22,6 +22,8 @@ class Sale extends Model
         'profit_amount',
         'payment_method',
         'status',
+        'returned_amount',
+        'price_type',
         'notes',
         'created_by',
     ];
