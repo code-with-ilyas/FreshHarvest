@@ -37,12 +37,27 @@ class SettingsController extends Controller
             'footer_text' => ['nullable', 'string', 'max:255'],
             'logo' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp,svg', 'max:5120'],
             'remove_logo' => ['nullable', 'boolean'],
+            'tax_enabled' => ['nullable', 'boolean'],
+            'tax_percent' => ['nullable', 'numeric', 'min:0', 'max:100'],
+            'pay_cash' => ['nullable', 'boolean'],
+            'pay_bank' => ['nullable', 'boolean'],
+            'pay_jazzcash' => ['nullable', 'boolean'],
+            'pay_easypaisa' => ['nullable', 'boolean'],
+            'printer_thermal_width' => ['nullable', 'in:58,80'],
+            'backup_keep_days' => ['nullable', 'integer', 'min:1', 'max:90'],
         ]);
 
         foreach (['shop_name', 'shop_tagline', 'shop_phone', 'shop_email', 'shop_address',
             'currency', 'invoice_prefix', 'receipt_footer', 'footer_text'] as $key) {
             Setting::set($key, trim($validated[$key] ?? ''));
         }
+
+        foreach (['tax_enabled','pay_cash','pay_bank','pay_jazzcash','pay_easypaisa'] as $key) {
+            Setting::set($key, $request->boolean($key) ? '1' : '0');
+        }
+        Setting::set('tax_percent', (string) ($validated['tax_percent'] ?? '0'));
+        Setting::set('printer_thermal_width', (string) ($validated['printer_thermal_width'] ?? '80'));
+        Setting::set('backup_keep_days', (string) ($validated['backup_keep_days'] ?? '7'));
 
         if ($request->hasFile('logo')) {
             $oldLogo = Setting::get('shop_logo');
