@@ -4,7 +4,10 @@ use App\Http\Controllers\Admin\CashbookController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ExpenseController;
 use App\Http\Controllers\Admin\CustomerController;
+use App\Http\Controllers\Admin\ActivityLogController;
+use App\Http\Controllers\Admin\BackupController;
 use App\Http\Controllers\Admin\EmployeeController;
+use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\InventoryController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\PurchaseController;
@@ -148,6 +151,16 @@ Route::middleware('auth')->group(function () {
         Route::delete('/employees/{employee}', [EmployeeController::class, 'destroy'])->middleware('can:employees.delete')->name('employees.destroy');
         Route::post('/employees/{employee}/advances', [EmployeeController::class, 'storeAdvance'])->middleware('can:employees.update')->name('employees.advances.store');
         Route::post('/employees/{employee}/salaries', [EmployeeController::class, 'storeSalary'])->middleware('can:employees.update')->name('employees.salaries.store');
+
+        // Phase 10: Reports + backup/restore (Super Admin only)
+        Route::get('/reports', [ReportController::class, 'index'])->middleware('can:reports.view')->name('reports.index');
+        Route::get('/reports/print', [ReportController::class, 'print'])->middleware('can:reports.view')->name('reports.print');
+        Route::get('/reports/export', [ReportController::class, 'export'])->middleware('can:reports.export')->name('reports.export');
+        Route::get('/backup/download', [BackupController::class, 'download'])->middleware('can:settings.update')->name('backup.download');
+        Route::post('/backup/restore', [BackupController::class, 'restore'])->middleware('can:settings.update')->name('backup.restore');
+
+        // Phase 11: Activity log / audit trail
+        Route::get('/activity-log', [ActivityLogController::class, 'index'])->middleware('can:settings.view')->name('activity.index');
 
         Route::get('/users', [UserController::class, 'index'])
             ->middleware('can:users.view')

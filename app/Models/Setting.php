@@ -24,6 +24,14 @@ class Setting extends Model
         'invoice_prefix' => 'INV-',
         'receipt_footer' => 'Thank you for shopping with us!',
         'footer_text' => 'FreshHarvest — Freshness Meets Technology',
+        'tax_enabled' => '0',
+        'tax_percent' => '0',
+        'pay_cash' => '1',
+        'pay_bank' => '1',
+        'pay_jazzcash' => '1',
+        'pay_easypaisa' => '1',
+        'printer_thermal_width' => '80',
+        'backup_keep_days' => '7',
     ];
 
     public static function get(string $key, ?string $default = null): ?string
