@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\DashboardController;
@@ -35,6 +37,23 @@ Route::middleware('auth')->group(function () {
         Route::put('/settings', [SettingsController::class, 'update'])
             ->middleware('can:settings.update')
             ->name('settings.update');
+
+        // Phase 3: Categories + Products (products.* permissions cover both)
+        Route::get('/categories', [CategoryController::class, 'index'])->middleware('can:products.view')->name('categories.index');
+        Route::get('/categories/create', [CategoryController::class, 'create'])->middleware('can:products.create')->name('categories.create');
+        Route::post('/categories', [CategoryController::class, 'store'])->middleware('can:products.create')->name('categories.store');
+        Route::get('/categories/{category}/edit', [CategoryController::class, 'edit'])->middleware('can:products.update')->name('categories.edit');
+        Route::put('/categories/{category}', [CategoryController::class, 'update'])->middleware('can:products.update')->name('categories.update');
+        Route::patch('/categories/{category}/toggle-active', [CategoryController::class, 'toggleActive'])->middleware('can:products.update')->name('categories.toggle-active');
+        Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])->middleware('can:products.delete')->name('categories.destroy');
+
+        Route::get('/products', [ProductController::class, 'index'])->middleware('can:products.view')->name('products.index');
+        Route::get('/products/create', [ProductController::class, 'create'])->middleware('can:products.create')->name('products.create');
+        Route::post('/products', [ProductController::class, 'store'])->middleware('can:products.create')->name('products.store');
+        Route::get('/products/{product}/edit', [ProductController::class, 'edit'])->middleware('can:products.update')->name('products.edit');
+        Route::put('/products/{product}', [ProductController::class, 'update'])->middleware('can:products.update')->name('products.update');
+        Route::patch('/products/{product}/toggle-active', [ProductController::class, 'toggleActive'])->middleware('can:products.update')->name('products.toggle-active');
+        Route::delete('/products/{product}', [ProductController::class, 'destroy'])->middleware('can:products.delete')->name('products.destroy');
 
         Route::get('/users', [UserController::class, 'index'])
             ->middleware('can:users.view')

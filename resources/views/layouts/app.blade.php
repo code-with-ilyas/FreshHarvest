@@ -40,6 +40,20 @@
                         </a>
                     @endcan
 
+
+                    @can('products.view')
+                        <a href="{{ route('admin.categories.index') }}"
+                           class="flex items-center gap-3 px-3 py-2.5 rounded-lg whitespace-nowrap {{ request()->routeIs('admin.categories.*') ? 'bg-brand-600 text-white font-semibold' : 'text-navy-100 hover:bg-white/10' }}">
+                            <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+                            Categories
+                        </a>
+                        <a href="{{ route('admin.products.index') }}"
+                           class="flex items-center gap-3 px-3 py-2.5 rounded-lg whitespace-nowrap {{ request()->routeIs('admin.products.*') ? 'bg-brand-600 text-white font-semibold' : 'text-navy-100 hover:bg-white/10' }}">
+                            <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c1 2 3 3 5 3-1 2-3 3-5 3-2 0-4-1-5-3 2 0 4-1 5-3zm0 6v3m0 0c-4 0-7 3-7 6.5C5 21 8 22 12 22s7-1 7-3.5C19 15 16 12 12 12z"/></svg>
+                            Products
+                        </a>
+                    @endcan
+
                     @can('users.view')
                         <a href="{{ route('admin.users.index') }}"
                            class="flex items-center gap-3 px-3 py-2.5 rounded-lg whitespace-nowrap {{ request()->routeIs('admin.users.*') ? 'bg-brand-600 text-white font-semibold' : 'text-navy-100 hover:bg-white/10' }}">
