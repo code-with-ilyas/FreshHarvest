@@ -13,15 +13,16 @@
 
             <div class="px-6 py-4 border-b border-slate-100">
                 <h3 class="font-bold text-navy-900">Shop Profile</h3>
-                <p class="text-sm text-slate-500">Name, tagline and logo appear in the sidebar, login page, footer and browser title.</p>
+                <p class="text-sm text-slate-500">Set your shop name and logo here yourself — they appear in the sidebar, home page, login page, footer and browser tab icon.</p>
             </div>
 
             <div class="px-6 py-6 space-y-5">
-                <div class="flex items-center gap-4">
-                    <x-freshharvest-mark class="h-16 w-16" />
+                <div class="flex items-center gap-4 rounded-xl bg-navy-900 px-5 py-4 text-white">
+                    <span id="logo-preview-wrap"><x-freshharvest-mark class="h-14 w-14" /></span>
                     <div class="min-w-0">
-                        <p class="font-semibold text-slate-800 truncate">{{ $shop['shop_name'] }}</p>
-                        <p class="text-sm text-slate-500">{{ $logoUrl ? 'Logo is set' : 'No logo yet — the leaf mark is shown' }}</p>
+                        <p id="shop-name-preview" class="font-bold truncate">{{ $shop['shop_name'] }}</p>
+                        <p id="shop-tagline-preview" class="text-sm text-accent-300 truncate">{{ $shop['shop_tagline'] }}</p>
+                        <p class="text-xs text-navy-200">{{ $logoUrl ? 'Logo is set — upload a new one to replace it' : 'No logo yet — the leaf mark is shown' }}</p>
                     </div>
                 </div>
 
@@ -81,7 +82,7 @@
                 </div>
 
                 <div>
-                    <x-input-label for="logo" value="Logo" />
+                    <x-input-label for="logo" value="Shop Logo" />
                     <input id="logo" name="logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"
                            class="mt-1 block w-full text-sm text-slate-600 file:mr-3 file:rounded-md file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-brand-700 hover:file:bg-brand-100">
                     <p class="mt-1 text-xs text-slate-500">PNG, JPG, WEBP or SVG, up to 5 MB. A square logo looks best.</p>
@@ -119,4 +120,21 @@
             </dl>
         </section>
     </div>
+    <script>
+        // Live preview: shop name, tagline and logo update as the client types/picks.
+        const nameInput = document.getElementById('shop_name');
+        const taglineInput = document.getElementById('shop_tagline');
+        nameInput?.addEventListener('input', () => {
+            document.getElementById('shop-name-preview').textContent = nameInput.value.trim() || 'FreshHarvest';
+        });
+        taglineInput?.addEventListener('input', () => {
+            document.getElementById('shop-tagline-preview').textContent = taglineInput.value.trim();
+        });
+        document.getElementById('logo')?.addEventListener('change', function () {
+            const file = this.files && this.files[0];
+            if (!file) return;
+            document.getElementById('logo-preview-wrap').innerHTML =
+                '<img src="' + URL.createObjectURL(file) + '" alt="Logo preview" class="h-14 w-14 rounded-lg object-contain bg-white">';
+        });
+    </script>
 </x-app-layout>

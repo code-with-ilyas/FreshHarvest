@@ -27,7 +27,7 @@
                     <x-freshharvest-mark class="h-11 w-11" />
                     <span class="min-w-0">
                         <span class="block font-bold text-base leading-tight truncate">{{ \App\Models\Setting::shopName() }}</span>
-                        <span class="block text-xs text-accent-300">{{ \App\Models\Setting::tagline() }}</span>
+                        <span class="block text-xs text-accent-300 truncate">{{ \App\Models\Setting::tagline() }}</span>
                     </span>
                 </a>
 
@@ -57,6 +57,15 @@
                     @endcan
                 </nav>
 
+                <a href="{{ route('profile.edit') }}"
+                   class="flex items-center gap-3 px-5 py-3 border-t border-white/10 hover:bg-white/10 {{ request()->routeIs('profile.*') ? 'bg-white/10' : '' }}">
+                    <x-user-avatar :user="auth()->user()" class="h-9 w-9 text-xs" />
+                    <span class="min-w-0 leading-tight">
+                        <span class="block text-sm font-semibold truncate">{{ auth()->user()->name }}</span>
+                        <span class="block text-xs text-navy-200">My Profile</span>
+                    </span>
+                </a>
+
                 <div class="px-5 py-4 border-t border-white/10 text-xs text-navy-200">
                     <p class="truncate">{{ \App\Models\Setting::get('shop_phone') ?: 'Phone not set' }}</p>
                     <p class="mt-0.5">{{ now()->format(config('freshharvest.date_format')) }}</p>
@@ -79,16 +88,21 @@
                         <div class="relative" x-data="{ open: false }">
                             <button type="button" @click="open = !open" @click.outside="open = false"
                                     class="flex items-center gap-2.5 rounded-full pl-1 pr-3 py-1 hover:bg-slate-100">
-                                <span class="h-9 w-9 rounded-full bg-brand-600 text-white flex items-center justify-center font-semibold text-sm">
-                                    {{ collect(explode(' ', auth()->user()->name))->map(fn ($p) => mb_substr($p, 0, 1))->take(2)->implode('') }}
-                                </span>
+                                <x-user-avatar :user="auth()->user()" class="h-9 w-9 text-sm" />
                                 <span class="hidden sm:block text-left leading-tight">
                                     <span class="block text-sm font-semibold text-slate-800 truncate max-w-[10rem]">{{ auth()->user()->name }}</span>
                                     <span class="block text-xs text-slate-500">{{ auth()->user()->getRoleNames()->first() ?? 'Staff' }}</span>
                                 </span>
                                 <svg class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                             </button>
-                            <div x-show="open" x-cloak x-transition class="absolute right-0 mt-2 w-52 rounded-xl bg-white shadow-lg ring-1 ring-slate-200 py-1.5 z-30">
+                            <div x-show="open" x-cloak x-transition class="absolute right-0 mt-2 w-60 rounded-xl bg-white shadow-lg ring-1 ring-slate-200 py-1.5 z-30">
+                                <div class="flex items-center gap-3 px-4 py-3 border-b border-slate-100">
+                                    <x-user-avatar :user="auth()->user()" class="h-10 w-10 text-sm" />
+                                    <span class="min-w-0 leading-tight">
+                                        <span class="block text-sm font-semibold text-slate-800 truncate">{{ auth()->user()->name }}</span>
+                                        <span class="block text-xs text-slate-500 truncate">{{ auth()->user()->email }}</span>
+                                    </span>
+                                </div>
                                 <a href="{{ route('dashboard') }}" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">Home</a>
                                 <a href="{{ route('profile.edit') }}" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">Profile</a>
                                 <form method="POST" action="{{ route('logout') }}">

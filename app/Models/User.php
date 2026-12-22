@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Support\PublicImage;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -24,6 +25,8 @@ class User extends Authenticatable
         'email',
         'password',
         'is_active',
+        'phone',
+        'avatar_path',
     ];
 
     /**
@@ -51,12 +54,27 @@ class User extends Authenticatable
         return $this->hasMany(ActivityLog::class);
     }
 
+    /** Profile photo URL (request-host based), null when no photo. */
+    public function avatarUrl(): ?string
+    {
+        return PublicImage::url($this->avatar_path);
+    }
+
+    /** Two-letter initials shown when the user has no photo. */
+    public function initials(): string
+    {
+        $parts = collect(explode(' ', trim((string) $this->name)))->filter();
+
+        return $parts->take(2)->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->implode('') ?: 'U';
+    }
+
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'is_active' => 'boolean',
+            'last_login_at' => 'datetime',
         ];
     }
 }

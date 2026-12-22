@@ -1,4 +1,4 @@
-<div class="overflow-hidden">
+<div class="overflow-x-auto">
     <table class="w-full text-sm">
         <thead>
             <tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
@@ -14,8 +14,13 @@
             @forelse ($users as $user)
                 <tr class="hover:bg-slate-50">
                     <td class="px-6 py-3.5">
-                        <span class="font-semibold text-slate-800 break-words">{{ $user->name }}</span>
-                        <span class="block md:hidden text-xs text-slate-500 break-all">{{ $user->email }}</span>
+                        <span class="flex items-center gap-3">
+                            <x-user-avatar :user="$user" class="h-9 w-9 text-xs" />
+                            <span class="min-w-0">
+                                <span class="block font-semibold text-slate-800 break-words">{{ $user->name }}</span>
+                                <span class="block md:hidden text-xs text-slate-500 break-all">{{ $user->email }}</span>
+                            </span>
+                        </span>
                     </td>
                     <td class="px-6 py-3.5 hidden md:table-cell text-slate-600 break-all">{{ $user->email }}</td>
                     <td class="px-6 py-3.5">

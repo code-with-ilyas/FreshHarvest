@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Support\PublicImage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -26,15 +27,35 @@ class ProfileController extends Controller
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
-        $request->user()->fill($request->validated());
+        $user = $request->user();
+        $validated = $request->validated();
 
-        if ($request->user()->isDirty('email')) {
-            $request->user()->email_verified_at = null;
+        $user->fill([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'phone' => $validated['phone'] ?? null,
+        ]);
+
+        if ($user->isDirty('email')) {
+            $user->email_verified_at = null;
         }
 
-        $request->user()->save();
+        // Profile photo: first upload, replace and remove all supported.
+        // PublicImage guards the empty Windows temp path case.
+        if ($request->hasFile('photo')) {
+            $oldPhoto = $user->avatar_path;
+            $user->avatar_path = PublicImage::store($request->file('photo'), 'avatars', 'user-'.$user->id, 'photo');
+            PublicImage::delete($oldPhoto);
+        } elseif ($request->boolean('remove_photo')) {
+            PublicImage::delete($user->avatar_path);
+            $user->avatar_path = null;
+        }
 
-        return Redirect::route('profile.edit')->with('status', 'profile-updated');
+        $user->save();
+
+        return Redirect::route('profile.edit')
+            ->with('status', 'profile-updated')
+            ->with('success', 'Profile saved.');
     }
 
     /**
@@ -47,6 +68,7 @@ class ProfileController extends Controller
         ]);
 
         $user = $request->user();
+        PublicImage::delete($user->avatar_path);
 
         Auth::logout();
 
