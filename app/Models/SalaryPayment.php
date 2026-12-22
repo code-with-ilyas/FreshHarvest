@@ -8,6 +8,7 @@ class SalaryPayment extends Model
 {
     protected $fillable = [
         'employee_id',
+        'type',
         'month',
         'basic_salary',
         'advance_amount',
