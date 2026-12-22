@@ -1,6 +1,7 @@
 <?php
 namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
+use App\Support\ActivityLogger;
 use App\Support\DatabaseBackup;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -12,6 +13,7 @@ class BackupController extends Controller
     public function download(): StreamedResponse
     {
         abort_unless(request()->user()?->hasRole('Super Admin'), 403);
+        ActivityLogger::log('backup.downloaded','Database backup downloaded.');
         $json=json_encode(DatabaseBackup::export(),JSON_PRETTY_PRINT);
         return response()->streamDownload(fn()=>print($json),
             'freshharvest-backup-'.now()->format('Ymd-His').'.json',['Content-Type'=>'application/json']);
@@ -34,6 +36,7 @@ class BackupController extends Controller
         file_put_contents($dir.'/safety-'.now()->format('Ymd-His').'.json',json_encode(DatabaseBackup::export()));
         try{ DatabaseBackup::restore($data); }
         catch(\Throwable $e){ return back()->with('error','Restore failed: '.$e->getMessage()); }
+        ActivityLogger::log('backup.restored','Database restored from backup.');
         return back()->with('success','Database restored from backup. A safety backup was saved on the server first.');
     }
 }

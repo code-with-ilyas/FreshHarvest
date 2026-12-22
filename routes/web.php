@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\CashbookController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ExpenseController;
 use App\Http\Controllers\Admin\CustomerController;
+use App\Http\Controllers\Admin\ActivityLogController;
 use App\Http\Controllers\Admin\BackupController;
 use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\Admin\ReportController;
@@ -157,6 +158,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/reports/export', [ReportController::class, 'export'])->middleware('can:reports.export')->name('reports.export');
         Route::get('/backup/download', [BackupController::class, 'download'])->middleware('can:settings.update')->name('backup.download');
         Route::post('/backup/restore', [BackupController::class, 'restore'])->middleware('can:settings.update')->name('backup.restore');
+
+        // Phase 11: Activity log / audit trail
+        Route::get('/activity-log', [ActivityLogController::class, 'index'])->middleware('can:settings.view')->name('activity.index');
 
         Route::get('/users', [UserController::class, 'index'])
             ->middleware('can:users.view')

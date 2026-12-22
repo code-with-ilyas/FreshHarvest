@@ -6,13 +6,12 @@ Spatie Permission, Chart.js, Lucide icons.
 
 ## Status
 
-Phase 1 foundation: authentication (registration closed), roles &
-granular permissions, emerald design shell, shop settings, staff users,
-honest KPI dashboard, and the full database schema (products, purchases,
-FIFO batches, sales, wastage, stock movements, payments, employees,
-activity log). Fruit modules are built phase by phase per the project
-prompt: products → purchases/batches → inventory/FIFO/wastage → POS →
-customers → accounting → employees → reports/settings.
+Complete (Phases 1-11): home + login design, dashboard KPIs/charts,
+categories/products, suppliers/purchases with FIFO landed-cost batches,
+inventory/wastage, POS (decimal KG, split payments, thermal receipt),
+customers/ledger/WhatsApp statement, expenses/daily cashbook,
+employees/attendance/advances/salaries, 16 reports (print + CSV),
+settings (tax, payment methods, printer, backup/restore), activity log.
 
 ## Local setup (Laragon)
 
