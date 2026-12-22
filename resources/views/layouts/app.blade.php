@@ -86,6 +86,14 @@
                         </a>
                     @endcan
 
+                    @can('customers.view')
+                        <a href="{{ route('admin.customers.index') }}"
+                           class="flex items-center gap-3 px-3 py-2.5 rounded-lg whitespace-nowrap {{ request()->routeIs('admin.customers.*') ? 'bg-brand-600 text-white font-semibold' : 'text-navy-100 hover:bg-white/10' }}">
+                            <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 015-3.87M12 12a4 4 0 100-8 4 4 0 000 8zm6-4a3 3 0 11-3-3"/></svg>
+                            Customers
+                        </a>
+                    @endcan
+
                     @can('inventory.view')
                         <a href="{{ route('admin.inventory.index') }}"
                            class="flex items-center gap-3 px-3 py-2.5 rounded-lg whitespace-nowrap {{ request()->routeIs('admin.inventory.*') ? 'bg-brand-600 text-white font-semibold' : 'text-navy-100 hover:bg-white/10' }}">
