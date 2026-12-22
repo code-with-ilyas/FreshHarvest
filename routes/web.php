@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\CashbookController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ExpenseController;
 use App\Http\Controllers\Admin\CustomerController;
+use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\Admin\InventoryController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\PurchaseController;
@@ -133,6 +134,20 @@ Route::middleware('auth')->group(function () {
         Route::get('/cashbook/print', [CashbookController::class, 'print'])->middleware('can:reports.view')->name('cashbook.print');
         Route::post('/cashbook/reconciliation', [CashbookController::class, 'storeReconciliation'])->middleware('can:expenses.update')->name('cashbook.reconciliation.store');
         Route::post('/cashbook/opening', [CashbookController::class, 'updateOpening'])->middleware('can:expenses.update')->name('cashbook.opening.update');
+
+        // Phase 9: Employees, attendance, salaries
+        Route::get('/employees', [EmployeeController::class, 'index'])->middleware('can:employees.view')->name('employees.index');
+        Route::get('/employees/create', [EmployeeController::class, 'create'])->middleware('can:employees.create')->name('employees.create');
+        Route::post('/employees', [EmployeeController::class, 'store'])->middleware('can:employees.create')->name('employees.store');
+        Route::get('/employees/attendance', [EmployeeController::class, 'attendance'])->middleware('can:employees.view')->name('employees.attendance');
+        Route::post('/employees/attendance', [EmployeeController::class, 'storeAttendance'])->middleware('can:employees.update')->name('employees.attendance.store');
+        Route::get('/employees/{employee}', [EmployeeController::class, 'show'])->middleware('can:employees.view')->name('employees.show');
+        Route::get('/employees/{employee}/edit', [EmployeeController::class, 'edit'])->middleware('can:employees.update')->name('employees.edit');
+        Route::put('/employees/{employee}', [EmployeeController::class, 'update'])->middleware('can:employees.update')->name('employees.update');
+        Route::patch('/employees/{employee}/toggle-active', [EmployeeController::class, 'toggleActive'])->middleware('can:employees.update')->name('employees.toggle-active');
+        Route::delete('/employees/{employee}', [EmployeeController::class, 'destroy'])->middleware('can:employees.delete')->name('employees.destroy');
+        Route::post('/employees/{employee}/advances', [EmployeeController::class, 'storeAdvance'])->middleware('can:employees.update')->name('employees.advances.store');
+        Route::post('/employees/{employee}/salaries', [EmployeeController::class, 'storeSalary'])->middleware('can:employees.update')->name('employees.salaries.store');
 
         Route::get('/users', [UserController::class, 'index'])
             ->middleware('can:users.view')
