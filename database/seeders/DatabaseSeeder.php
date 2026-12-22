@@ -6,8 +6,8 @@ use Illuminate\Database\Seeder;
 
 /**
  * Production seed: roles/permissions, default settings, and exactly one
- * Super Admin (from .env). Demo staff accounts are created ONLY when
- * SEED_DEMO=true and the environment is not production.
+ * Super Admin (from .env). Demo staff and sample dashboard records are
+ * created ONLY when SEED_DEMO=true and the environment is not production.
  */
 class DatabaseSeeder extends Seeder
 {
@@ -21,7 +21,10 @@ class DatabaseSeeder extends Seeder
 
         if (filter_var(env('SEED_DEMO', false), FILTER_VALIDATE_BOOLEAN)
             && ! app()->environment('production')) {
-            $this->call(DemoUserSeeder::class);
+            $this->call([
+                DemoUserSeeder::class,
+                DemoDashboardSeeder::class,
+            ]);
         }
     }
 }
