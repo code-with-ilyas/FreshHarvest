@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\InventoryController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\PurchaseController;
@@ -88,6 +89,18 @@ Route::middleware('auth')->group(function () {
         Route::get('/sales/{sale}', [SalesController::class, 'show'])->middleware('can:sales.view')->name('sales.show');
         Route::get('/sales/{sale}/print', [SalesController::class, 'print'])->middleware('can:sales.view')->name('sales.print');
         Route::post('/sales/{sale}/returns', [SalesController::class, 'storeReturn'])->middleware('can:sales.update')->name('sales.returns.store');
+
+        // Phase 7: Customers + Payments
+        Route::get('/customers', [CustomerController::class, 'index'])->middleware('can:customers.view')->name('customers.index');
+        Route::get('/customers/create', [CustomerController::class, 'create'])->middleware('can:customers.create')->name('customers.create');
+        Route::post('/customers', [CustomerController::class, 'store'])->middleware('can:customers.create')->name('customers.store');
+        Route::get('/customers/{customer}', [CustomerController::class, 'show'])->middleware('can:customers.view')->name('customers.show');
+        Route::get('/customers/{customer}/statement', [CustomerController::class, 'statement'])->middleware('can:customers.view')->name('customers.statement');
+        Route::get('/customers/{customer}/edit', [CustomerController::class, 'edit'])->middleware('can:customers.update')->name('customers.edit');
+        Route::put('/customers/{customer}', [CustomerController::class, 'update'])->middleware('can:customers.update')->name('customers.update');
+        Route::patch('/customers/{customer}/toggle-active', [CustomerController::class, 'toggleActive'])->middleware('can:customers.update')->name('customers.toggle-active');
+        Route::delete('/customers/{customer}', [CustomerController::class, 'destroy'])->middleware('can:customers.delete')->name('customers.destroy');
+        Route::post('/customers/{customer}/payments', [CustomerController::class, 'storePayment'])->middleware('can:payments.create')->name('customers.payments.store');
 
         Route::get('/inventory', [InventoryController::class, 'index'])->middleware('can:inventory.view')->name('inventory.index');
         Route::get('/inventory/batches', [InventoryController::class, 'batches'])->middleware('can:inventory.view')->name('inventory.batches');
