@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\PurchaseController;
+use App\Http\Controllers\Admin\SupplierController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\DashboardController;
@@ -54,6 +56,24 @@ Route::middleware('auth')->group(function () {
         Route::put('/products/{product}', [ProductController::class, 'update'])->middleware('can:products.update')->name('products.update');
         Route::patch('/products/{product}/toggle-active', [ProductController::class, 'toggleActive'])->middleware('can:products.update')->name('products.toggle-active');
         Route::delete('/products/{product}', [ProductController::class, 'destroy'])->middleware('can:products.delete')->name('products.destroy');
+
+        // Phase 4: Suppliers + Purchases
+        Route::get('/suppliers', [SupplierController::class, 'index'])->middleware('can:suppliers.view')->name('suppliers.index');
+        Route::get('/suppliers/create', [SupplierController::class, 'create'])->middleware('can:suppliers.create')->name('suppliers.create');
+        Route::post('/suppliers', [SupplierController::class, 'store'])->middleware('can:suppliers.create')->name('suppliers.store');
+        Route::get('/suppliers/{supplier}', [SupplierController::class, 'show'])->middleware('can:suppliers.view')->name('suppliers.show');
+        Route::get('/suppliers/{supplier}/edit', [SupplierController::class, 'edit'])->middleware('can:suppliers.update')->name('suppliers.edit');
+        Route::put('/suppliers/{supplier}', [SupplierController::class, 'update'])->middleware('can:suppliers.update')->name('suppliers.update');
+        Route::patch('/suppliers/{supplier}/toggle-active', [SupplierController::class, 'toggleActive'])->middleware('can:suppliers.update')->name('suppliers.toggle-active');
+        Route::delete('/suppliers/{supplier}', [SupplierController::class, 'destroy'])->middleware('can:suppliers.delete')->name('suppliers.destroy');
+        Route::post('/suppliers/{supplier}/payments', [SupplierController::class, 'storePayment'])->middleware('can:suppliers.update')->name('suppliers.payments.store');
+
+        Route::get('/purchases', [PurchaseController::class, 'index'])->middleware('can:purchases.view')->name('purchases.index');
+        Route::get('/purchases/create', [PurchaseController::class, 'create'])->middleware('can:purchases.create')->name('purchases.create');
+        Route::post('/purchases', [PurchaseController::class, 'store'])->middleware('can:purchases.create')->name('purchases.store');
+        Route::get('/purchases/{purchase}', [PurchaseController::class, 'show'])->middleware('can:purchases.view')->name('purchases.show');
+        Route::get('/purchases/{purchase}/print', [PurchaseController::class, 'print'])->middleware('can:purchases.view')->name('purchases.print');
+        Route::post('/purchases/{purchase}/returns', [PurchaseController::class, 'storeReturn'])->middleware('can:purchases.update')->name('purchases.returns.store');
 
         Route::get('/users', [UserController::class, 'index'])
             ->middleware('can:users.view')

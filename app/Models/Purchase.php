@@ -23,6 +23,8 @@ class Purchase extends Model
         'due_amount',
         'status',
         'notes',
+        'payment_method',
+        'returned_amount',
         'created_by',
     ];
 
@@ -38,6 +40,7 @@ class Purchase extends Model
             'total_amount' => 'decimal:2',
             'paid_amount' => 'decimal:2',
             'due_amount' => 'decimal:2',
+            'returned_amount' => 'decimal:2',
         ];
     }
 
@@ -49,6 +52,11 @@ class Purchase extends Model
     public function items()
     {
         return $this->hasMany(PurchaseItem::class);
+    }
+
+    public function batches()
+    {
+        return $this->hasManyThrough(PurchaseBatch::class, PurchaseItem::class, 'purchase_id', 'purchase_item_id');
     }
 
     public function creator()
