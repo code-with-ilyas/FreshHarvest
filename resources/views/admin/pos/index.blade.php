@@ -77,12 +77,12 @@
             <div class="px-4 pt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {{-- Searchable customer select (Walk-in default) --}}
                 <div class="relative min-w-0" @click.outside="customerOpen=false">
-                    <div class="flex gap-1.5">
+                    <div class="flex">
                         <input x-model="customerSearch" @focus="customerOpen=true" @input="customerOpen=true"
                                @keydown.enter.prevent="pickFirstCustomer()" @keydown.escape="customerOpen=false"
                                type="search" placeholder="Walk-in — search customer…"
-                               class="flex-1 min-w-0 rounded-lg border-slate-300 text-sm focus:border-brand-500 focus:ring-brand-500">
-                        <button type="button" @click="showCustomer=true" title="Add customer" class="rounded-lg bg-accent-500 text-navy-950 px-2.5 text-sm font-extrabold whitespace-nowrap hover:bg-accent-400">+ Add</button>
+                               class="flex-1 min-w-0 rounded-l-lg rounded-r-none border-slate-300 text-sm focus:border-brand-500 focus:ring-brand-500">
+                        <button type="button" @click="showCustomer=true" title="Add customer" class="rounded-r-lg bg-accent-500 text-navy-950 px-3 text-sm font-extrabold whitespace-nowrap hover:bg-accent-400 shrink-0">+ Add</button>
                     </div>
                     <div x-show="customerOpen" x-cloak class="absolute left-0 right-0 top-full z-30 mt-1 max-h-56 overflow-y-auto rounded-xl bg-white shadow-xl ring-1 ring-slate-200 py-1">
                         <button type="button" @click="selectCustomer(null)" class="w-full px-3 py-2 text-left text-sm font-semibold hover:bg-brand-50" :class="!customerId ? 'text-brand-800 bg-brand-50' : ''">Walk-in Customer</button>
@@ -100,7 +100,7 @@
                                @keydown.enter.prevent="pickFirstProduct()" @keydown.escape="productOpen=false"
                                type="search" placeholder="Select product — search…"
                                class="flex-1 min-w-0 rounded-lg border-slate-300 text-sm focus:border-brand-500 focus:ring-brand-500">
-                        <button type="button" x-show="cart.length" @click="clearCart()" class="rounded-lg ring-1 ring-red-200 px-2.5 text-xs font-bold text-red-600 hover:bg-red-50 whitespace-nowrap">Clear</button>
+                        <button type="button" @click="clearCart()" title="Clear cart" class="rounded-lg ring-1 ring-red-200 px-2.5 text-xs font-bold text-red-600 hover:bg-red-50 whitespace-nowrap shrink-0 inline-flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.87 12.14A2 2 0 0116.14 21H7.86a2 2 0 01-2-1.86L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16"/></svg>Clear</button>
                     </div>
                     <div x-show="productOpen" x-cloak class="absolute left-0 right-0 top-full z-30 mt-1 max-h-64 overflow-y-auto rounded-xl bg-white shadow-xl ring-1 ring-slate-200 py-1">
                         <template x-for="p in filteredProducts" :key="p.id">
