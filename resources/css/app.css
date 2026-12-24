@@ -19,3 +19,7 @@ main td form{display:inline-block}
 [x-cloak]{display:none!important}
 main td{font-size:.82rem}
 main th{font-size:.66rem}
+
+/* Dry Fruit: simple scroll, scrollbar line show na ho (whole software) */
+html,body,*{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{width:0!important;height:0!important;display:none!important;background:transparent}
