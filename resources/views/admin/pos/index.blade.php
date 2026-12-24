@@ -11,7 +11,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>[x-cloak]{display:none!important} input[type=number]::-webkit-inner-spin-button{opacity:1}</style>
 </head>
-<body class="font-sans antialiased bg-[#F8FAFC] text-[#1E293B]">
+<body class="font-sans antialiased bg-[#FBF6EA] text-[#1E293B]">
 <div x-data="pos()" x-init="init()" class="min-h-screen flex flex-col">
     {{-- Top bar (sidebar hidden on POS only) --}}
     <header class="sticky top-0 z-20 bg-navy-900 text-white">
@@ -32,7 +32,7 @@
             <div class="flex flex-wrap gap-2 mb-3">
                 <div class="relative flex-1 min-w-56">
                     <input x-model="search" @keydown.enter.prevent="barcodeEnter()" type="search"
-                           placeholder="Search fruit, SKU or scan barcode + Enter…"
+                           placeholder="Search dry fruit, SKU or scan barcode + Enter…"
                            class="w-full rounded-xl border-slate-300 pl-4 pr-3 py-3 text-base shadow-sm focus:border-brand-500 focus:ring-brand-500">
                 </div>
                 <div class="flex rounded-xl overflow-hidden ring-1 ring-slate-300 bg-white text-sm font-semibold">
@@ -51,8 +51,8 @@
                     <button type="button" @click="add(p)" :disabled="p.stock<=0"
                             class="text-left rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm overflow-hidden hover:ring-brand-500 hover:shadow transition disabled:opacity-50">
                         <div class="h-24 bg-brand-50 flex items-center justify-center overflow-hidden">
-                            <template x-if="p.image"><img :src="p.image" alt="" class="h-full w-full object-cover"></template>
-                            <template x-if="!p.image"><span class="text-3xl font-extrabold text-brand-300" x-text="p.name.charAt(0)"></span></template>
+                            <template x-if="p.image"><img :src="p.image" alt="" class="h-full w-full object-contain bg-[#FBF3E4]"></template>
+                            <template x-if="!p.image"><img src="{{ asset('images/dry-fruits/badam.svg') }}" alt="" class="h-full w-full object-contain bg-[#FBF3E4]"></template>
                         </div>
                         <div class="p-3">
                             <p class="font-bold text-sm truncate" x-text="p.name"></p>
@@ -62,7 +62,7 @@
                     </button>
                 </template>
             </div>
-            <p x-show="filtered.length===0" class="text-center text-slate-500 py-10">No fruit found.</p>
+            <p x-show="filtered.length===0" class="text-center text-slate-500 py-10">No item found.</p>
         </section>
 
         {{-- Cart --}}
@@ -83,7 +83,7 @@
 
             {{-- At least 10 cart items visible on desktop --}}
             <div class="px-4 py-3 space-y-2 max-h-[26rem] overflow-y-auto">
-                <p x-show="cart.length===0" class="text-sm text-slate-500 text-center py-6">Tap a fruit to add it here.</p>
+                <p x-show="cart.length===0" class="text-sm text-slate-500 text-center py-6">Tap an item to add it here.</p>
                 <template x-for="(item, i) in cart" :key="item.id">
                     <div class="rounded-xl bg-slate-50 ring-1 ring-slate-100 px-3 py-2">
                         <div class="flex items-center gap-2">

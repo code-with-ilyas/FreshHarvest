@@ -14,8 +14,8 @@ class Setting extends Model
     protected $fillable = ['key', 'value'];
 
     public const DEFAULTS = [
-        'shop_name' => 'FreshHarvest',
-        'shop_tagline' => 'Freshness Meets Technology',
+        'shop_name' => 'Dry Fruit Shop',
+        'shop_tagline' => 'Kaju, Pista, Badam — Fresh & Pure',
         'shop_phone' => '',
         'shop_email' => '',
         'shop_address' => '',
@@ -23,7 +23,7 @@ class Setting extends Model
         'currency' => 'PKR',
         'invoice_prefix' => 'INV-',
         'receipt_footer' => 'Thank you for shopping with us!',
-        'footer_text' => 'FreshHarvest — Freshness Meets Technology',
+        'footer_text' => 'Dry Fruit Shop — Kaju, Pista, Badam — Fresh & Pure',
         'tax_enabled' => '0',
         'tax_percent' => '0',
         'pay_cash' => '1',

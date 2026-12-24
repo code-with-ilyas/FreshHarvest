@@ -17,9 +17,9 @@
                     <td class="px-6 py-3.5">
                         <span class="flex items-center gap-3">
                             @if ($product->imageUrl())
-                                <img src="{{ $product->imageUrl() }}" alt="" class="h-10 w-10 rounded-lg object-cover ring-1 ring-slate-200">
+                                <img src="{{ $product->imageUrl() }}" alt="" class="h-10 w-10 rounded-lg object-contain bg-[#FBF3E4] ring-1 ring-slate-200">
                             @else
-                                <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-50 text-brand-700 font-bold ring-1 ring-brand-100">{{ strtoupper(substr($product->name, 0, 1)) }}</span>
+                                <img src="{{ asset('images/dry-fruits/kaju.svg') }}" alt="" class="h-10 w-12 rounded-lg object-contain bg-[#FBF3E4] ring-1 ring-slate-200">
                             @endif
                             <span class="min-w-0">
                                 <span class="block font-semibold text-slate-800">{{ $product->name }}</span>

@@ -26,7 +26,7 @@
             </div>
             <div class="rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm p-5">
                 <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Cash In</p>
-                <p class="mt-1 text-2xl font-bold text-emerald-600">Rs {{ number_format($book['cashIn'], 2) }}</p>
+                <p class="mt-1 text-2xl font-bold text-brand-600">Rs {{ number_format($book['cashIn'], 2) }}</p>
                 <p class="text-xs text-slate-500">Cash sales + customer cash payments</p>
             </div>
             <div class="rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm p-5">
@@ -35,7 +35,7 @@
                 <p class="text-xs text-slate-500">Supplier cash + expenses + refunds</p>
             </div>
             <div class="rounded-2xl bg-brand-600 shadow-sm p-5">
-                <p class="text-xs font-semibold uppercase tracking-wide text-emerald-100">Closing Cash</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-brand-100">Closing Cash</p>
                 <p class="mt-1 text-2xl font-bold text-white">Rs {{ number_format($book['closing'], 2) }}</p>
             </div>
         </div>
@@ -67,17 +67,17 @@
                             <tr class="hover:bg-slate-50">
                                 <td class="px-6 py-3.5 text-slate-800">{{ $entry['label'] }}</td>
                                 <td class="px-6 py-3.5 hidden md:table-cell text-slate-500 whitespace-nowrap">{{ $entry['reference'] ?? '—' }}</td>
-                                <td class="px-6 py-3.5 text-right whitespace-nowrap {{ $entry['in'] > 0 ? 'font-bold text-emerald-600' : 'text-slate-400' }}">{{ $entry['in'] > 0 ? 'Rs '.number_format($entry['in'], 2) : '—' }}</td>
+                                <td class="px-6 py-3.5 text-right whitespace-nowrap {{ $entry['in'] > 0 ? 'font-bold text-brand-600' : 'text-slate-400' }}">{{ $entry['in'] > 0 ? 'Rs '.number_format($entry['in'], 2) : '—' }}</td>
                                 <td class="px-6 py-3.5 text-right whitespace-nowrap {{ $entry['out'] > 0 ? 'font-bold text-red-600' : 'text-slate-400' }}">{{ $entry['out'] > 0 ? 'Rs '.number_format($entry['out'], 2) : '—' }}</td>
                                 <td class="px-6 py-3.5 text-right font-bold text-navy-900 whitespace-nowrap">Rs {{ number_format($entry['balance'], 2) }}</td>
                             </tr>
                         @empty
                             <tr><td colspan="5" class="px-6 py-10 text-center text-slate-500">No cash entries on this date.</td></tr>
                         @endforelse
-                        <tr class="bg-emerald-50">
+                        <tr class="bg-brand-50">
                             <td class="px-6 py-3.5 font-bold text-navy-900">Closing cash</td>
                             <td class="px-6 py-3.5 hidden md:table-cell"></td>
-                            <td class="px-6 py-3.5 text-right font-bold text-emerald-700 whitespace-nowrap">Rs {{ number_format($book['cashIn'], 2) }}</td>
+                            <td class="px-6 py-3.5 text-right font-bold text-brand-700 whitespace-nowrap">Rs {{ number_format($book['cashIn'], 2) }}</td>
                             <td class="px-6 py-3.5 text-right font-bold text-red-600 whitespace-nowrap">Rs {{ number_format($book['cashOut'], 2) }}</td>
                             <td class="px-6 py-3.5 text-right font-bold text-brand-700 whitespace-nowrap">Rs {{ number_format($book['closing'], 2) }}</td>
                         </tr>
@@ -96,10 +96,10 @@
                 <h3 class="font-bold text-navy-900">Cash Reconciliation</h3>
                 <p class="text-xs text-slate-500 mt-0.5">Count the cash in hand and compare with system closing cash.</p>
                 @if ($reconciliation)
-                    <div class="mt-4 rounded-xl {{ abs((float) $reconciliation->difference) < 0.005 ? 'bg-emerald-50 ring-emerald-200' : 'bg-red-50 ring-red-200' }} ring-1 px-4 py-3 text-sm">
+                    <div class="mt-4 rounded-xl {{ abs((float) $reconciliation->difference) < 0.005 ? 'bg-brand-50 ring-brand-200' : 'bg-red-50 ring-red-200' }} ring-1 px-4 py-3 text-sm">
                         <p class="flex justify-between"><span>System closing</span><b>Rs {{ number_format((float) $reconciliation->system_closing, 2) }}</b></p>
                         <p class="flex justify-between"><span>Counted cash</span><b>Rs {{ number_format((float) $reconciliation->counted_cash, 2) }}</b></p>
-                        <p class="flex justify-between font-bold {{ abs((float) $reconciliation->difference) < 0.005 ? 'text-emerald-700' : 'text-red-600' }}">
+                        <p class="flex justify-between font-bold {{ abs((float) $reconciliation->difference) < 0.005 ? 'text-brand-700' : 'text-red-600' }}">
                             <span>{{ abs((float) $reconciliation->difference) < 0.005 ? '✓ Cash matched' : 'Difference' }}</span>
                             <span>Rs {{ number_format((float) $reconciliation->difference, 2) }}</span>
                         </p>

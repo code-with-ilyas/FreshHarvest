@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ \App\Models\Setting::shopName() }} — {{ \App\Models\Setting::tagline() }}</title>
-    <meta name="description" content="{{ \App\Models\Setting::shopName() }} — premium fruit shop management: POS, FIFO batch inventory, wastage, accounting and reports.">
+    <meta name="description" content="{{ \App\Models\Setting::shopName() }} — premium dry fruit shop management: POS, FIFO batch inventory, wastage, accounting and reports.">
     <link rel="icon" href="{{ \App\Models\Setting::logoUrl() ?? asset('favicon.svg') }}">
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800&display=swap" rel="stylesheet" />
@@ -16,22 +16,22 @@
         @keyframes fhFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
     </style>
 </head>
-<body class="font-sans bg-[#F8FAFC] text-[#1E293B] antialiased">
+<body class="font-sans bg-[#FBF6EA] text-[#1E293B] antialiased">
 
 {{-- ================= Top navigation ================= --}}
-<header class="fixed inset-x-0 top-0 z-50 bg-white/85 backdrop-blur-md ring-1 ring-slate-900/5">
+<header class="fixed inset-x-0 top-0 z-50 bg-navy-900/95 backdrop-blur-md ring-1 ring-black/20">
     <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a href="{{ route('home') }}" class="flex items-center gap-3">
             <x-freshharvest-mark class="h-10 w-10" />
             <span class="leading-tight">
-                <span class="block font-extrabold tracking-tight text-navy-900">{{ \App\Models\Setting::shopName() }}</span>
-                <span class="block text-xs font-medium text-brand-600">{{ \App\Models\Setting::tagline() }}</span>
+                <span class="block font-extrabold tracking-tight text-white">{{ \App\Models\Setting::shopName() }}</span>
+                <span class="block text-xs font-medium text-accent-300">{{ \App\Models\Setting::tagline() }}</span>
             </span>
         </a>
-        <nav class="hidden items-center gap-8 text-sm font-semibold text-slate-600 md:flex">
-            <a href="#features" class="transition hover:text-brand-700">Features</a>
-            <a href="#how" class="transition hover:text-brand-700">How It Works</a>
-            <a href="#modules" class="transition hover:text-brand-700">Modules</a>
+        <nav class="hidden items-center gap-8 text-sm font-semibold text-navy-100 md:flex">
+            <a href="#features" class="transition hover:text-accent-300">Features</a>
+            <a href="#how" class="transition hover:text-accent-300">How It Works</a>
+            <a href="#modules" class="transition hover:text-accent-300">Modules</a>
         </nav>
         <div class="flex items-center gap-2">
             @auth
@@ -54,22 +54,19 @@
     <div class="absolute -left-40 bottom-0 h-96 w-96 rounded-full bg-brand-400/20 blur-3xl"></div>
 
     {{-- floating fruit chips --}}
-    <div class="fh-float absolute left-[6%] top-32 hidden rounded-2xl bg-white/10 p-3 ring-1 ring-white/20 backdrop-blur lg:block"><i data-lucide="apple" class="h-8 w-8 text-accent-300"></i></div>
-    <div class="fh-float-slow absolute right-[8%] top-40 hidden rounded-2xl bg-white/10 p-3 ring-1 ring-white/20 backdrop-blur lg:block"><i data-lucide="citrus" class="h-8 w-8 text-amber-300"></i></div>
-    <div class="fh-float absolute bottom-40 left-[12%] hidden rounded-2xl bg-white/10 p-3 ring-1 ring-white/20 backdrop-blur lg:block" style="animation-delay:1.5s"><i data-lucide="grape" class="h-8 w-8 text-fuchsia-300"></i></div>
+    <div class="fh-float absolute left-[6%] top-32 hidden rounded-2xl bg-white/10 p-3 ring-1 ring-white/20 backdrop-blur lg:block"><img src="{{ asset('images/dry-fruits/kaju.svg') }}" alt="" class="h-10 w-12 rounded-lg object-cover"></div>
+    <div class="fh-float-slow absolute right-[8%] top-40 hidden rounded-2xl bg-white/10 p-3 ring-1 ring-white/20 backdrop-blur lg:block"><img src="{{ asset('images/dry-fruits/pista.svg') }}" alt="" class="h-10 w-12 rounded-lg object-cover"></div>
+    <div class="fh-float absolute bottom-40 left-[12%] hidden rounded-2xl bg-white/10 p-3 ring-1 ring-white/20 backdrop-blur lg:block" style="animation-delay:1.5s"><img src="{{ asset('images/dry-fruits/badam.svg') }}" alt="" class="h-10 w-12 rounded-lg object-cover"></div>
 
     <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-4 pb-24 pt-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:pb-32 lg:pt-24">
         <div>
             <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent-300 ring-1 ring-white/20">
-                <i data-lucide="leaf" class="h-3.5 w-3.5"></i> Premium Fruit Shop System
+                <i data-lucide="nut" class="h-3.5 w-3.5"></i> Premium Quality Dry Fruits
             </span>
-            <h1 class="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl">
-                Freshness Meets<br>
-                <span class="bg-gradient-to-r from-accent-300 via-lime-200 to-accent-400 bg-clip-text text-transparent">Technology.</span>
-            </h1>
-            <p class="mt-6 max-w-xl text-lg leading-relaxed text-emerald-50/90">
+            <h1 class="mt-6 whitespace-nowrap font-extrabold leading-tight tracking-tight text-[clamp(1rem,2.1vw,1.95rem)]">Kaju, Pista, Badam <span class="bg-gradient-to-r from-accent-300 via-accent-200 to-accent-400 bg-clip-text text-transparent">— Fresh &amp; Pure</span></h1>
+            <p class="mt-6 max-w-xl text-lg leading-relaxed text-brand-50/90">
                 POS billing by exact weight, FIFO batch stock, wastage control and honest profit —
-                one beautiful system built only for fruit shops.
+                one beautiful system built only for dry fruit shops.
             </p>
             <div class="mt-9 flex flex-wrap items-center gap-3">
                 @auth
@@ -85,7 +82,7 @@
                     Explore Features
                 </a>
             </div>
-            <div class="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm font-semibold text-emerald-50/90">
+            <div class="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm font-semibold text-brand-50/90">
                 <span class="inline-flex items-center gap-2"><i data-lucide="scale" class="h-4 w-4 text-accent-300"></i> Decimal KG billing</span>
                 <span class="inline-flex items-center gap-2"><i data-lucide="layers" class="h-4 w-4 text-accent-300"></i> FIFO batches</span>
                 <span class="inline-flex items-center gap-2"><i data-lucide="printer" class="h-4 w-4 text-accent-300"></i> Thermal receipts</span>
@@ -100,17 +97,17 @@
                     <div class="flex items-center gap-2.5">
                         <x-freshharvest-mark class="h-9 w-9" />
                         <div class="leading-tight">
-                            <p class="text-sm font-extrabold text-navy-900">{{ \App\Models\Setting::shopName() }} POS</p>
+                            <p class="text-sm font-extrabold text-white">{{ \App\Models\Setting::shopName() }} POS</p>
                             <p class="text-xs text-slate-400">Sample screen</p>
                         </div>
                     </div>
                     <span class="rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-700 ring-1 ring-brand-100">Counter Open</span>
                 </div>
                 <div class="mt-5 space-y-2.5">
-                    @foreach ([['apple', 'Apple — Royal Gala', '2.500 KG', 'text-red-500 bg-red-50'], ['citrus', 'Orange — Kinnow', '1.750 KG', 'text-amber-500 bg-amber-50'], ['grape', 'Grapes — Sundarkhani', '0.500 KG', 'text-fuchsia-500 bg-fuchsia-50'], ['banana', 'Banana — Desi', '2 Dozen', 'text-yellow-500 bg-yellow-50']] as [$icon, $name, $qty, $tone])
+                    @foreach ([['kaju', 'Kaju Cashew', '2.500 KG'], ['pista', 'Pista Pistachio', '1.750 KG'], ['badam', 'Badam Almond', '0.500 KG'], ['khajoor', 'Khajoor Dates', '2 KG']] as [$fruit, $name, $qty])
                         <div class="flex items-center justify-between rounded-2xl bg-slate-50 px-4 py-3 ring-1 ring-slate-100 transition hover:bg-brand-50/60">
                             <span class="flex items-center gap-3">
-                                <span class="rounded-xl p-2 {{ $tone }}"><i data-lucide="{{ $icon }}" class="h-5 w-5"></i></span>
+                                <img src="{{ asset('images/dry-fruits/'.$fruit.'.svg') }}" alt="{{ $name }}" class="h-11 w-14 rounded-xl object-cover ring-1 ring-slate-200">
                                 <span class="text-sm font-bold text-slate-700">{{ $name }}</span>
                             </span>
                             <span class="rounded-lg bg-white px-2.5 py-1 text-sm font-extrabold text-brand-700 ring-1 ring-slate-200">{{ $qty }}</span>
@@ -129,23 +126,35 @@
             </div>
         </div>
     </div>
-    <svg class="relative block w-full text-[#F8FAFC]" viewBox="0 0 1440 70" preserveAspectRatio="none" fill="currentColor"><path d="M0,40 C360,90 1080,-10 1440,40 L1440,70 L0,70 Z"/></svg>
+    <svg class="relative block w-full text-[#FBF6EA]" viewBox="0 0 1440 70" preserveAspectRatio="none" fill="currentColor"><path d="M0,40 C360,90 1080,-10 1440,40 L1440,70 L0,70 Z"/></svg>
+</section>
+
+{{-- ================= Fruit gallery ================= --}}
+<section class="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8" aria-label="Dry fruits">
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        @foreach ([['kaju','Kaju Cashew'],['pista','Pista Pistachio'],['badam','Badam Almond'],['akhrot','Akhrot Walnut'],['kishmish','Kishmish Raisin'],['khajoor','Khajoor Dates']] as [$fruit,$label])
+            <figure class="group overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-slate-200/70 transition hover:-translate-y-1 hover:shadow-xl">
+                <img src="{{ asset('images/dry-fruits/'.$fruit.'.svg') }}" alt="{{ $label }}" class="aspect-[4/3] w-full object-contain bg-[#FBF3E4] transition duration-300 group-hover:scale-105" loading="lazy">
+                <figcaption class="px-4 py-3 text-center text-sm font-extrabold text-navy-950">{{ $label }}</figcaption>
+            </figure>
+        @endforeach
+    </div>
 </section>
 
 {{-- ================= Features ================= --}}
 <section id="features" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
     <div class="mx-auto max-w-2xl text-center">
-        <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-600">Everything a fruit shop needs</p>
-        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-navy-950 sm:text-4xl">Built for perishable stock,<br class="hidden sm:block"> priced by weight.</h2>
-        <p class="mt-4 text-slate-500">Fruit is not general store stock. {{ \App\Models\Setting::shopName() }} tracks every batch, every gram and every rupee of wastage.</p>
+        <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-600">Everything a dry fruit shop needs</p>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-navy-950 sm:text-4xl">Built for premium dry fruit stock,<br class="hidden sm:block"> priced by weight.</h2>
+        <p class="mt-4 text-slate-500">Dry fruit is not general store stock. {{ \App\Models\Setting::shopName() }} tracks every batch, every gram and every rupee of wastage.</p>
     </div>
 
     <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         @foreach ([
             ['shopping-basket', 'Fast POS Billing', 'Search, barcode and category grid with exact decimal quantities — 0.250 KG, 1.750 KG — split payments, credit sales and thermal receipts.', 'from-brand-600 to-brand-700'],
-            ['layers', 'FIFO Batch Inventory', 'Every purchase is a batch with its own landed cost. Sales consume the oldest batch first, so stock value and profit stay true.', 'from-emerald-500 to-brand-600'],
-            ['recycle', 'Wastage Control', 'Rotten, damaged and unsold fruit recorded against its batch. Stock drops and the loss hits profit exactly once — never twice.', 'from-lime-500 to-accent-600'],
-            ['wallet', 'Accounting & Cashbook', 'Daily cash in/out, expenses, customer udhar and supplier payables with full ledgers and statements.', 'from-teal-500 to-emerald-600'],
+            ['layers', 'FIFO Batch Inventory', 'Every purchase is a batch with its own landed cost. Sales consume the oldest batch first, so stock value and profit stay true.', 'from-brand-500 to-brand-600'],
+            ['recycle', 'Wastage Control', 'Damaged and unsold dry fruit recorded against its batch. Stock drops and the loss hits profit exactly once — never twice.', 'from-accent-500 to-accent-600'],
+            ['wallet', 'Accounting & Cashbook', 'Daily cash in/out, expenses, customer udhar and supplier payables with full ledgers and statements.', 'from-teal-500 to-brand-600'],
             ['bar-chart-3', 'Reports & Analytics', 'Daily to annual sales, profit & loss, stock valuation, best and slow selling fruits — PDF, Excel and print.', 'from-brand-700 to-navy-800'],
             ['shield-check', 'Roles & Permissions', 'Super Admin, Owner, Manager, Cashier and Stock Manager — each sees only their work, with an activity log.', 'from-navy-700 to-navy-900'],
         ] as [$icon, $title, $text, $gradient])
@@ -199,7 +208,7 @@
         <div class="relative">
             <x-freshharvest-mark class="mx-auto h-14 w-14" />
             <h2 class="mt-6 text-3xl font-extrabold tracking-tight sm:text-4xl">{{ \App\Models\Setting::tagline() }}</h2>
-            <p class="mx-auto mt-3 max-w-xl text-emerald-50/90">Staff accounts are created by the administrator. Sign in to open your shop dashboard.</p>
+            <p class="mx-auto mt-3 max-w-xl text-brand-50/90">Staff accounts are created by the administrator. Sign in to open your shop dashboard.</p>
             @auth
                 <a href="{{ route('dashboard') }}" class="mt-8 inline-flex items-center gap-2 rounded-2xl bg-white px-7 py-3.5 font-bold text-brand-800 shadow-xl transition hover:-translate-y-0.5 hover:shadow-2xl">
                     Open Dashboard <i data-lucide="arrow-right" class="h-5 w-5"></i>
@@ -214,7 +223,7 @@
 </section>
 
 {{-- ================= Footer ================= --}}
-<footer class="bg-navy-950 text-emerald-50/80">
+<footer class="bg-navy-950 text-brand-50/80">
     <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 py-12 sm:px-6 md:flex-row lg:px-8">
         <div class="flex items-center gap-3">
             <x-freshharvest-mark class="h-10 w-10" />
@@ -230,7 +239,7 @@
             @if (\App\Models\Setting::get('shop_phone'))
                 <p class="mt-1">{{ \App\Models\Setting::get('shop_phone') }}</p>
             @endif
-            <p class="mt-2 text-emerald-50/50">{{ \App\Models\Setting::get('footer_text') }}</p>
+            <p class="mt-2 text-brand-50/50">{{ \App\Models\Setting::get('footer_text') }}</p>
         </div>
     </div>
 </footer>

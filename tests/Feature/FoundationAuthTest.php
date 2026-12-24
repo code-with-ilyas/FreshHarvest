@@ -51,8 +51,8 @@ test('super admin can log in and open the dashboard', function () {
 
     $this->get('/dashboard')
         ->assertOk()
-        ->assertSee('FreshHarvest')
-        ->assertSee('Freshness Meets Technology');
+        ->assertSee('Dry Fruit Shop')
+        ->assertSee('Kaju, Pista, Badam — Fresh & Pure');
 });
 
 test('dashboard shows honest zero kpis on a fresh shop', function () {

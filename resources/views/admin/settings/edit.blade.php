@@ -34,7 +34,7 @@
                     </div>
                     <div>
                         <x-input-label for="shop_tagline" value="Tagline" />
-                        <x-text-input id="shop_tagline" name="shop_tagline" type="text" class="mt-1 block w-full" :value="old('shop_tagline', $shop['shop_tagline'])" placeholder="Freshness Meets Technology" />
+                        <x-text-input id="shop_tagline" name="shop_tagline" type="text" class="mt-1 block w-full" :value="old('shop_tagline', $shop['shop_tagline'])" placeholder="Kaju, Pista, Badam — Fresh & Pure" />
                         <x-input-error class="mt-2" :messages="$errors->get('shop_tagline')" />
                     </div>
                     <div>
@@ -177,7 +177,7 @@
         const nameInput = document.getElementById('shop_name');
         const taglineInput = document.getElementById('shop_tagline');
         nameInput?.addEventListener('input', () => {
-            document.getElementById('shop-name-preview').textContent = nameInput.value.trim() || 'FreshHarvest';
+            document.getElementById('shop-name-preview').textContent = nameInput.value.trim() || 'Dry Fruit Shop';
         });
         taglineInput?.addEventListener('input', () => {
             document.getElementById('shop-tagline-preview').textContent = taglineInput.value.trim();

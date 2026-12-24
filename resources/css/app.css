@@ -1,3 +1,10 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Dry Fruit Shop Theme 1: pro single-line text */
+h1,h2,h3,h4,button,[type='submit'],nav a,aside a,th,label{white-space:nowrap}
+h1,h2,h3,h4{overflow:hidden;text-overflow:ellipsis}
+td{white-space:nowrap}
+td p,td span{white-space:nowrap}
+input,select{white-space:nowrap}

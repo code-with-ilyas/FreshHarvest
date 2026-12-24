@@ -41,32 +41,32 @@
                 <div class="relative">
                     <h1 class="text-4xl font-extrabold leading-[1.12] tracking-tight xl:text-5xl">
                         Fresh fruit.<br>Clear billing.<br>
-                        <span class="bg-gradient-to-r from-accent-300 to-lime-200 bg-clip-text text-transparent">Honest stock.</span>
+                        <span class="bg-gradient-to-r from-accent-300 to-accent-200 bg-clip-text text-transparent">Honest stock.</span>
                     </h1>
-                    <p class="mt-5 max-w-md leading-relaxed text-emerald-50/90">
+                    <p class="mt-5 max-w-md leading-relaxed text-brand-50/90">
                         Staff sign-in for the {{ \App\Models\Setting::shopName() }} fruit shop system.
                         Accounts are created by the administrator — there is no public registration.
                     </p>
-                    <ul class="mt-8 space-y-3 text-sm font-semibold text-emerald-50/95">
+                    <ul class="mt-8 space-y-3 text-sm font-semibold text-brand-50/95">
                         <li class="flex items-center gap-3"><span class="rounded-lg bg-white/10 p-1.5 ring-1 ring-white/20"><i data-lucide="scale" class="h-4 w-4 text-accent-300"></i></span> Exact decimal KG billing</li>
                         <li class="flex items-center gap-3"><span class="rounded-lg bg-white/10 p-1.5 ring-1 ring-white/20"><i data-lucide="layers" class="h-4 w-4 text-accent-300"></i></span> FIFO batch inventory</li>
                         <li class="flex items-center gap-3"><span class="rounded-lg bg-white/10 p-1.5 ring-1 ring-white/20"><i data-lucide="shield-check" class="h-4 w-4 text-accent-300"></i></span> Role-based staff access</li>
                     </ul>
                 </div>
 
-                <p class="relative text-sm text-emerald-50/70">
+                <p class="relative text-sm text-brand-50/70">
                     @if (\App\Models\Setting::get('shop_address'))
                         <span class="block">{{ \App\Models\Setting::get('shop_address') }}</span>
                     @endif
                     @if (\App\Models\Setting::get('shop_phone'))
                         <span class="mt-1 block">{{ \App\Models\Setting::get('shop_phone') }}</span>
                     @endif
-                    <span class="mt-2 block text-emerald-50/50">{{ \App\Models\Setting::get('footer_text') }}</span>
+                    <span class="mt-2 block text-brand-50/50">{{ \App\Models\Setting::get('footer_text') }}</span>
                 </p>
             </div>
 
             {{-- Form panel --}}
-            <div class="relative flex flex-1 flex-col justify-center overflow-hidden bg-gradient-to-br from-brand-50 via-[#F8FAFC] to-accent-50 px-4 py-10 sm:px-6">
+            <div class="relative flex flex-1 flex-col justify-center overflow-hidden bg-gradient-to-br from-brand-50 via-[#FBF6EA] to-accent-50 px-4 py-10 sm:px-6">
                 <div class="absolute -right-24 top-0 h-64 w-64 rounded-full bg-brand-200/40 blur-3xl lg:hidden"></div>
                 <div class="relative mx-auto w-full max-w-md">
                     <a href="{{ route('home') }}" class="mb-8 flex items-center justify-center gap-3 lg:hidden">

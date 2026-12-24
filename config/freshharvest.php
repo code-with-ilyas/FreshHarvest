@@ -9,5 +9,5 @@ return [
     'currency_symbol' => 'Rs',
     'date_format' => 'd-m-Y',
     'datetime_format' => 'd-m-Y h:i A',
-    'tagline' => 'Freshness Meets Technology',
+    'tagline' => 'Kaju, Pista, Badam — Fresh & Pure',
 ];

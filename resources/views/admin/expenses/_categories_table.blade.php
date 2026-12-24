@@ -17,14 +17,14 @@
                     </td>
                     <td class="px-6 py-3.5 hidden md:table-cell text-slate-600">{{ $category->expenses_count }}</td>
                     <td class="px-6 py-3.5">
-                        <span class="inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ring-1 whitespace-nowrap {{ $category->is_active ? 'bg-emerald-50 text-emerald-700 ring-emerald-200' : 'bg-slate-100 text-slate-500 ring-slate-200' }}">{{ $category->is_active ? 'Active' : 'Inactive' }}</span>
+                        <span class="inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ring-1 whitespace-nowrap {{ $category->is_active ? 'bg-brand-50 text-brand-700 ring-brand-200' : 'bg-slate-100 text-slate-500 ring-slate-200' }}">{{ $category->is_active ? 'Active' : 'Inactive' }}</span>
                     </td>
                     <td class="px-6 py-3.5 whitespace-nowrap text-right">
                         <div class="inline-flex items-center gap-1.5 flex-nowrap">
                             @can('expenses.update')
                                 <form method="POST" action="{{ route('admin.expense-categories.toggle-active', $category) }}">
                                     @csrf @method('PATCH')
-                                    <button class="rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap {{ $category->is_active ? 'bg-amber-100 text-amber-700 hover:bg-amber-200' : 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200' }}">{{ $category->is_active ? 'Deactivate' : 'Activate' }}</button>
+                                    <button class="rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap {{ $category->is_active ? 'bg-amber-100 text-amber-700 hover:bg-amber-200' : 'bg-brand-100 text-brand-700 hover:bg-brand-200' }}">{{ $category->is_active ? 'Deactivate' : 'Activate' }}</button>
                                 </form>
                             @endcan
                             @can('expenses.delete')
