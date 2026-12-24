@@ -75,19 +75,19 @@ test('decimal kg sale consumes FIFO batches with exact COGS and profit', functio
         ->and(Payment::where('type', 'customer_receipt')->sum('amount'))->toEqual(875);
 });
 
-test('oversell is blocked and stock never goes negative', function () {
+test('sale without stock entry succeeds and stock never goes negative', function () {
     $cashier = posUser();
-    $mango = posProduct(['current_stock' => 2]);
-    posBatch($mango, 2, 300, 1);
+    $mango = posProduct(['current_stock' => 0]);
 
+    // Dry Fruit Shop: stock entry nahi hoti, zero stock par bhi sale ho jati hai.
     $this->actingAs($cashier)->postJson('/admin/pos/sales', [
         'price_type' => 'retail',
         'items' => [['product_id' => $mango->id, 'quantity' => 2.5]],
         'payments' => [['method' => 'cash', 'amount' => 2000]],
-    ])->assertUnprocessable();
+    ])->assertCreated()->assertJsonPath('sale.total_amount', 1250);
 
-    expect((float) $mango->fresh()->current_stock)->toBe(2.0)
-        ->and(Sale::count())->toBe(0);
+    expect((float) $mango->fresh()->current_stock)->toBe(0.0)
+        ->and(Sale::count())->toBe(1);
 });
 
 test('split payment, discount and credit balance are recorded', function () {

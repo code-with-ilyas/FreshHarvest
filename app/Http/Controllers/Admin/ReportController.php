@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
+use App\Models\Category;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /** Reports (Phase 10): one page, date range reloads, print + CSV export. */
@@ -43,6 +44,79 @@ class ReportController extends Controller
             if(!empty($report['totals'])){ fputcsv($out,[]); foreach($report['totals'] as $k=>$v) fputcsv($out,[$k,$v]); }
             fclose($out);
         }, $type.'-'.$from.'-to-'.$to.'.csv', ['Content-Type'=>'text/csv']);
+    }
+
+    /** Category-wise daily sale report (Dry Fruit Shop main report). */
+    public function categoryDaily(Request $request): View
+    {
+        $data = $this->categoryDailyData($request->query('date'));
+        return view('admin.reports.category-daily', $data);
+    }
+    public function categoryDailyPrint(Request $request): View
+    {
+        $data = $this->categoryDailyData($request->query('date'));
+        return view('admin.reports.category-daily-print', $data + [
+            'shopName' => Setting::shopName(), 'logoUrl' => Setting::logoUrl(),
+            'phone' => Setting::get('shop_phone'), 'address' => Setting::get('shop_address'),
+        ]);
+    }
+    public static function categoryDailyData(?string $dateInput): array
+    {
+        try { $date = $dateInput ? Carbon::parse($dateInput) : today(); }
+        catch (\Throwable) { $date = today(); }
+        $dateStr = $date->toDateString();
+        $prevStr = $date->copy()->subDay()->toDateString();
+
+        $items = SaleItem::with(['product.category', 'sale'])
+            ->whereHas('sale', fn ($q) => $q->whereDate('sale_date', $dateStr))
+            ->get();
+
+        $categories = [];
+        foreach ($items as $item) {
+            $catName = $item->product?->category?->name ?? 'Uncategorized';
+            $prodName = $item->product?->name ?? 'Deleted product';
+            $unit = strtoupper($item->product?->baseUnit() ?? $item->product?->unit ?? '');
+            $qty = max(0, (float) $item->quantity - (float) $item->returned_quantity);
+            if ($qty <= 0) continue;
+            // Net amount: item total scaled by sale discount ratio, less returns.
+            $ratio = $item->sale && (float) $item->sale->subtotal > 0
+                ? (float) $item->sale->total_amount / (float) $item->sale->subtotal : 1;
+            $amount = round($qty * (float) $item->rate * $ratio, 2);
+            $categories[$catName]['items'][$prodName] ??= ['name' => $prodName, 'unit' => $unit, 'qty' => 0, 'amount' => 0];
+            $categories[$catName]['items'][$prodName]['qty'] = round($categories[$catName]['items'][$prodName]['qty'] + $qty, 3);
+            $categories[$catName]['items'][$prodName]['amount'] = round($categories[$catName]['items'][$prodName]['amount'] + $amount, 2);
+        }
+        foreach ($categories as $name => &$cat) {
+            $cat['name'] = $name;
+            $cat['items'] = array_values($cat['items']);
+            usort($cat['items'], fn ($a, $b) => $b['amount'] <=> $a['amount']);
+            $cat['qty'] = round(array_sum(array_column($cat['items'], 'qty')), 3);
+            $cat['amount'] = round(array_sum(array_column($cat['items'], 'amount')), 2);
+        }
+        unset($cat);
+        $categories = array_values($categories);
+        usort($categories, fn ($a, $b) => $b['amount'] <=> $a['amount']);
+
+        $grandTotal = round((float) Sale::whereDate('sale_date', $dateStr)->sum('total_amount')
+            - (float) Sale::whereDate('sale_date', $dateStr)->sum('returned_amount'), 2);
+        // Purani sales jin ke items record nahi, un ka amount bhi report mein shamil ho
+        // taake category total hamesha grand total se match kare.
+        $categorized = round(array_sum(array_column($categories, 'amount')), 2);
+        $uncategorized = round($grandTotal - $categorized, 2);
+        if (abs($uncategorized) >= 0.01) {
+            $categories[] = ['name' => 'Other Sale', 'qty' => 0, 'amount' => $uncategorized,
+                'items' => [['name' => 'Sale without item detail', 'unit' => '', 'qty' => 0, 'amount' => $uncategorized]]];
+        }
+        $prevTotal = round((float) Sale::whereDate('sale_date', $prevStr)->sum('total_amount')
+            - (float) Sale::whereDate('sale_date', $prevStr)->sum('returned_amount'), 2);
+
+        return [
+            'date' => $dateStr, 'prevDate' => $prevStr, 'categories' => $categories,
+            'grandTotal' => $grandTotal, 'prevTotal' => $prevTotal,
+            'difference' => round($grandTotal - $prevTotal, 2),
+            'invoices' => Sale::whereDate('sale_date', $dateStr)->count(),
+            'expenses' => round((float) Expense::whereDate('expense_date', $dateStr)->sum('amount'), 2),
+        ];
     }
     private function params(Request $request): array
     {

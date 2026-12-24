@@ -31,10 +31,8 @@ test('dashboard kpis come from real records', function () {
         ->assertOk()
         ->assertSee('Rs 3,000.00')   // today's sales
         ->assertSee('Rs 500.00')     // net profit 900 - 400
-        ->assertSee('Rs 2,000.00')   // stock value 10 x 200
         ->assertSee('Rs 5,000.00')   // receivables
-        ->assertSee('Rs 8,000.00')   // payables
-        ->assertSee('Apple');        // low stock alert
+        ->assertSee('Today Category-wise Sale');
 });
 
 function dashboardAdmin(): User
@@ -121,21 +119,15 @@ test('phase 2 dashboard calculates every kpi chart and section from real records
 
     $response->assertOk()
         ->assertSee('Rs 3,000.00')  // today's sales
-        ->assertSee('Rs 6,000.00')  // today's purchases
         ->assertSee('Rs 900.00')    // gross profit
         ->assertSee('Rs 400.00')    // net: 900 - 400 expense - 100 wastage
-        ->assertSee('Rs 1,200.00')  // batch stock value: 4 x 300 landed cost
         ->assertSee('Rs 5,000.00')  // receivables ignore advance balance
-        ->assertSee('Rs 8,000.00')  // payables ignore advance balance
         ->assertSee('Weekly Sales Overview')
         ->assertSee('Monthly Revenue')
         ->assertSee('Profit &amp; Loss Analysis', false)
         ->assertSee('Best Selling Fruits')
         ->assertSee('Purchase vs Sales')
         ->assertSee('Expense Categories')
-        ->assertSee('Low Stock Alerts')
-        ->assertSee('Expiring / Aging Stock Alerts')
-        ->assertSee('B-OLD')
         ->assertSee('Recent Payments')
         ->assertSee('Wastage Summary')
         ->assertSee('Rotten')
@@ -203,6 +195,5 @@ test('demo dashboard seeder is idempotent and fills real dashboard records', fun
     $this->actingAs($admin)->get('/dashboard')
         ->assertOk()
         ->assertSee('Demo Cafe Customer')
-        ->assertSee('Low Stock Alerts')
-        ->assertSee('Expiring / Aging Stock Alerts');
+        ->assertSee('Today Category-wise Sale');
 });

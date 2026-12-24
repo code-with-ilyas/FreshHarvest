@@ -155,7 +155,7 @@ class StockService
     public function sell(Product $product, float $quantity, int $saleId, string $invoiceNo, int $userId): array
     {
         $quantity = round($quantity, 3);
-        $allocations = $this->planStockOut($product, $quantity, null);
+        $allocations = $this->planStockOut($product, $quantity, null, allowBeyondStock: true);
         $balance = (float) $product->current_stock;
         $result = [];
 
@@ -166,7 +166,8 @@ class StockService
             if ($batch) {
                 $batch->update(['quantity_remaining' => round((float) $batch->quantity_remaining - $qty, 3)]);
             }
-            $balance = round($balance - $qty, 3);
+            // Dry Fruit Shop: stock entry nahi hoti, sale kabhi block nahi; balance 0 se neeche nahi.
+            $balance = max(0, round($balance - $qty, 3));
             StockMovement::create([
                 'product_id' => $product->id,
                 'purchase_batch_id' => $batch?->id,
@@ -322,10 +323,10 @@ class StockService
      *
      * @return array<int, array{batch: ?PurchaseBatch, quantity: float}>
      */
-    private function planStockOut(Product $product, float $quantity, ?int $batchId): array
+    private function planStockOut(Product $product, float $quantity, ?int $batchId, bool $allowBeyondStock = false): array
     {
         $available = round((float) $product->current_stock, 3);
-        if ($quantity > $available + 0.0005) {
+        if (! $allowBeyondStock && $quantity > $available + 0.0005) {
             throw ValidationException::withMessages([
                 'quantity' => "Only {$available} ".strtoupper($product->baseUnit())." of {$product->name} is in stock.",
             ]);

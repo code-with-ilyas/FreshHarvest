@@ -51,68 +51,17 @@
             @endunless
         </section>
 
-        {{-- Alerts appear only when something actually needs attention. --}}
-        @if ($lowStock->isNotEmpty() || $agingBatches->isNotEmpty())
-            <section class="grid grid-cols-1 lg:grid-cols-2 gap-4" aria-label="Stock alerts">
-                @if ($lowStock->isNotEmpty())
-                    <div class="rounded-2xl bg-amber-50 ring-1 ring-amber-200 shadow-sm overflow-hidden">
-                        <h3 class="px-5 py-4 font-bold text-amber-900 border-b border-amber-100 flex items-center gap-2">
-                            <i data-lucide="package" class="h-5 w-5"></i> Low Stock Alerts
-                        </h3>
-                        @foreach ($lowStock as $product)
-                            <div class="px-5 py-3 flex items-center justify-between gap-3 text-sm border-b border-amber-100/70 last:border-0">
-                                <span class="min-w-0">
-                                    <span class="block font-semibold text-slate-800 truncate">{{ $product->name }}</span>
-                                    <span class="text-xs text-slate-500">Minimum {{ $qty($product->minimum_stock) }} {{ $product->unit }}</span>
-                                </span>
-                                <span class="rounded-full bg-white text-amber-800 ring-1 ring-amber-300 px-2.5 py-1 text-xs font-bold whitespace-nowrap">
-                                    {{ $qty($product->current_stock) }} {{ $product->unit }} left
-                                </span>
-                            </div>
-                        @endforeach
-                    </div>
-                @endif
-
-                @if ($agingBatches->isNotEmpty())
-                    <div class="rounded-2xl bg-red-50 ring-1 ring-red-200 shadow-sm overflow-hidden">
-                        <h3 class="px-5 py-4 font-bold text-red-900 border-b border-red-100 flex items-center gap-2">
-                            <i data-lucide="layers" class="h-5 w-5"></i> Expiring / Aging Stock Alerts
-                        </h3>
-                        @foreach ($agingBatches as $batch)
-                            <div class="px-5 py-3 flex items-center justify-between gap-3 text-sm border-b border-red-100/70 last:border-0">
-                                <span class="min-w-0">
-                                    <span class="block font-semibold text-slate-800 truncate">
-                                        {{ $batch->product?->name ?? 'Product' }}
-                                        @if ($batch->batch_no)<span class="text-xs font-medium text-slate-500">· {{ $batch->batch_no }}</span>@endif
-                                    </span>
-                                    <span class="text-xs text-slate-500">
-                                        Bought {{ $batch->purchase_date->format(config('freshharvest.date_format')) }} · {{ $batch->age_days }} days old
-                                        @if ($batch->expiry_date)
-                                            · {{ $batch->days_to_expiry < 0 ? 'Expired '.abs($batch->days_to_expiry).' days ago' : ($batch->days_to_expiry === 0 ? 'Expires today' : 'Expires in '.$batch->days_to_expiry.' '.\Illuminate\Support\Str::plural('day', $batch->days_to_expiry)) }}
-                                        @endif
-                                    </span>
-                                </span>
-                                <span class="rounded-full bg-white text-red-700 ring-1 ring-red-300 px-2.5 py-1 text-xs font-bold whitespace-nowrap">
-                                    {{ $qty($batch->quantity_remaining) }} {{ $batch->product?->unit }} left
-                                </span>
-                            </div>
-                        @endforeach
-                    </div>
-                @endif
-            </section>
-        @endif
-
         {{-- KPI cards (real aggregates) --}}
         <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" aria-label="Today summary">
             @foreach ([
                 ['Today\'s Sales', $kpis['todaySales'], 'shopping-basket', 'Revenue recorded today'],
-                ['Today\'s Purchases', $kpis['todayPurchases'], 'truck', 'Stock bought today'],
+                ['Yesterday\'s Sales', $kpis['yesterdaySales'], 'history', 'Pichle din ki sale'],
                 ['Today\'s Expenses', $kpis['todayExpenses'], 'wallet', 'Operating expenses today'],
                 ['Today\'s Gross Profit', $kpis['grossProfit'], 'trending-up', 'Sales less batch cost'],
                 ['Today\'s Net Profit', $kpis['netProfit'], 'circle-dollar-sign', 'After expenses & '.$rs($todayWastage).' wastage'],
-                ['Total Stock Value', $kpis['stockValue'], 'package', 'Remaining stock at cost'],
+                ['Today\'s Invoices', $kpis['todayInvoices'], 'receipt-text', 'Aaj ke total bill'],
                 ['Total Receivables', $kpis['receivables'], 'hand-coins', 'Customer udhar outstanding'],
-                ['Total Payables', $kpis['payables'], 'receipt-text', 'Supplier balance outstanding'],
+                ['Category Sale Report', $kpis['todaySales'], 'chart-column', 'Category-wise daily sale'],
             ] as [$label, $value, $icon, $hint])
                 <div class="rounded-2xl bg-white ring-1 ring-slate-200 px-4 sm:px-5 py-5 shadow-sm hover:shadow transition">
                     <div class="flex items-start justify-between gap-2">
@@ -121,13 +70,33 @@
                             <i data-lucide="{{ $icon }}" class="h-4 w-4"></i>
                         </span>
                     </div>
-                    <p class="mt-2 text-xl sm:text-2xl font-bold break-words {{ $value < 0 ? 'text-red-600' : 'text-navy-900' }}">{{ $rs($value) }}</p>
+                    <p class="mt-2 text-xl sm:text-2xl font-bold break-words {{ $value < 0 ? 'text-red-600' : 'text-navy-900' }}">{{ $label === "Today's Invoices" ? number_format($value) : $rs($value) }}</p>
                     <p class="mt-1 text-xs text-slate-500">{{ $hint }}</p>
                 </div>
             @endforeach
         </section>
 
         {{-- Charts --}}
+        
+        {{-- Category-wise today sale (admin main focus) --}}
+        <section class="rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center gap-3">
+                <h3 class="font-bold text-navy-900 whitespace-nowrap flex-1">Today Category-wise Sale</h3>
+                <span class="text-sm font-bold whitespace-nowrap">Yesterday: {{ $rs($kpis['yesterdaySales']) }}</span>
+                <a href="{{ route('admin.reports.category-daily') }}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-bold text-white whitespace-nowrap hover:bg-brand-700">Daily Sale Report</a>
+                <a href="{{ route('admin.reports.category-daily.print') }}" target="_blank" class="rounded-lg bg-navy-900 px-4 py-2 text-sm font-bold text-white whitespace-nowrap">A4 Print</a>
+            </div>
+            @forelse($categoryToday['categories'] as $cat)
+                <div class="px-5 py-3 flex items-center gap-3 border-b border-slate-50 last:border-0 text-sm">
+                    <span class="font-bold text-brand-800 whitespace-nowrap truncate flex-1">{{ $cat['name'] }}</span>
+                    <span class="text-slate-500 whitespace-nowrap">{{ $qty($cat['qty']) }} qty</span>
+                    <span class="font-extrabold text-navy-900 whitespace-nowrap">{{ $rs($cat['amount']) }}</span>
+                </div>
+            @empty
+                <p class="px-5 py-6 text-center text-sm text-slate-500">Aaj abhi koi sale nahi hui.</p>
+            @endforelse
+        </section>
+
         <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
             <div class="lg:col-span-2 rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm px-5 py-5">
                 <div class="flex items-center justify-between gap-3">

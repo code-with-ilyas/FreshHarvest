@@ -61,7 +61,7 @@ test('dashboard shows honest zero kpis on a fresh shop', function () {
     $this->actingAs($admin)->get('/dashboard')
         ->assertOk()
         ->assertSee("Today's Sales")
-        ->assertSee('Total Stock Value')
+        ->assertSee('Yesterday\'s Sales')
         ->assertSee('Rs 0.00')
         ->assertSee('No sales recorded yet.');
 });
