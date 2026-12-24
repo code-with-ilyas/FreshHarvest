@@ -155,3 +155,20 @@ test('sidebar footer design 2 dark premium with profile phone and date', functio
         ->and($html)->toContain(now()->format('d-m-Y'))
         ->and($html)->toContain('Logout');
 });
+
+test('sidebar design 1 classic dark brown exact order and footer design 2', function () {
+    $admin = dryAdmin();
+    $html = $this->actingAs($admin)->get('/dashboard')->assertOk()->getContent();
+
+    expect($html)->toContain('data-sidebar-design1')
+        ->toContain('bg-[#2B1607]')
+        ->toContain('data-fixed-sidebar')
+        ->toContain('h-[100dvh]')
+        ->toContain('data-sidebar-footer');
+
+    $labels = ['Dashboard', 'Homepage', 'POS Sale', 'Sales', 'Categories', 'Products', 'Customers', 'Expenses', 'Employees', 'Users', 'Reports', 'Settings'];
+    $positions = array_map(fn ($label) => strpos($html, "\n                            {$label}") ?: strpos($html, $label), $labels);
+    $sorted = $positions;
+    sort($sorted);
+    expect($positions)->toBe($sorted);
+});
