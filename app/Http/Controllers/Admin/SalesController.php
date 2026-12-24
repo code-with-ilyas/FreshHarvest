@@ -29,7 +29,12 @@ class SalesController extends Controller
     {
         $products = Product::with('category')->where('is_active', true)->orderBy('name')->get();
 
+        $today = Sale::whereDate('sale_date', today());
+
         return view('admin.pos.index', [
+            'todaySale' => (clone $today)->sum('total_amount'),
+            'todayInvoices' => (clone $today)->count(),
+            'todayWalkIn' => (clone $today)->whereNull('customer_id')->count(),
             'productsJson' => $products->map(fn ($p) => $this->productPayload($p))->values(),
             'categories' => Category::where('is_active', true)->orderBy('sort_order')->orderBy('name')->get(['id', 'name']),
             'customers' => Customer::where('is_active', true)->orderBy('name')->get(['id', 'name', 'phone', 'current_balance']),
