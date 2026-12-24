@@ -33,7 +33,7 @@ class CustomerController extends Controller
                     ->orWhere('email', 'like', "%{$search}%");
             }))
             ->orderBy('name')
-            ->paginate(5)->withQueryString();
+            ->paginate(100)->withQueryString();
 
         $totalReceivable = (float) Customer::where('current_balance', '>', 0)->sum('current_balance');
 
@@ -72,7 +72,7 @@ class CustomerController extends Controller
         $ledger->withQueryString();
 
         $sales = $customer->sales()->latest('sale_date')->latest('id')
-            ->paginate(5, ['*'], 'sales_page')->withQueryString();
+            ->paginate(100, ['*'], 'sales_page')->withQueryString();
 
         $ledgerBalance = $entries->isEmpty() ? 0.0 : (float) $entries->last()['balance'];
         $whatsappUrl = $this->whatsappUrl($customer);

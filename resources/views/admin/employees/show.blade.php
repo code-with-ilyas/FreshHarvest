@@ -37,7 +37,7 @@
 <section class="rounded-2xl bg-white ring-1 ring-slate-200 overflow-hidden">
 <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-3"><h3 class="font-bold text-navy-900 flex-1">Salary & Advance History</h3>
 <form method="GET" class="flex items-center gap-2"><input type="month" name="month" value="{{ $month }}" onchange="this.form.submit()" class="rounded-lg border-slate-300 px-3 py-2 text-sm"></form></div>
-<div class="overflow-x-auto"><table class="min-w-full text-sm"><thead><tr class="text-left text-xs uppercase text-slate-500 border-b"><th class="px-6 py-3">Date</th><th class="px-4 py-3">Type</th><th class="px-4 py-3">Month</th><th class="px-4 py-3 text-right">Gross</th><th class="px-4 py-3 text-right">Advance</th><th class="px-4 py-3 text-right">Deduction</th><th class="px-4 py-3 text-right">Net Paid</th><th class="px-6 py-3">Method</th></tr></thead><tbody>
+<div class="overflow-x-hidden"><table class="min-w-full text-sm"><thead><tr class="text-left text-xs uppercase text-slate-500 border-b"><th class="px-6 py-3">Date</th><th class="px-4 py-3">Type</th><th class="px-4 py-3">Month</th><th class="px-4 py-3 text-right">Gross</th><th class="px-4 py-3 text-right">Advance</th><th class="px-4 py-3 text-right">Deduction</th><th class="px-4 py-3 text-right">Net Paid</th><th class="px-6 py-3">Method</th></tr></thead><tbody>
 @forelse($payments as $p)<tr class="border-b border-slate-50"><td class="px-6 py-3 whitespace-nowrap">{{ $p->payment_date->format('d-m-Y') }}</td>
 <td class="px-4 py-3"><span class="rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap {{ $p->type==='advance'?'bg-amber-100 text-amber-800':'bg-brand-100 text-brand-800' }}">{{ ucfirst($p->type) }}</span></td>
 <td class="px-4 py-3">{{ $p->month }}</td><td class="px-4 py-3 text-right">Rs {{ number_format($p->basic_salary,2) }}</td>
@@ -47,7 +47,7 @@
 </tbody></table></div><div class="px-6 py-4">{{ $payments->links() }}</div></section>
 <section class="rounded-2xl bg-white ring-1 ring-slate-200 overflow-hidden">
 <div class="px-6 py-4 border-b border-slate-100"><h3 class="font-bold text-navy-900">Attendance — {{ $month }}</h3></div>
-<div class="overflow-x-auto"><table class="min-w-full text-sm"><tbody>
+<div class="overflow-x-hidden"><table class="min-w-full text-sm"><tbody>
 @forelse($attendances as $a)<tr class="border-b border-slate-50"><td class="px-6 py-3">{{ $a->attendance_date->format('d-m-Y') }}</td><td class="px-4 py-3 capitalize">{{ str_replace('_',' ',$a->status) }}</td></tr>
 @empty<tr><td class="px-6 py-8 text-center text-slate-500">No attendance marked this month.</td></tr>@endforelse
 </tbody></table></div><div class="px-6 py-4">{{ $attendances->links() }}</div></section>

@@ -44,7 +44,7 @@
             <div class="px-6 py-4 border-b border-slate-100">
                 <h3 class="font-bold text-navy-900">Cash Entries — {{ \Illuminate\Support\Carbon::parse($book['date'])->format('d-m-Y') }}</h3>
             </div>
-            <div class="overflow-x-auto">
+            <div class="overflow-x-hidden">
                 <table class="w-full text-sm">
                     <thead>
                         <tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">

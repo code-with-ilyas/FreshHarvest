@@ -32,7 +32,7 @@ class UserController extends Controller
                 });
             })
             ->orderBy('name')
-            ->paginate(5)
+            ->paginate(100)
             ->withQueryString();
 
         if ($request->ajax()) {

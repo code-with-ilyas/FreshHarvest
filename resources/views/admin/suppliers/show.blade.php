@@ -59,7 +59,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <section class="rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm overflow-hidden">
                 <h3 class="px-6 py-4 font-bold text-navy-900 border-b border-slate-100">Purchases</h3>
-                <div class="overflow-x-auto"><table class="w-full text-sm">
+                <div class="overflow-x-hidden"><table class="w-full text-sm">
                     <thead><tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
                         <th class="px-6 py-3 font-semibold">Invoice</th><th class="px-6 py-3 font-semibold">Total</th><th class="px-6 py-3 font-semibold">Due</th>
                     </tr></thead>
@@ -81,7 +81,7 @@
 
             <section class="rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm overflow-hidden">
                 <h3 class="px-6 py-4 font-bold text-navy-900 border-b border-slate-100">Payments</h3>
-                <div class="overflow-x-auto"><table class="w-full text-sm">
+                <div class="overflow-x-hidden"><table class="w-full text-sm">
                     <thead><tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
                         <th class="px-6 py-3 font-semibold">Date</th><th class="px-6 py-3 font-semibold">Method</th><th class="px-6 py-3 font-semibold">Amount</th>
                     </tr></thead>

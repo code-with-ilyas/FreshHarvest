@@ -35,7 +35,7 @@ class WastageController extends Controller
                 ->orWhere('notes', 'like', "%{$search}%")
                 ->orWhereHas('product', fn ($p) => $p->where('name', 'like', "%{$search}%"))))
             ->latest('wastage_date')->latest('id')
-            ->paginate(5)->withQueryString();
+            ->paginate(100)->withQueryString();
 
         if ($request->ajax()) {
             return response()->json(['html' => view('admin.wastage._table', compact('wastages'))->render()]);

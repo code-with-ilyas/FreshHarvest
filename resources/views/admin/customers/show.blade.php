@@ -21,7 +21,7 @@
                 </div>
             </div>
             @if ($customer->address)<p class="mt-4 text-sm text-slate-500">{{ $customer->address }}</p>@endif
-            <div class="mt-4 flex flex-nowrap items-center gap-2 overflow-x-auto">
+            <div class="mt-4 flex flex-nowrap items-center gap-2 overflow-x-hidden">
                 <a href="{{ route('admin.customers.statement', $customer) }}" target="_blank" class="rounded-lg bg-navy-900 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-700 whitespace-nowrap">Print Statement</a>
                 @if ($whatsappUrl)
                     <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 whitespace-nowrap">WhatsApp Balance</a>
@@ -72,7 +72,7 @@
                     <span class="inline-flex rounded-full px-2.5 py-1 text-xs font-semibold bg-brand-50 text-brand-700 ring-1 ring-brand-200">✓ Ledger matches balance</span>
                 @endif
             </div>
-            <div class="overflow-x-auto"><table class="w-full text-sm">
+            <div class="overflow-x-hidden"><table class="w-full text-sm">
                 <thead><tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
                     <th class="px-6 py-3 font-semibold">Date</th>
                     <th class="px-6 py-3 font-semibold">Detail</th>
@@ -103,7 +103,7 @@
 
         <section class="rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm overflow-hidden">
             <h3 class="px-6 py-4 font-bold text-navy-900 border-b border-slate-100">Purchase History (Sales)</h3>
-            <div class="overflow-x-auto"><table class="w-full text-sm">
+            <div class="overflow-x-hidden"><table class="w-full text-sm">
                 <thead><tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
                     <th class="px-6 py-3 font-semibold">Invoice</th><th class="px-6 py-3 font-semibold">Total</th>
                     <th class="px-6 py-3 font-semibold">Paid</th><th class="px-6 py-3 font-semibold">Due</th>

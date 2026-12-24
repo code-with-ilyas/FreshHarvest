@@ -28,7 +28,7 @@
 <div class="px-6 py-4 border-b border-slate-100 flex flex-wrap gap-3 items-center"><h3 class="font-bold text-navy-900 flex-1">{{ $reports[$type] }}</h3>
 <span class="text-xs text-slate-500">{{ \Illuminate\Support\Carbon::parse($from)->format('d-m-Y') }} to {{ \Illuminate\Support\Carbon::parse($to)->format('d-m-Y') }}</span>
 @foreach($report['totals'] as $k=>$v)<span class="rounded-full bg-brand-100 text-brand-800 px-3 py-1 text-sm font-bold whitespace-nowrap">{{ $k }}: {{ $v }}</span>@endforeach</div>
-<div class="overflow-x-auto"><table class="min-w-full text-sm">
+<div class="overflow-x-hidden"><table class="min-w-full text-sm">
 <thead><tr class="text-left text-xs uppercase text-slate-500 border-b">@foreach($report['columns'] as $c)<th class="px-6 py-3 whitespace-nowrap">{{ $c }}</th>@endforeach</tr></thead>
 <tbody>@forelse($report['rows'] as $row)<tr class="border-b border-slate-50 hover:bg-brand-50/40">@foreach($row as $cell)<td class="px-6 py-3 whitespace-nowrap">{{ $cell }}</td>@endforeach</tr>
 @empty<tr><td colspan="{{ max(1,count($report['columns'])) }}" class="px-6 py-10 text-center text-slate-500">No records in this date range.</td></tr>@endforelse</tbody></table></div>

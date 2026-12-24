@@ -22,7 +22,7 @@ class EmployeeController extends Controller
         $search = trim((string) $request->query('search',''));
         $employees = Employee::query()
             ->when($search!=='', fn($q)=>$q->where(fn($w)=>$w->where('name','like',"%{$search}%")->orWhere('phone','like',"%{$search}%")->orWhere('designation','like',"%{$search}%")->orWhere('cnic','like',"%{$search}%")))
-            ->orderBy('name')->paginate(5)->withQueryString();
+            ->orderBy('name')->paginate(100)->withQueryString();
         $stats = [
             'active' => Employee::where('is_active',true)->count(),
             'monthlyPayroll' => (float) Employee::where('is_active',true)->sum('salary'),
@@ -43,8 +43,8 @@ class EmployeeController extends Controller
     {
         $month = $request->query('month', now()->format('Y-m'));
         $summary = $this->attendanceSummary($employee,$month);
-        $payments = $employee->salaryPayments()->latest('payment_date')->latest('id')->paginate(5)->withQueryString();
-        $attendances = $employee->attendances()->where('attendance_date','like',$month.'%')->orderByDesc('attendance_date')->paginate(5,['*'],'att_page')->withQueryString();
+        $payments = $employee->salaryPayments()->latest('payment_date')->latest('id')->paginate(100)->withQueryString();
+        $attendances = $employee->attendances()->where('attendance_date','like',$month.'%')->orderByDesc('attendance_date')->paginate(100,['*'],'att_page')->withQueryString();
         return view('admin.employees.show',compact('employee','month','summary','payments','attendances'));
     }
     public function edit(Employee $employee): View { return view('admin.employees.form',compact('employee')); }

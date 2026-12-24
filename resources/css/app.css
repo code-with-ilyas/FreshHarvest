@@ -8,3 +8,14 @@ h1,h2,h3,h4{overflow:hidden;text-overflow:ellipsis}
 td{white-space:nowrap}
 td p,td span{white-space:nowrap}
 input,select{white-space:nowrap}
+
+/* Dry Fruit: no horizontal scroll, all buttons clear on one line */
+html,body{overflow-x:hidden}
+main table{width:100%;max-width:100%}
+main th,main td{padding-left:.45rem!important;padding-right:.45rem!important;overflow:hidden;text-overflow:ellipsis}
+main td a,main td button{padding:.35rem .55rem!important;font-size:.72rem!important;white-space:nowrap;line-height:1.2}
+main td form{display:inline-block}
+.pagination nav,.pagination nav>div{flex-wrap:wrap}
+[x-cloak]{display:none!important}
+main td{font-size:.82rem}
+main th{font-size:.66rem}

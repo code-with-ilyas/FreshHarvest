@@ -1,4 +1,4 @@
-<div class="overflow-x-auto">
+<div class="overflow-x-hidden">
 <table class="min-w-full text-sm">
     <thead><tr class="text-left text-xs uppercase tracking-wide text-slate-500 border-b border-slate-100">
         <th class="px-4 py-3">S.No</th><th class="px-3 py-3">Invoice</th><th class="px-3 py-3">Customer</th><th class="px-3 py-3">Date</th>
@@ -19,8 +19,8 @@
             <td class="px-3 py-3 whitespace-nowrap"><span class="rounded-full bg-brand-50 text-brand-700 px-2.5 py-1 text-xs font-bold">{{ ucfirst(str_replace('_', ' ', $sale->status)) }}</span></td>
             <td class="px-6 py-3"><div class="flex justify-end gap-1.5 whitespace-nowrap">
                 <a href="{{ route('admin.sales.show', $sale) }}" class="rounded-lg bg-navy-900 px-3 py-1.5 text-xs font-bold text-white">View</a>
-                <a href="{{ route('admin.sales.print', $sale) }}?format=thermal" target="_blank" class="rounded-lg bg-navy-900 px-3 py-1.5 text-xs font-bold text-white whitespace-nowrap">Thermal Print</a>
-                <a href="{{ route('admin.sales.print', $sale) }}?format=a4" target="_blank" class="rounded-lg ring-1 ring-slate-300 px-3 py-1.5 text-xs font-bold whitespace-nowrap">A4 Print</a>
+                <a href="{{ route('admin.sales.print', $sale) }}?format=thermal" target="_blank" class="rounded-lg bg-navy-900 px-3 py-1.5 text-xs font-bold text-white whitespace-nowrap">Thermal</a>
+                <a href="{{ route('admin.sales.print', $sale) }}?format=a4" target="_blank" class="rounded-lg ring-1 ring-slate-300 px-3 py-1.5 text-xs font-bold whitespace-nowrap">A4</a>
             </div></td>
         </tr>
     @empty

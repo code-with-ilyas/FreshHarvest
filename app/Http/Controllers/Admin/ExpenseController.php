@@ -27,7 +27,7 @@ class ExpenseController extends Controller
                     ->orWhereHas('category', fn ($c) => $c->where('name', 'like', "%{$search}%")));
             })
             ->orderByDesc('expense_date')->orderByDesc('id')
-            ->paginate(5)->withQueryString();
+            ->paginate(100)->withQueryString();
 
         if ($request->ajax()) {
             return response()->json(['html' => view('admin.expenses._table', compact('expenses'))->render()]);
@@ -94,7 +94,7 @@ class ExpenseController extends Controller
         $search = trim((string) $request->query('search', ''));
         $categories = ExpenseCategory::withCount('expenses')
             ->when($search !== '', fn ($q) => $q->where('name', 'like', "%{$search}%"))
-            ->orderBy('name')->paginate(5)->withQueryString();
+            ->orderBy('name')->paginate(100)->withQueryString();
 
         if ($request->ajax()) {
             return response()->json(['html' => view('admin.expenses._categories_table', compact('categories'))->render()]);

@@ -26,7 +26,7 @@ class CategoryController extends Controller
             ->withCount('products')
             ->when($search !== '', fn ($q) => $q->where('name', 'like', "%{$search}%"))
             ->orderBy('sort_order')->orderBy('name')
-            ->paginate(5)->withQueryString();
+            ->paginate(100)->withQueryString();
 
         if ($request->ajax()) {
             return response()->json(['html' => view('admin.categories._table', compact('categories'))->render()]);
