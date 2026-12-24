@@ -25,6 +25,15 @@ test('sidebar is slim with backup and no extra modules', function () {
     foreach (['POS Sale','Sales','Categories','Products','Customers','Expenses','Employees','Users','Reports','Settings','Homepage'] as $label) {
         expect($html)->toContain($label);
     }
+    // Sidebar links tarteeb se: POS Sale Homepage ke foran baad.
+    preg_match('/<nav[^>]*>(.*?)<\/nav>/s', $html, $navMatch);
+    $positions = [];
+    foreach (['Dashboard','Homepage','POS Sale','Sales','Categories','Products','Customers','Expenses','Employees','Users','Reports','Settings'] as $label) {
+        $positions[] = strpos($navMatch[1], $label);
+    }
+    $sorted = $positions;
+    sort($sorted);
+    expect($positions)->toBe($sorted)->and($positions)->not->toContain(false);
     foreach (['>Suppliers<','>Purchases<','>Inventory<','>Wastage<','>Cashbook<','>Activity Log<','>Backup<'] as $label) {
         expect($html)->not->toContain($label);
     }
