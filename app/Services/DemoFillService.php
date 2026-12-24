@@ -67,7 +67,8 @@ class DemoFillService
         if ($state['real_sales'] > 0 || $state['real_purchases'] > 0) {
             throw new RuntimeException(
                 "Real trading data exists ({$state['real_sales']} sales, {$state['real_purchases']} purchases). "
-                .'demo:fill will not touch a live shop.'
+                .'demo:fill will not touch a live shop. '
+                .'Dry-fruit catalogue chahiye to chalain: php artisan shop:dry-fruits (pehle list, phir --force) — sales/customers mehfooz rahenge.'
             );
         }
         if (($state['fill_sales'] > 0 || $state['fill_purchases'] > 0) && ! $force) {
