@@ -81,8 +81,8 @@ test('pos 10 per row, sales print buttons, S.No, logo prints, dry demo data', fu
         ->assertSee('dry-fruit-logo.svg')->assertSee('Kaju')->assertSee('S.No')->assertSee('Qty')->assertSee('Rate')->assertSee('Amount')->assertSee('GRAND TOTAL')->assertSee('Walk-in Customer');
     $this->actingAs($admin)->get("/admin/sales/{$sale->id}/print?format=a4")->assertOk()
         ->assertSee('dry-fruit-logo.svg')->assertSee('S.No')->assertSee('Dry Fruit');
-    // Sticky sidebar, aligned links
-    $this->actingAs($admin)->get('/dashboard')->assertOk()->assertSee('lg:sticky lg:top-0 lg:h-screen');
+    // Fixed sidebar, aligned links
+    $this->actingAs($admin)->get('/dashboard')->assertOk()->assertSee('data-fixed-sidebar')->assertSee('h-[100dvh]');
 });
 
 
@@ -99,4 +99,24 @@ test('walk-in sale saves without customer and without payment entry', function (
     expect($sale->customer_id)->toBeNull()
         ->and((float) $sale->paid_amount)->toBe(1700.0)
         ->and($sale->payment_method)->toBe('cash');
+});
+
+test('sidebar is truly fixed and reports show only dry fruits', function () {
+    $admin = dryAdmin();
+    $html = $this->actingAs($admin)->get('/dashboard')->assertOk()->getContent();
+    expect($html)->toContain('data-fixed-sidebar')->toContain('h-[100dvh]')->toContain('lg:ml-64')
+        ->not->toContain('lg:sticky');
+
+    // Purana fruit data: Seasonal > Grapes (inactive after conversion)
+    $seasonal = Category::create(['name'=>'Seasonal','slug'=>'seasonal','is_active'=>false]);
+    $grapes = Product::create(['category_id'=>$seasonal->id,'name'=>'Grapes','sku'=>'GRP-1','unit'=>'kg','unit_conversion_factor'=>1,'selling_price'=>450,'retail_price'=>450,'is_active'=>false,'current_stock'=>0]);
+    $nuts = Category::create(['name'=>'Kaju Pista','slug'=>'kaju-pista','is_active'=>true]);
+    $kaju = Product::create(['category_id'=>$nuts->id,'name'=>'Kaju','sku'=>'KAJU-9','unit'=>'kg','unit_conversion_factor'=>1,'selling_price'=>3400,'retail_price'=>3400,'is_active'=>true,'current_stock'=>0]);
+    drySale(today(), 4750, [[$grapes,3,450],[$kaju,1,3400]]);
+
+    $this->actingAs($admin)->get('/admin/reports')->assertOk()
+        ->assertSee('Kaju Pista')->assertSee('Kaju')->assertSee('4,750.00')
+        ->assertDontSee('Seasonal')->assertDontSee('Grapes');
+    $this->actingAs($admin)->get('/admin/reports/category-daily/print')->assertOk()
+        ->assertSee('Kaju')->assertDontSee('Grapes')->assertSee('4,750.00');
 });

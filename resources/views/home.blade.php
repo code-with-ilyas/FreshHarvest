@@ -155,7 +155,7 @@
             ['layers', 'FIFO Batch Inventory', 'Every purchase is a batch with its own landed cost. Sales consume the oldest batch first, so stock value and profit stay true.', 'from-brand-500 to-brand-600'],
             ['recycle', 'Wastage Control', 'Damaged and unsold dry fruit recorded against its batch. Stock drops and the loss hits profit exactly once — never twice.', 'from-accent-500 to-accent-600'],
             ['wallet', 'Accounting & Cashbook', 'Daily cash in/out, expenses, customer udhar and supplier payables with full ledgers and statements.', 'from-teal-500 to-brand-600'],
-            ['bar-chart-3', 'Reports & Analytics', 'Daily to annual sales, profit & loss, stock valuation, best and slow selling fruits — PDF, Excel and print.', 'from-brand-700 to-navy-800'],
+            ['bar-chart-3', 'Reports & Analytics', 'Daily to annual sales, profit & loss, stock valuation, best and slow selling dry fruits — PDF, Excel and print.', 'from-brand-700 to-navy-800'],
             ['shield-check', 'Roles & Permissions', 'Super Admin, Owner, Manager, Cashier and Stock Manager — each sees only their work, with an activity log.', 'from-navy-700 to-navy-900'],
         ] as [$icon, $title, $text, $gradient])
             <article class="group rounded-3xl bg-white p-7 shadow-sm ring-1 ring-slate-200/70 transition duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-brand-600/10">

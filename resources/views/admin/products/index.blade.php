@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div>
             <h2 class="font-bold text-lg text-navy-900 leading-tight">Products</h2>
-            <p class="text-xs text-slate-500">Fruits, prices and stock levels</p>
+            <p class="text-xs text-slate-500">Dry fruits, prices and stock levels</p>
         </div>
     </x-slot>
     <div class="max-w-7xl mx-auto">
