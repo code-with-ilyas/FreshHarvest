@@ -121,3 +121,12 @@ test('sidebar is truly fixed and reports show only dry fruits', function () {
     $this->actingAs($admin)->get('/admin/reports/category-daily/print')->assertOk()
         ->assertSee('Kaju')->assertDontSee('Grapes')->assertSee('4,750.00');
 });
+
+test('pos top header has no search and pro sales dashboard buttons', function () {
+    $admin = dryAdmin();
+    $html = $this->actingAs($admin)->get('/admin/pos')->assertOk()->getContent();
+    expect($html)->not->toContain('placeholder="Search product…"')
+        ->and($html)->not->toContain('☀ Today')
+        ->and($html)->toContain('Search dry fruit, SKU or barcode')
+        ->and($html)->toContain('>Today</h2>');
+});
