@@ -48,3 +48,15 @@ test('category wise daily sale report with previous day and A4 print', function 
     $this->actingAs($admin)->get('/dashboard')->assertOk()
         ->assertSee('Today Category-wise Sale')->assertSee('Yesterday');
 });
+
+test('reports page shows category report first and dashboard banner is pro', function () {
+    $admin = dryAdmin();
+    $html = $this->actingAs($admin)->get('/admin/reports')->assertOk()
+        ->assertSee('Main Report')->assertSee('Category-wise Daily Sale Report')
+        ->assertSee('Open Report')->assertSee('Daily Sale Report')->getContent();
+    expect(strpos($html, 'Category-wise Daily Sale Report'))->toBeLessThan(strpos($html, 'Daily Sales'));
+    $this->actingAs($admin)->get('/dashboard')->assertOk()
+        ->assertSee('Welcome back')->assertSee('Kaju')->assertSee('Pista')
+        ->assertDontSee('Every figure below comes from real records')
+        ->assertDontSee('KajuPistaBadamKhajoor');
+});
