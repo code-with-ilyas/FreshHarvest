@@ -72,7 +72,7 @@ test('pos 10 per row, sales print buttons, S.No, logo prints, dry demo data', fu
     expect($kaju->imageUrl())->toStartWith('data:image/jpeg;base64,');
     $sale = drySale(today(), 3400, [[$kaju,1,3400]]);
     $this->actingAs($admin)->get('/admin/pos')->assertOk()
-        ->assertSee('lg:grid-cols-[340px_minmax(0,1fr)_260px]')->assertDontSee('Current Sale — Walk-in Customer (optional)')->assertSee('Today Sale')->assertSee('aria-label="Delete item"', false)->assertSee('Walk-in — search customer…')->assertSee('Select product — search…')->assertSee('All Categories — search category…')->assertSee('filteredCategories', false)->assertSee('filteredCustomers', false)->assertSee('filteredProducts', false)->assertSee('selectProduct(p)', false)->assertSee('Thermal Print')->assertSee('A4 Print')
+        ->assertSee('lg:grid-cols-[320px_minmax(0,1fr)_300px]')->assertDontSee('Current Sale — Walk-in Customer (optional)')->assertSee('Today Sale')->assertSee('aria-label="Delete item"', false)->assertSee('Walk-in — search customer…')->assertSee('Select product — search…')->assertSee('All Categories — search category…')->assertSee('filteredCategories', false)->assertSee('filteredCustomers', false)->assertSee('filteredProducts', false)->assertSee('selectProduct(p)', false)->assertSee('Thermal Print')->assertSee('A4 Print')->assertSee('bg-[#FFFDF7]', false)
         ->assertDontSee('flex flex-wrap gap-1.5 py-2')->assertDontSee('fmt(received || total)', false)
         ->assertDontSee('Sale Completed');
     $this->actingAs($admin)->get('/admin/sales')->assertOk()
