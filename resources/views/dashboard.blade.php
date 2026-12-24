@@ -1,8 +1,8 @@
 <x-app-layout>
     <x-slot name="header">
-        <div>
-            <h2 class="font-bold text-lg text-navy-900 leading-tight">Dashboard</h2>
-            <p class="text-xs text-slate-500">{{ now()->format(config('freshharvest.datetime_format')) }}</p>
+        <div class="flex items-center justify-between gap-3">
+            <h2 class="font-bold text-lg text-navy-900 leading-tight whitespace-nowrap">Dashboard</h2>
+            <span class="hidden sm:inline-flex rounded-full bg-[#3A1D08] px-4 py-1.5 text-xs font-extrabold text-[#E8B84B] whitespace-nowrap">Design 1 — Classic Gold</span>
         </div>
     </x-slot>
 
@@ -10,94 +10,112 @@
         $rs = fn ($v) => 'Rs '.number_format((float) $v, 2);
         $qty = fn ($v) => rtrim(rtrim(number_format((float) $v, 3), '0'), '.') ?: '0';
         $hasWeekly = collect($charts['weeklySales'])->sum('sales') > 0;
+        $weeklyMax = max(1, collect($charts['weeklySales'])->max('sales'));
+        $categoryMax = max(1, collect($categoryToday['categories'])->max('amount'));
+        $saleChange = $kpis['yesterdaySales'] > 0 ? round((($kpis['todaySales'] - $kpis['yesterdaySales']) / $kpis['yesterdaySales']) * 100) : null;
         $hasMonthly = collect($charts['monthlyRevenue'])->sum('revenue') > 0;
         $hasProfitLoss = collect($charts['profitLoss'])->contains(fn ($m) => $m['grossProfit'] != 0 || $m['expenses'] != 0);
         $hasPurchaseVsSales = collect($charts['purchaseVsSales'])->contains(fn ($m) => $m['revenue'] > 0 || $m['purchases'] > 0);
     @endphp
 
-    <div class="max-w-7xl mx-auto space-y-5">
-        <section class="rounded-3xl bg-gradient-to-r from-navy-900 via-navy-800 to-brand-700 text-white px-6 sm:px-8 py-7 shadow-md ring-1 ring-brand-600/40 overflow-hidden relative">
-            <div class="flex flex-wrap items-center justify-between gap-6 relative">
+    <div class="max-w-7xl mx-auto space-y-4" data-dashboard-design1>
+        <div class="min-w-0">
+            <h3 class="text-2xl sm:text-[28px] font-extrabold text-[#241305] whitespace-nowrap truncate">Welcome back, {{ auth()->user()->name }}</h3>
+            <p class="mt-0.5 text-sm text-[#8A6D3B] whitespace-nowrap truncate">{{ $shop['shop_name'] }} &bull; {{ now()->format('l, '.config('freshharvest.date_format')) }}</p>
+        </div>
+
+        <section class="rounded-[22px] bg-[#3A1D08] text-white px-5 sm:px-7 py-5 shadow-md overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-5">
                 <div class="min-w-0 flex-1">
-                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-200 whitespace-nowrap">Welcome back</p>
-                    <h3 class="mt-1 text-2xl sm:text-3xl font-extrabold whitespace-nowrap truncate">{{ auth()->user()->name }}</h3>
-                    <p class="mt-2 text-base font-bold text-white whitespace-nowrap truncate">{{ $shop['shop_name'] }}</p>
-                    <p class="mt-1 text-sm text-brand-100 whitespace-nowrap truncate">Kaju &nbsp;&bull;&nbsp; Pista &nbsp;&bull;&nbsp; Badam &nbsp;&bull;&nbsp; Khajoor &nbsp;&mdash;&nbsp; Fresh &amp; Pure</p>
-                    <div class="mt-4 flex flex-wrap items-center gap-2.5">
-                        <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-bold ring-1 ring-white/25 whitespace-nowrap">{{ now()->format('l, '.config('freshharvest.date_format')) }}</span>
-                        <a href="{{ route('admin.reports.category-daily') }}" class="inline-flex items-center gap-2 rounded-full bg-brand-500 px-4 py-1.5 text-xs font-extrabold text-white shadow whitespace-nowrap hover:bg-brand-400"><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg>Daily Sale Report</a>
-                    </div>
+                    <h4 class="text-base xl:text-[20px] font-extrabold whitespace-nowrap truncate">Kaju &bull; Pista &bull; Badam &bull; Khajoor &mdash; Fresh &amp; Pure</h4>
+                    <p class="mt-1 text-sm text-[#E8D9B8] whitespace-nowrap truncate">Premium dry fruits, daily fresh sale report ready hai</p>
+                    @unless ($profileComplete)
+                        @can('settings.view')
+                            <p class="mt-3 inline-flex flex-wrap items-center gap-2 rounded-lg bg-white/10 px-3 py-2 text-sm">
+                                Shop phone/address are not set yet.
+                                <a href="{{ route('admin.settings.edit') }}" class="font-semibold underline underline-offset-2">Complete the profile in Settings</a>
+                            </p>
+                        @endcan
+                    @endunless
                 </div>
-                <div class="flex flex-col items-start sm:items-end gap-4 shrink-0">
-                    <div class="flex items-start gap-3 sm:gap-4">
-                        @foreach ([['kaju','Kaju'],['pista','Pista'],['badam','Badam'],['khajoor','Khajoor']] as [$fruit,$label])
-                            <figure class="text-center">
-                                <img src="{{ \App\Support\DryFruitPhotos::url($fruit) }}" alt="{{ $label }}" class="h-16 w-20 sm:h-[4.5rem] sm:w-24 rounded-2xl object-cover ring-2 ring-white/80 shadow-lg">
-                                <figcaption class="mt-1.5 text-[11px] font-bold tracking-wide text-brand-50 whitespace-nowrap">{{ $label }}</figcaption>
-                            </figure>
-                        @endforeach
-                    </div>
-                    <a href="{{ route('home') }}" class="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-extrabold text-brand-800 shadow-md whitespace-nowrap transition hover:-translate-y-0.5 hover:shadow-lg">
-                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 11l9-8 9 8v9a2 2 0 01-2 2h-4v-7h-6v7H5a2 2 0 01-2-2z"/></svg> Homepage
-                    </a>
+                <div class="flex items-center gap-3 shrink-0">
+                    @foreach ([['kaju','Kaju'],['pista','Pista'],['badam','Badam'],['khajoor','Khajoor']] as [$fruit,$label])
+                        <figure class="text-center rounded-2xl bg-[#FFF8E8] p-1.5 pb-1 shadow">
+                            <img src="{{ \App\Support\DryFruitPhotos::url($fruit) }}" alt="{{ $label }}" class="h-12 w-14 sm:h-14 sm:w-16 rounded-xl object-cover">
+                            <figcaption class="mt-1 text-[11px] font-extrabold text-[#3A1D08] whitespace-nowrap">{{ $label }}</figcaption>
+                        </figure>
+                    @endforeach
+                    <a href="{{ route('home') }}" class="inline-flex items-center gap-2 rounded-xl bg-[#C9962E] px-5 py-3 text-sm font-extrabold text-white shadow whitespace-nowrap hover:bg-[#B8860B]">Homepage <span aria-hidden="true">&rarr;</span></a>
                 </div>
             </div>
-            @unless ($profileComplete)
-                @can('settings.view')
-                    <p class="mt-4 inline-flex flex-wrap items-center gap-2 rounded-lg bg-white/10 px-3 py-2 text-sm relative">
-                        Shop phone/address are not set yet.
-                        <a href="{{ route('admin.settings.edit') }}" class="font-semibold underline underline-offset-2">Complete the profile in Settings</a>
-                    </p>
-                @endcan
-            @endunless
         </section>
 
-        {{-- KPI cards (real aggregates) --}}
         <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" aria-label="Today summary">
-            @foreach ([
-                ['Today\'s Sales', $kpis['todaySales'], 'shopping-basket', 'Revenue recorded today'],
-                ['Yesterday\'s Sales', $kpis['yesterdaySales'], 'history', 'Pichle din ki sale'],
-                ['Today\'s Expenses', $kpis['todayExpenses'], 'wallet', 'Operating expenses today'],
-                ['Today\'s Gross Profit', $kpis['grossProfit'], 'trending-up', 'Sales less batch cost'],
-                ['Today\'s Net Profit', $kpis['netProfit'], 'circle-dollar-sign', 'After expenses & '.$rs($todayWastage).' wastage'],
-                ['Today\'s Invoices', $kpis['todayInvoices'], 'receipt-text', 'Aaj ke total bill'],
-                ['Total Receivables', $kpis['receivables'], 'hand-coins', 'Customer udhar outstanding'],
-                ['Category Sale Report', $kpis['todaySales'], 'chart-column', 'Category-wise daily sale'],
-            ] as [$label, $value, $icon, $hint])
-                <div class="rounded-2xl bg-white ring-1 ring-slate-200 px-4 sm:px-5 py-5 shadow-sm hover:shadow transition">
-                    <div class="flex items-start justify-between gap-2">
-                        <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wide text-slate-500">{{ $label }}</p>
-                        <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
-                            <i data-lucide="{{ $icon }}" class="h-4 w-4"></i>
-                        </span>
-                    </div>
-                    <p class="mt-2 text-xl sm:text-2xl font-bold break-words {{ $value < 0 ? 'text-red-600' : 'text-navy-900' }}">{{ $label === "Today's Invoices" ? number_format($value) : $rs($value) }}</p>
-                    <p class="mt-1 text-xs text-slate-500">{{ $hint }}</p>
-                </div>
-            @endforeach
-        </section>
-
-        {{-- Charts --}}
-        
-        {{-- Category-wise today sale (admin main focus) --}}
-        <section class="rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm overflow-hidden">
-            <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center gap-3">
-                <h3 class="font-bold text-navy-900 whitespace-nowrap flex-1">Today Category-wise Sale</h3>
-                <span class="text-sm font-bold whitespace-nowrap">Yesterday: {{ $rs($kpis['yesterdaySales']) }}</span>
-                <a href="{{ route('admin.reports.category-daily') }}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-bold text-white whitespace-nowrap hover:bg-brand-700">Daily Sale Report</a>
-                <a href="{{ route('admin.reports.category-daily.print') }}" target="_blank" class="rounded-lg bg-navy-900 px-4 py-2 text-sm font-bold text-white whitespace-nowrap">A4 Print</a>
+            <div class="rounded-2xl bg-white ring-1 ring-[#EADFC6] px-5 py-4 shadow-sm">
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#8A6D3B] whitespace-nowrap">Today Sale</p>
+                <p class="mt-1.5 text-2xl sm:text-[28px] font-extrabold text-[#241305] whitespace-nowrap">{{ $rs($kpis['todaySales']) }}</p>
+                <p class="mt-1 text-xs font-bold {{ $saleChange !== null && $saleChange < 0 ? 'text-red-600' : 'text-emerald-600' }} whitespace-nowrap">
+                    @if ($saleChange === null) Aaj ki sale @else {{ $saleChange >= 0 ? '▲' : '▼' }} {{ abs($saleChange) }}% kal se {{ $saleChange >= 0 ? 'zyada' : 'kam' }} @endif
+                </p>
             </div>
-            @forelse($categoryToday['categories'] as $cat)
-                <div class="px-5 py-3 flex items-center gap-3 border-b border-slate-50 last:border-0 text-sm">
-                    <span class="font-bold text-brand-800 whitespace-nowrap truncate flex-1">{{ $cat['name'] }}</span>
-                    <span class="text-slate-500 whitespace-nowrap">{{ $qty($cat['qty']) }} qty</span>
-                    <span class="font-extrabold text-navy-900 whitespace-nowrap">{{ $rs($cat['amount']) }}</span>
-                </div>
-            @empty
-                <p class="px-5 py-6 text-center text-sm text-slate-500">Aaj abhi koi sale nahi hui.</p>
-            @endforelse
+            <div class="rounded-2xl bg-white ring-1 ring-[#EADFC6] px-5 py-4 shadow-sm">
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#8A6D3B] whitespace-nowrap">Yesterday Sale</p>
+                <p class="mt-1.5 text-2xl sm:text-[28px] font-extrabold text-[#241305] whitespace-nowrap">{{ $rs($kpis['yesterdaySales']) }}</p>
+                <p class="mt-1 text-xs font-bold text-emerald-600 whitespace-nowrap">Kal ka total</p>
+            </div>
+            <div class="rounded-2xl bg-white ring-1 ring-[#EADFC6] px-5 py-4 shadow-sm">
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#8A6D3B] whitespace-nowrap">Expenses (Today)</p>
+                <p class="mt-1.5 text-2xl sm:text-[28px] font-extrabold text-[#241305] whitespace-nowrap">{{ $rs($kpis['todayExpenses']) }}</p>
+                <p class="mt-1 text-xs font-bold text-red-600 whitespace-nowrap">▼ Aaj ke kharche</p>
+            </div>
+            <div class="rounded-2xl bg-white ring-1 ring-[#EADFC6] px-5 py-4 shadow-sm">
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#8A6D3B] whitespace-nowrap">Profit (Today)</p>
+                <p class="mt-1.5 text-2xl sm:text-[28px] font-extrabold {{ $kpis['netProfit'] < 0 ? 'text-red-600' : 'text-[#241305]' }} whitespace-nowrap">{{ $rs($kpis['netProfit']) }}</p>
+                <p class="mt-1 text-xs font-bold text-emerald-600 whitespace-nowrap">▲ Munafa</p>
+            </div>
         </section>
 
+        <section class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+            <div class="lg:col-span-3 rounded-2xl bg-white ring-1 ring-[#EADFC6] shadow-sm px-5 py-4">
+                <h3 class="font-extrabold text-[#241305] whitespace-nowrap">Last 7 Days Sale</h3>
+                <p class="text-xs text-[#8A6D3B] whitespace-nowrap">Rozana sale — asal records se</p>
+                <div class="mt-4 flex h-44 items-end gap-2 sm:gap-3" role="img" aria-label="Last 7 days sale chart">
+                    @foreach ($charts['weeklySales'] as $day)
+                        <div class="flex min-w-0 flex-1 flex-col items-center justify-end gap-1.5 h-full">
+                            <span class="text-[11px] font-extrabold text-[#6B4A12] whitespace-nowrap">{{ $day['sales'] >= 1000 ? round($day['sales'] / 1000).'k' : $rs($day['sales']) }}</span>
+                            <div class="w-full max-w-16 rounded-t-lg bg-gradient-to-t from-[#B8860B] to-[#E3B341]" style="height: {{ max(3, round(($day['sales'] / $weeklyMax) * 118)) }}px"></div>
+                            <span class="text-[11px] font-semibold text-[#8A6D3B] whitespace-nowrap">{{ $loop->last ? 'Today' : \Illuminate\Support\Str::before($day['label'], ' ') }}</span>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
+            <div class="lg:col-span-2 rounded-2xl bg-white ring-1 ring-[#EADFC6] shadow-sm px-5 py-4">
+                <h3 class="font-extrabold text-[#241305] whitespace-nowrap">Today Category-wise Sale</h3>
+                <p class="text-xs text-[#8A6D3B] whitespace-nowrap">Aaj ki sale category ke hisaab se</p>
+                <div class="mt-4 space-y-4">
+                    @forelse ($categoryToday['categories'] as $cat)
+                        <div>
+                            <div class="flex items-center justify-between gap-3 text-sm">
+                                <span class="font-bold text-[#3A1D08] whitespace-nowrap truncate">{{ $cat['name'] }}</span>
+                                <span class="font-extrabold text-[#241305] whitespace-nowrap">{{ $rs($cat['amount']) }}</span>
+                            </div>
+                            <div class="mt-1.5 h-2 rounded-full bg-[#F1E4C3] overflow-hidden">
+                                <div class="h-full rounded-full bg-[#C9962E]" style="width: {{ max(2, round(($cat['amount'] / $categoryMax) * 100)) }}%"></div>
+                            </div>
+                        </div>
+                    @empty
+                        <p class="py-6 text-center text-sm text-slate-500">Aaj abhi koi sale nahi hui.</p>
+                    @endforelse
+                </div>
+                <div class="mt-5 flex items-center justify-between gap-3">
+                    <a href="{{ route('admin.reports.category-daily') }}" class="rounded-full bg-[#FBF0D2] px-4 py-1.5 text-xs font-extrabold text-[#8A5A00] whitespace-nowrap hover:bg-[#F5E2AE]">Daily Sale Report</a>
+                    <a href="{{ route('admin.reports.category-daily.print') }}" target="_blank" class="rounded-full bg-[#FBF0D2] px-4 py-1.5 text-xs font-extrabold text-[#8A5A00] whitespace-nowrap hover:bg-[#F5E2AE]">A4 Print</a>
+                </div>
+            </div>
+        </section>
+
+        {{-- Baqi real sections neeche --}}
         <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
             <div class="lg:col-span-2 rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm px-5 py-5">
                 <div class="flex items-center justify-between gap-3">
