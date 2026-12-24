@@ -20,12 +20,14 @@
             <p class="font-bold truncate whitespace-nowrap">{{ \App\Models\Setting::shopName() }}</p>
             <span class="hidden md:inline rounded-full bg-accent-500 text-navy-950 px-3 py-1 text-xs font-extrabold whitespace-nowrap">POS — Invoice Style</span>
             <div class="flex-1"></div>
-            <div class="relative w-56 hidden sm:block">
-                <input x-model="search" @keydown.enter.prevent="barcodeEnter()" type="search" placeholder="Search product…"
-                       class="w-full rounded-full border-0 py-2 pl-4 pr-3 text-sm text-slate-800 focus:ring-2 focus:ring-accent-400">
-            </div>
-            <a href="{{ route('admin.sales.index') }}" class="rounded-lg bg-white/10 px-3 py-2 text-sm font-semibold hover:bg-white/20 whitespace-nowrap">Sales</a>
-            <a href="{{ route('dashboard') }}" class="text-sm font-bold hover:underline whitespace-nowrap">Dashboard</a>
+            <a href="{{ route('admin.sales.index') }}" class="inline-flex h-10 items-center gap-2 rounded-xl bg-white/10 px-4 text-sm font-extrabold text-white ring-1 ring-white/25 shadow-sm transition hover:bg-white/20 hover:-translate-y-px whitespace-nowrap">
+                <svg class="h-[18px] w-[18px] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 3h10v18l-2-1.5L13 21l-1-1.5L11 21l-2-1.5L7 21zM10 8h4m-4 4h4"/></svg>
+                Sales
+            </a>
+            <a href="{{ route('dashboard') }}" class="inline-flex h-10 items-center gap-2 rounded-xl bg-accent-500 px-4 text-sm font-extrabold text-navy-950 shadow-md ring-1 ring-accent-300 transition hover:bg-accent-400 hover:-translate-y-px whitespace-nowrap">
+                <svg class="h-[18px] w-[18px] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10-3a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1h-4a1 1 0 01-1-1v-7z"/></svg>
+                Dashboard
+            </a>
         </div>
     </header>
 
@@ -40,7 +42,7 @@
                 </div>
             </div>
             <input x-model="search" @keydown.enter.prevent="barcodeEnter()" type="search" placeholder="Search dry fruit, SKU or barcode + Enter…"
-                   class="sm:hidden mt-2 w-full rounded-xl border-slate-300 py-2.5 text-sm focus:border-brand-500 focus:ring-brand-500">
+                   class="mt-2 w-full rounded-xl border-slate-300 py-2.5 text-sm focus:border-brand-500 focus:ring-brand-500">
             {{-- Category searchable dropdown --}}
             <div class="relative py-2" @click.outside="categoryOpen=false">
                 <input x-model="categorySearch" @focus="categoryOpen=true" @input="categoryOpen=true"
@@ -142,7 +144,7 @@
         {{-- Today + payment (right) — Design 1 Classic Gold Panel --}}
         <aside class="order-3 lg:min-h-0">
             <div class="rounded-2xl bg-[#FFFDF7] ring-1 ring-amber-300 shadow-sm p-3.5 flex flex-col gap-2.5 lg:h-full lg:overflow-y-auto">
-                <h2 class="text-lg font-extrabold text-[#3B2314] whitespace-nowrap">☀ Today</h2>
+                <h2 class="text-lg font-extrabold text-[#3B2314] whitespace-nowrap">Today</h2>
                 <div class="grid grid-cols-3 gap-2 text-center">
                     <div class="rounded-xl bg-[#FAF0D7] ring-1 ring-amber-200 px-1 py-2 min-w-0"><p class="text-[11px] text-slate-600 whitespace-nowrap">Today Sale</p><p class="font-extrabold text-[#3B2314] text-[13px] whitespace-nowrap truncate">Rs {{ number_format((float) $todaySale, 0) }}</p></div>
                     <div class="rounded-xl bg-[#FAF0D7] ring-1 ring-amber-200 px-1 py-2"><p class="text-[11px] text-slate-600 whitespace-nowrap">Invoices</p><p class="font-extrabold text-[#3B2314]">{{ $todayInvoices }}</p></div>
