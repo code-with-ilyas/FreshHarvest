@@ -16,34 +16,35 @@
     @endphp
 
     <div class="max-w-7xl mx-auto space-y-5">
-        <section class="rounded-2xl bg-gradient-to-r from-navy-800 via-brand-700 to-brand-600 text-white px-5 sm:px-6 py-6 shadow-sm">
-            <div class="flex flex-wrap items-start justify-between gap-4">
-                <div class="min-w-0">
-                    <h3 class="text-xl font-bold">Welcome, {{ auth()->user()->name }}</h3>
-                    <p class="mt-1 text-sm text-brand-100">
-                        {{ $shop['shop_name'] }} — {{ \App\Models\Setting::tagline() }}.
-                        Every figure below comes from real records; a fresh shop honestly shows zero.
-                    </p>
-                </div>
-                <div class="flex flex-col items-start sm:items-end gap-3">
-                    <span class="rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold ring-1 ring-white/20">
-                        {{ now()->format('l, '.config('freshharvest.date_format')) }}
-                    </span>
-                    <div class="flex items-center gap-2">
-                        <span class="flex -space-x-3">
-                            @foreach (['kaju','pista','badam','khajoor'] as $fruit)
-                                <img src="{{ asset('images/dry-fruits/'.$fruit.'.svg') }}" alt="{{ ucfirst($fruit) }}" class="h-11 w-14 rounded-xl object-cover ring-2 ring-white/70 shadow">
-                            @endforeach
-                        </span>
-                        <a href="{{ route('home') }}" class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-brand-800 shadow transition hover:-translate-y-0.5">
-                            <i data-lucide="home" class="h-4 w-4"></i> Homepage
-                        </a>
+        <section class="rounded-3xl bg-gradient-to-r from-navy-900 via-navy-800 to-brand-700 text-white px-6 sm:px-8 py-7 shadow-md ring-1 ring-brand-600/40 overflow-hidden relative">
+            <div class="flex flex-wrap items-center justify-between gap-6 relative">
+                <div class="min-w-0 flex-1">
+                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-200 whitespace-nowrap">Welcome back</p>
+                    <h3 class="mt-1 text-2xl sm:text-3xl font-extrabold whitespace-nowrap truncate">{{ auth()->user()->name }}</h3>
+                    <p class="mt-2 text-base font-bold text-white whitespace-nowrap truncate">{{ $shop['shop_name'] }}</p>
+                    <p class="mt-1 text-sm text-brand-100 whitespace-nowrap truncate">Kaju &nbsp;&bull;&nbsp; Pista &nbsp;&bull;&nbsp; Badam &nbsp;&bull;&nbsp; Khajoor &nbsp;&mdash;&nbsp; Fresh &amp; Pure</p>
+                    <div class="mt-4 flex flex-wrap items-center gap-2.5">
+                        <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-bold ring-1 ring-white/25 whitespace-nowrap">{{ now()->format('l, '.config('freshharvest.date_format')) }}</span>
+                        <a href="{{ route('admin.reports.category-daily') }}" class="inline-flex items-center gap-2 rounded-full bg-brand-500 px-4 py-1.5 text-xs font-extrabold text-white shadow whitespace-nowrap hover:bg-brand-400"><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg>Daily Sale Report</a>
                     </div>
+                </div>
+                <div class="flex flex-col items-start sm:items-end gap-4 shrink-0">
+                    <div class="flex items-start gap-3 sm:gap-4">
+                        @foreach ([['kaju','Kaju'],['pista','Pista'],['badam','Badam'],['khajoor','Khajoor']] as [$fruit,$label])
+                            <figure class="text-center">
+                                <img src="{{ asset('images/dry-fruits/'.$fruit.'.svg') }}" alt="{{ $label }}" class="h-16 w-20 sm:h-[4.5rem] sm:w-24 rounded-2xl object-cover ring-2 ring-white/80 shadow-lg">
+                                <figcaption class="mt-1.5 text-[11px] font-bold tracking-wide text-brand-50 whitespace-nowrap">{{ $label }}</figcaption>
+                            </figure>
+                        @endforeach
+                    </div>
+                    <a href="{{ route('home') }}" class="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-extrabold text-brand-800 shadow-md whitespace-nowrap transition hover:-translate-y-0.5 hover:shadow-lg">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 11l9-8 9 8v9a2 2 0 01-2 2h-4v-7h-6v7H5a2 2 0 01-2-2z"/></svg> Homepage
+                    </a>
                 </div>
             </div>
             @unless ($profileComplete)
                 @can('settings.view')
-                    <p class="mt-3 inline-flex flex-wrap items-center gap-2 rounded-lg bg-white/10 px-3 py-2 text-sm">
+                    <p class="mt-4 inline-flex flex-wrap items-center gap-2 rounded-lg bg-white/10 px-3 py-2 text-sm relative">
                         Shop phone/address are not set yet.
                         <a href="{{ route('admin.settings.edit') }}" class="font-semibold underline underline-offset-2">Complete the profile in Settings</a>
                     </p>

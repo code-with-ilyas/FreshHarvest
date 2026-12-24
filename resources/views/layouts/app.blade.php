@@ -96,6 +96,10 @@
                             <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg>
                             Reports
                         </a>
+                        <a href="{{ route('admin.reports.category-daily') }}"
+                           class="ml-8 flex items-center gap-2 px-3 py-2 rounded-lg text-sm whitespace-nowrap {{ request()->routeIs('admin.reports.category-daily*') ? 'bg-brand-600 text-white font-semibold' : 'text-navy-200 hover:bg-white/10' }}">
+                            Daily Sale Report
+                        </a>
                     @endcan
 
                     @can('employees.view')
