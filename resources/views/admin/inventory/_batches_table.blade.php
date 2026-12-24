@@ -2,6 +2,7 @@
     <table class="w-full text-sm">
         <thead>
             <tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+                <th class="px-4 py-3 font-semibold">S.No</th>
                 <th class="px-6 py-3 font-semibold">Batch</th>
                 <th class="px-6 py-3 font-semibold">Product</th>
                 <th class="px-6 py-3 font-semibold hidden md:table-cell">Supplier</th>
@@ -16,6 +17,7 @@
             @forelse ($batches as $batch)
                 @php $age = (int) $batch->purchase_date->diffInDays(now()); @endphp
                 <tr class="hover:bg-slate-50">
+                    <td class="px-4 py-3.5 font-semibold text-slate-500">{{ $loop->iteration + ($batches->firstItem() ? $batches->firstItem() - 1 : 0) }}</td>
                     <td class="px-6 py-3.5 font-semibold text-slate-800 whitespace-nowrap">{{ $batch->batch_no ?? '#'.$batch->id }}</td>
                     <td class="px-6 py-3.5 text-slate-700">{{ $batch->product?->name ?? '—' }}</td>
                     <td class="px-6 py-3.5 hidden md:table-cell text-slate-600">{{ $batch->supplier?->name ?? '—' }}</td>
@@ -26,7 +28,7 @@
                     <td class="px-6 py-3.5 font-semibold text-slate-800 whitespace-nowrap">Rs {{ number_format((float) $batch->quantity_remaining * (float) $batch->unit_cost, 2) }}</td>
                 </tr>
             @empty
-                <tr><td colspan="8" class="px-6 py-10 text-center text-slate-500">No batches found. Batches are created by purchases.</td></tr>
+                <tr><td colspan="9" class="px-6 py-10 text-center text-slate-500">No batches found. Batches are created by purchases.</td></tr>
             @endforelse
         </tbody>
     </table>

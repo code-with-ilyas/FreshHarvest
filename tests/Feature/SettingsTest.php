@@ -91,7 +91,7 @@ test('first logo upload works and the logo shows in branding', function () {
         ])
         ->assertSessionHas('success');
 
-    expect(Setting::logoUrl())->toBeNull();
+    expect(Setting::logoUrl())->toContain('dry-fruit-logo.svg');
 });
 
 test('invalid logo file is rejected with a validation error', function () {

@@ -1,7 +1,7 @@
 <div class="overflow-x-auto">
     <table class="w-full text-sm">
         <thead>
-            <tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+            <tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500"><th class="px-4 py-3 font-semibold">S.No</th>
                 <th class="px-6 py-3 font-semibold">Customer</th>
                 <th class="px-6 py-3 font-semibold hidden md:table-cell">Phone</th>
                 <th class="px-6 py-3 font-semibold">Balance (Udhar)</th>
@@ -12,7 +12,7 @@
         </thead>
         <tbody class="divide-y divide-slate-100">
             @forelse ($customers as $customer)
-                <tr class="hover:bg-slate-50">
+                <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-semibold text-slate-500 whitespace-nowrap">{{ $loop->iteration + ($customers->firstItem() ? $customers->firstItem() - 1 : 0) }}</td>
                     <td class="px-6 py-3.5">
                         <a href="{{ route('admin.customers.show', $customer) }}" class="font-semibold text-navy-900 hover:text-brand-700">{{ $customer->name }}</a>
                         @if ($customer->email)<span class="block text-xs text-slate-500">{{ $customer->email }}</span>@endif
@@ -49,7 +49,7 @@
                     </td>
                 </tr>
             @empty
-                <tr><td colspan="6" class="px-6 py-10 text-center text-slate-500">No customers found. Add your first customer.</td></tr>
+                <tr><td colspan="7" class="px-6 py-10 text-center text-slate-500">No customers found. Add your first customer.</td></tr>
             @endforelse
         </tbody>
     </table>

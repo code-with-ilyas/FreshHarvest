@@ -17,10 +17,14 @@ class ReportController extends Controller
         'purchases'=>'Purchase Report','profit-loss'=>'Profit & Loss','expenses'=>'Expense Report','wastage'=>'Wastage Report',
         'stock-valuation'=>'Stock Valuation','stock-movement'=>'Stock Movement','customer-ledger'=>'Customer Ledger Summary',
         'supplier-ledger'=>'Supplier Ledger Summary','cashbook'=>'Cashbook Summary','payments'=>'Payment History',
-        'best-selling'=>'Best Selling Fruits','slow-moving'=>'Slow Moving Products',
+        'best-selling'=>'Best Selling Dry Fruits','slow-moving'=>'Slow Moving Products',
     ];
     public function index(Request $request): View
     {
+        // Reports khulte hi category-wise daily sale report (main report).
+        if (! $request->has('report')) {
+            return $this->categoryDaily($request);
+        }
         [$type,$from,$to]=$this->params($request);
         $report=$this->build($type,$from,$to);
         return view('admin.reports.index',compact('type','from','to','report')+['reports'=>self::REPORTS]);
@@ -49,8 +53,8 @@ class ReportController extends Controller
     /** Category-wise daily sale report (Dry Fruit Shop main report). */
     public function categoryDaily(Request $request): View
     {
-        $data = $this->categoryDailyData($request->query('date'));
-        return view('admin.reports.category-daily', $data);
+        $data = $this->categoryDailyData($request->query('date'), $request->query('q'));
+        return view('admin.reports.category-daily', $data + ['reports' => self::REPORTS]);
     }
     public function categoryDailyPrint(Request $request): View
     {
@@ -60,7 +64,7 @@ class ReportController extends Controller
             'phone' => Setting::get('shop_phone'), 'address' => Setting::get('shop_address'),
         ]);
     }
-    public static function categoryDailyData(?string $dateInput): array
+    public static function categoryDailyData(?string $dateInput, ?string $search = null): array
     {
         try { $date = $dateInput ? Carbon::parse($dateInput) : today(); }
         catch (\Throwable) { $date = today(); }
@@ -110,7 +114,26 @@ class ReportController extends Controller
         $prevTotal = round((float) Sale::whereDate('sale_date', $prevStr)->sum('total_amount')
             - (float) Sale::whereDate('sale_date', $prevStr)->sum('returned_amount'), 2);
 
+        $search = trim((string) $search);
+        $matchedSales = collect();
+        if ($search !== '') {
+            $q = strtolower($search);
+            $categories = array_values(array_filter(array_map(function ($cat) use ($q) {
+                if (str_contains(strtolower($cat['name']), $q)) return $cat;
+                $cat['items'] = array_values(array_filter($cat['items'],
+                    fn ($i) => str_contains(strtolower($i['name']), $q)));
+                $cat['qty'] = round(array_sum(array_column($cat['items'], 'qty')), 3);
+                $cat['amount'] = round(array_sum(array_column($cat['items'], 'amount')), 2);
+                return $cat;
+            }, $categories), fn ($cat) => ! empty($cat['items'])));
+            $matchedSales = Sale::with('customer')->whereDate('sale_date', $dateStr)
+                ->where(fn ($w) => $w->where('invoice_no', 'like', '%'.$search.'%')
+                    ->orWhereHas('customer', fn ($c) => $c->where('name', 'like', '%'.$search.'%')
+                        ->orWhere('phone', 'like', '%'.$search.'%')))
+                ->latest('id')->limit(10)->get();
+        }
         return [
+            'search' => $search, 'matchedSales' => $matchedSales,
             'date' => $dateStr, 'prevDate' => $prevStr, 'categories' => $categories,
             'grandTotal' => $grandTotal, 'prevTotal' => $prevTotal,
             'difference' => round($grandTotal - $prevTotal, 2),

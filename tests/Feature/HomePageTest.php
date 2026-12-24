@@ -47,9 +47,9 @@ test('login page loads with redesigned form', function () {
 
 test('home page shows local dry fruit images and dashboard links back to homepage', function () {
     foreach (['kaju','pista','badam','akhrot','kishmish','khajoor'] as $fruit) {
-        expect(file_exists(public_path("images/dry-fruits/{$fruit}.svg")))->toBeTrue();
+        expect(file_exists(public_path("images/dry-fruits/photos/{$fruit}.jpg")))->toBeTrue();
     }
-    $this->get('/')->assertOk()->assertSee('images/dry-fruits/kaju.svg')->assertSee('Khajoor Dates');
+    $this->get('/')->assertOk()->assertSee('data:image/jpeg;base64,', false)->assertSee('Khajoor Dates');
 
     $this->seed(RolePermissionSeeder::class);
     $user = User::factory()->create(['is_active' => true]);

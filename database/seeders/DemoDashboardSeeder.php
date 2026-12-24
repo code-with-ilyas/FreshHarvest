@@ -38,17 +38,17 @@ class DemoDashboardSeeder extends Seeder
             $today = CarbonImmutable::today();
 
             $category = Category::updateOrCreate(
-                ['slug' => 'fresh-fruits'],
-                ['name' => 'Fresh Fruits', 'is_active' => true]
+                ['slug' => 'kaju-pista'],
+                ['name' => 'Kaju Pista', 'is_active' => true]
             );
 
             $productData = [
                 // name, sku, purchase, selling, stock, minimum
-                ['Apple', 'DEMO-APPLE', 240, 360, 18, 25],
-                ['Banana', 'DEMO-BANANA', 110, 180, 42, 20],
-                ['Mango', 'DEMO-MANGO', 320, 520, 8, 15],
-                ['Orange', 'DEMO-ORANGE', 160, 260, 65, 25],
-                ['Grapes', 'DEMO-GRAPES', 280, 450, 12, 10],
+                ['Kaju', 'DEMO-KAJU', 240, 360, 18, 25],
+                ['Pista', 'DEMO-PISTA', 110, 180, 42, 20],
+                ['Badam', 'DEMO-BADAM', 320, 520, 8, 15],
+                ['Akhrot', 'DEMO-AKHROT', 160, 260, 65, 25],
+                ['Kishmish', 'DEMO-KISHMISH', 280, 450, 12, 10],
             ];
 
             $products = collect($productData)->mapWithKeys(function (array $row) use ($category) {
@@ -146,13 +146,13 @@ class DemoDashboardSeeder extends Seeder
             }
 
             // Current remaining batches: two deliberately need attention
-            // (aging Apple, Mango expiring tomorrow) for the alert cards.
+            // (aging Kaju, Badam expiring tomorrow) for the alert cards.
             $batchData = [
-                ['Apple', 6, 18, 252, 2],
-                ['Banana', 1, 42, 116, 6],
-                ['Mango', 4, 8, 338, 1],
-                ['Orange', 0, 65, 166, 9],
-                ['Grapes', 2, 12, 294, 5],
+                ['Kaju', 6, 18, 252, 2],
+                ['Pista', 1, 42, 116, 6],
+                ['Badam', 4, 8, 338, 1],
+                ['Akhrot', 0, 65, 166, 9],
+                ['Kishmish', 2, 12, 294, 5],
             ];
             foreach ($batchData as $index => [$name, $age, $remaining, $unitCost, $expiryInDays]) {
                 $product = $products[$name];
@@ -251,7 +251,7 @@ class DemoDashboardSeeder extends Seeder
             ]);
 
             Wastage::create([
-                'product_id' => $products['Mango']->id,
+                'product_id' => $products['Badam']->id,
                 'quantity' => 1.5,
                 'reason' => 'rotten',
                 'cost_amount' => 507,
@@ -259,7 +259,7 @@ class DemoDashboardSeeder extends Seeder
                 'notes' => 'Sample demo wastage',
             ]);
             Wastage::create([
-                'product_id' => $products['Banana']->id,
+                'product_id' => $products['Pista']->id,
                 'quantity' => 2.25,
                 'reason' => 'damaged',
                 'cost_amount' => 261,

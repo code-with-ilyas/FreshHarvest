@@ -179,15 +179,15 @@ test('cashier cannot create purchases or suppliers', function () {
     $this->actingAs($cashier)->post('/admin/suppliers', ['name' => 'X'])->assertForbidden();
 });
 
-test('demo seeders together create no duplicate fruits', function () {
+test('demo seeders together create no duplicate dry fruits', function () {
     $this->seed(DemoDashboardSeeder::class);
     $this->seed(DemoProductSeeder::class);
     $this->seed(DemoProductSeeder::class);
 
     $names = Product::pluck('name')->map(fn ($n) => strtolower($n));
     expect($names->count())->toBe($names->unique()->count())
-        ->and(Product::where('name', 'Apple')->count())->toBe(1)
-        ->and(Product::where('name', 'Watermelon')->count())->toBe(1);
+        ->and(Product::where('name', 'Kaju')->count())->toBe(1)
+        ->and(Product::where('name', 'Khajoor')->count())->toBe(1);
 });
 
 test('cleanup command lists duplicates dry-run and deletes only with force', function () {

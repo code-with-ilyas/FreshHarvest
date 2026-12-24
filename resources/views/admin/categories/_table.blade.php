@@ -1,7 +1,7 @@
 <div class="overflow-x-auto">
     <table class="w-full text-sm">
         <thead>
-            <tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+            <tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500"><th class="px-4 py-3 font-semibold">S.No</th>
                 <th class="px-6 py-3 font-semibold">Category</th>
                 <th class="px-6 py-3 font-semibold">Products</th>
                 <th class="px-6 py-3 font-semibold hidden sm:table-cell">Status</th>
@@ -10,7 +10,7 @@
         </thead>
         <tbody class="divide-y divide-slate-100">
             @forelse ($categories as $category)
-                <tr class="hover:bg-slate-50">
+                <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-semibold text-slate-500 whitespace-nowrap">{{ $loop->iteration + ($categories->firstItem() ? $categories->firstItem() - 1 : 0) }}</td>
                     <td class="px-6 py-3.5">
                         <span class="flex items-center gap-3">
                             @if ($category->imageUrl())
@@ -45,7 +45,7 @@
                     </td>
                 </tr>
             @empty
-                <tr><td colspan="4" class="px-6 py-10 text-center text-slate-500">No categories found. Add your first category.</td></tr>
+                <tr><td colspan="5" class="px-6 py-10 text-center text-slate-500">No categories found. Add your first category.</td></tr>
             @endforelse
         </tbody>
     </table>

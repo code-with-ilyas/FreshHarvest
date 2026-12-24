@@ -70,6 +70,6 @@ class Setting extends Model
 
     public static function logoUrl(): ?string
     {
-        return PublicImage::url(static::get('shop_logo'));
+        return PublicImage::url(static::get('shop_logo')) ?? asset('images/dry-fruit-logo.svg');
     }
 }

@@ -54,9 +54,9 @@
     <div class="absolute -left-40 bottom-0 h-96 w-96 rounded-full bg-brand-400/20 blur-3xl"></div>
 
     {{-- floating fruit chips --}}
-    <div class="fh-float absolute left-[6%] top-32 hidden rounded-2xl bg-white/10 p-3 ring-1 ring-white/20 backdrop-blur lg:block"><img src="{{ asset('images/dry-fruits/kaju.svg') }}" alt="" class="h-10 w-12 rounded-lg object-cover"></div>
-    <div class="fh-float-slow absolute right-[8%] top-40 hidden rounded-2xl bg-white/10 p-3 ring-1 ring-white/20 backdrop-blur lg:block"><img src="{{ asset('images/dry-fruits/pista.svg') }}" alt="" class="h-10 w-12 rounded-lg object-cover"></div>
-    <div class="fh-float absolute bottom-40 left-[12%] hidden rounded-2xl bg-white/10 p-3 ring-1 ring-white/20 backdrop-blur lg:block" style="animation-delay:1.5s"><img src="{{ asset('images/dry-fruits/badam.svg') }}" alt="" class="h-10 w-12 rounded-lg object-cover"></div>
+    <div class="fh-float absolute left-[6%] top-32 hidden rounded-2xl bg-white/10 p-3 ring-1 ring-white/20 backdrop-blur lg:block"><img src="{{ \App\Support\DryFruitPhotos::url('kaju') }}" alt="" class="h-10 w-12 rounded-lg object-cover"></div>
+    <div class="fh-float-slow absolute right-[8%] top-40 hidden rounded-2xl bg-white/10 p-3 ring-1 ring-white/20 backdrop-blur lg:block"><img src="{{ \App\Support\DryFruitPhotos::url('pista') }}" alt="" class="h-10 w-12 rounded-lg object-cover"></div>
+    <div class="fh-float absolute bottom-40 left-[12%] hidden rounded-2xl bg-white/10 p-3 ring-1 ring-white/20 backdrop-blur lg:block" style="animation-delay:1.5s"><img src="{{ \App\Support\DryFruitPhotos::url('badam') }}" alt="" class="h-10 w-12 rounded-lg object-cover"></div>
 
     <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-4 pb-24 pt-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:pb-32 lg:pt-24">
         <div>
@@ -107,7 +107,7 @@
                     @foreach ([['kaju', 'Kaju Cashew', '2.500 KG'], ['pista', 'Pista Pistachio', '1.750 KG'], ['badam', 'Badam Almond', '0.500 KG'], ['khajoor', 'Khajoor Dates', '2 KG']] as [$fruit, $name, $qty])
                         <div class="flex items-center justify-between rounded-2xl bg-slate-50 px-4 py-3 ring-1 ring-slate-100 transition hover:bg-brand-50/60">
                             <span class="flex items-center gap-3">
-                                <img src="{{ asset('images/dry-fruits/'.$fruit.'.svg') }}" alt="{{ $name }}" class="h-11 w-14 rounded-xl object-cover ring-1 ring-slate-200">
+                                <img src="{{ \App\Support\DryFruitPhotos::url($fruit) }}" alt="{{ $name }}" class="h-11 w-14 rounded-xl object-cover ring-1 ring-slate-200">
                                 <span class="text-sm font-bold text-slate-700">{{ $name }}</span>
                             </span>
                             <span class="rounded-lg bg-white px-2.5 py-1 text-sm font-extrabold text-brand-700 ring-1 ring-slate-200">{{ $qty }}</span>
@@ -134,7 +134,7 @@
     <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
         @foreach ([['kaju','Kaju Cashew'],['pista','Pista Pistachio'],['badam','Badam Almond'],['akhrot','Akhrot Walnut'],['kishmish','Kishmish Raisin'],['khajoor','Khajoor Dates']] as [$fruit,$label])
             <figure class="group overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-slate-200/70 transition hover:-translate-y-1 hover:shadow-xl">
-                <img src="{{ asset('images/dry-fruits/'.$fruit.'.svg') }}" alt="{{ $label }}" class="aspect-[4/3] w-full object-contain bg-[#FBF3E4] transition duration-300 group-hover:scale-105" loading="lazy">
+                <img src="{{ \App\Support\DryFruitPhotos::url($fruit) }}" alt="{{ $label }}" class="aspect-[4/3] w-full object-contain bg-[#FBF3E4] transition duration-300 group-hover:scale-105" loading="lazy">
                 <figcaption class="px-4 py-3 text-center text-sm font-extrabold text-navy-950">{{ $label }}</figcaption>
             </figure>
         @endforeach

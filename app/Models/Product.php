@@ -72,7 +72,29 @@ class Product extends Model
 
     public function imageUrl(): ?string
     {
-        return \App\Support\PublicImage::url($this->image);
+        $url = \App\Support\PublicImage::url($this->image);
+        if ($url) {
+            return $url;
+        }
+        // Real dry-fruit photo fallback by product name (local, no hotlink).
+        $name = strtolower((string) $this->name);
+        $map = [
+            'kaju' => 'kaju.jpg', 'cashew' => 'kaju.jpg',
+            'pista' => 'pista.jpg', 'pistachio' => 'pista.jpg',
+            'badam' => 'badam.jpg', 'almond' => 'badam.jpg',
+            'akhrot' => 'akhrot.jpg', 'walnut' => 'akhrot.jpg',
+            'kishmish' => 'kishmish.jpg', 'raisin' => 'kishmish.jpg',
+            'khajoor' => 'khajoor.jpg', 'date' => 'khajoor.jpg',
+            'anjeer' => 'anjeer.jpg', 'fig' => 'anjeer.jpg',
+            'chilgoza' => 'chilgoza.jpg', 'pine' => 'chilgoza.jpg',
+            'moongphali' => 'moongphali.jpg', 'peanut' => 'moongphali.jpg',
+        ];
+        foreach ($map as $key => $file) {
+            if (str_contains($name, $key)) {
+                return \App\Support\DryFruitPhotos::url(str_replace('.jpg', '', $file));
+            }
+        }
+        return \App\Support\DryFruitPhotos::url('mix');
     }
 
     public function isLowStock(): bool

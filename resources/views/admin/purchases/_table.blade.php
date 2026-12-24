@@ -1,7 +1,7 @@
 <div class="overflow-x-auto">
     <table class="w-full text-sm">
         <thead>
-            <tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+            <tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500"><th class="px-4 py-3 font-semibold">S.No</th>
                 <th class="px-6 py-3 font-semibold">Invoice</th>
                 <th class="px-6 py-3 font-semibold hidden md:table-cell">Supplier</th>
                 <th class="px-6 py-3 font-semibold">Total</th>
@@ -13,7 +13,7 @@
         </thead>
         <tbody class="divide-y divide-slate-100">
             @forelse ($purchases as $purchase)
-                <tr class="hover:bg-slate-50">
+                <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-semibold text-slate-500 whitespace-nowrap">{{ $loop->iteration + ($purchases->firstItem() ? $purchases->firstItem() - 1 : 0) }}</td>
                     <td class="px-6 py-3.5">
                         <a href="{{ route('admin.purchases.show', $purchase) }}" class="font-semibold text-navy-900 hover:text-brand-700">{{ $purchase->invoice_no }}</a>
                         <span class="block text-xs text-slate-500">{{ $purchase->purchase_date->format(config('freshharvest.date_format')) }}</span>
@@ -33,7 +33,7 @@
                     </td>
                 </tr>
             @empty
-                <tr><td colspan="7" class="px-6 py-10 text-center text-slate-500">No purchases found. Record your first purchase.</td></tr>
+                <tr><td colspan="8" class="px-6 py-10 text-center text-slate-500">No purchases found. Record your first purchase.</td></tr>
             @endforelse
         </tbody>
     </table>
