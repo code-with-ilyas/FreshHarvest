@@ -139,3 +139,19 @@ test('pos top header has no search and pro sales dashboard buttons', function ()
         ->and($html)->toContain('Search dry fruit, SKU or barcode')
         ->and($html)->toContain('>Today</h2>');
 });
+
+test('sidebar footer design 2 dark premium with profile phone and date', function () {
+    $admin = dryAdmin();
+    $admin->update(['name' => 'Super Admin', 'phone' => '0300 5998277']);
+    \App\Models\Setting::set('shop_phone', '0321 0000000');
+
+    $html = $this->actingAs($admin)->get('/dashboard')->assertOk()->getContent();
+
+    expect($html)->toContain('data-sidebar-footer')
+        ->and($html)->toContain('Super Admin')
+        ->and($html)->toContain('Online')
+        ->and($html)->toContain('My Profile')
+        ->and($html)->toContain('0300 5998277')
+        ->and($html)->toContain(now()->format('d-m-Y'))
+        ->and($html)->toContain('Logout');
+});

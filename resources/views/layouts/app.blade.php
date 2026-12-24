@@ -122,18 +122,36 @@
                     @endcan
                 </nav>
 
-                <a href="{{ route('profile.edit') }}"
-                   class="flex items-center gap-3 px-5 py-3 border-t border-white/10 hover:bg-white/10 {{ request()->routeIs('profile.*') ? 'bg-white/10' : '' }}">
-                    <x-user-avatar :user="auth()->user()" class="h-9 w-9 text-xs" />
-                    <span class="min-w-0 leading-tight">
-                        <span class="block text-sm font-semibold truncate">{{ auth()->user()->name }}</span>
-                        <span class="block text-xs text-navy-200">My Profile</span>
-                    </span>
-                </a>
+                {{-- Sidebar footer Design 2 — Dark Premium Bar --}}
+                <div class="border-t border-accent-500/30 bg-black/35 px-4 py-4" data-sidebar-footer>
+                    <div class="flex items-center gap-2.5">
+                        <span class="relative shrink-0">
+                            <x-user-avatar :user="auth()->user()" class="h-10 w-10 text-sm ring-2 ring-accent-400" />
+                            <span class="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-emerald-400 ring-2 ring-[#1d0f06]" aria-hidden="true"></span>
+                        </span>
+                        <span class="min-w-0 flex-1 leading-tight">
+                            <span class="block truncate text-sm font-bold text-white">{{ auth()->user()->name }}</span>
+                            <span class="mt-0.5 block truncate text-[11px] text-emerald-300">
+                                {{ auth()->user()->getRoleNames()->first() ?? 'Staff' }} &bull; Online
+                            </span>
+                        </span>
+                        <form method="POST" action="{{ route('logout') }}" class="shrink-0">
+                            @csrf
+                            <button type="submit"
+                                    class="rounded-full bg-red-800 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-red-700 whitespace-nowrap">
+                                Logout
+                            </button>
+                        </form>
+                    </div>
 
-                <div class="px-5 py-4 border-t border-white/10 text-xs text-navy-200">
-                    <p class="truncate">{{ \App\Models\Setting::get('shop_phone') ?: 'Phone not set' }}</p>
-                    <p class="mt-0.5">{{ now()->format(config('freshharvest.date_format')) }}</p>
+                    <div class="mt-3 flex items-center justify-between gap-2 text-[11px] leading-none text-accent-200/90">
+                        <a href="{{ route('profile.edit') }}"
+                           class="font-semibold whitespace-nowrap hover:text-accent-300 {{ request()->routeIs('profile.*') ? 'text-accent-300' : '' }}">My Profile</a>
+                        <span class="truncate whitespace-nowrap">{{ auth()->user()->phone ?: (\App\Models\Setting::get('shop_phone') ?: 'Phone not set') }}</span>
+                        <span class="whitespace-nowrap">{{ now()->format(config('freshharvest.date_format')) }}</span>
+                    </div>
+
+                    <p class="mt-2.5 truncate text-[11px] leading-none text-accent-300/80">{{ \App\Models\Setting::shopName() }}</p>
                 </div>
             </aside>
 
