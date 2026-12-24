@@ -73,6 +73,7 @@ test('pos 10 per row, sales print buttons, S.No, logo prints, dry demo data', fu
     $sale = drySale(today(), 3400, [[$kaju,1,3400]]);
     $this->actingAs($admin)->get('/admin/pos')->assertOk()
         ->assertSee('lg:grid-cols-[340px_minmax(0,1fr)_260px]')->assertSee('Current Sale')->assertSee('Today Sale')->assertSee('aria-label="Delete item"', false)->assertSee('Walk-in Customer (optional)')->assertSee('Thermal Print')->assertSee('A4 Print')
+        ->assertSee('flex flex-wrap gap-1.5 py-2')->assertDontSee('fmt(received || total)', false)
         ->assertDontSee('Sale Completed');
     $this->actingAs($admin)->get('/admin/sales')->assertOk()
         ->assertSee('S.No')->assertSee('Thermal')->assertSee('A4');

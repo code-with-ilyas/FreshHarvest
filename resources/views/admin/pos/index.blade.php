@@ -41,7 +41,7 @@
             </div>
             <input x-model="search" @keydown.enter.prevent="barcodeEnter()" type="search" placeholder="Search dry fruit, SKU or barcode + Enter…"
                    class="sm:hidden mt-2 w-full rounded-xl border-slate-300 py-2.5 text-sm focus:border-brand-500 focus:ring-brand-500">
-            <div class="flex gap-1.5 overflow-x-auto py-2">
+            <div class="flex flex-wrap gap-1.5 py-2">
                 <button type="button" @click="categoryId=null" :class="!categoryId ? 'bg-brand-600 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200'" class="rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap">All</button>
                 @foreach ($categories as $category)
                     <button type="button" @click="categoryId={{ $category->id }}" :class="categoryId==={{ $category->id }} ? 'bg-brand-600 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200'" class="rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap">{{ $category->name }}</button>
@@ -103,11 +103,6 @@
             </div>
 
             <div class="px-4 pb-3 pt-1">
-                <div class="grid grid-cols-3 gap-2 text-sm">
-                    <div class="rounded-xl bg-brand-50 px-3 py-2 flex items-center justify-between gap-2"><span class="text-slate-600">Total</span><b class="whitespace-nowrap">Rs <span x-text="fmt(total)"></span></b></div>
-                    <div class="rounded-xl bg-brand-50 px-3 py-2 flex items-center justify-between gap-2"><span class="text-slate-600">Received</span><b class="whitespace-nowrap">Rs <span x-text="fmt(received || total)"></span></b></div>
-                    <div class="rounded-xl px-3 py-2 flex items-center justify-between gap-2" :class="due>0 && received>0 ? 'bg-red-50' : 'bg-brand-50'"><span class="text-slate-600">Due</span><b class="whitespace-nowrap">Rs <span x-text="fmt(received>0 ? due : 0)"></span></b></div>
-                </div>
                 <p x-show="due>0 && received>0 && !customerId" class="mt-1.5 text-xs font-semibold text-red-600">Credit (udhar) ke liye customer select karen.</p>
                 <div class="mt-2 grid grid-cols-3 gap-2">
                     <button type="button" @click="complete()" :disabled="busy || cart.length===0"
@@ -139,6 +134,7 @@
             <div class="rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm p-4 space-y-2.5 text-sm">
                 <h3 class="font-extrabold text-navy-900">Payment</h3>
                 <div class="flex justify-between"><span class="text-slate-500">Subtotal</span><b>Rs <span x-text="fmt(subtotal)"></span></b></div>
+                <div class="flex justify-between border-t border-slate-100 pt-2"><span class="font-bold text-navy-900">Total</span><b class="text-brand-800">Rs <span x-text="fmt(total)"></span></b></div>
                 <div class="flex items-center justify-between gap-3">
                     <label class="text-slate-500">Discount (Rs)</label>
                     <input type="number" min="0" step="0.01" x-model.number="discount" class="w-24 rounded-lg border-slate-300 py-1.5 text-sm text-right focus:border-brand-500 focus:ring-brand-500">
