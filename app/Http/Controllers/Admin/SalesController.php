@@ -117,6 +117,12 @@ class SalesController extends Controller
             $payments = collect($data['payments'] ?? [])
                 ->map(fn ($p) => ['method' => $p['method'], 'amount' => round((float) $p['amount'], 2)])
                 ->filter(fn ($p) => $p['amount'] > 0)->values();
+            // Walk-in: customer select karna lazmi nahi. Koi customer aur
+            // koi payment na ho to poori rakam cash received samjhi jati hai,
+            // taake order Walk-in mein direct save ho jaye.
+            if (empty($data['customer_id']) && $payments->isEmpty() && $total > 0) {
+                $payments = collect([['method' => 'cash', 'amount' => $total]]);
+            }
             $received = round($payments->sum('amount'), 2);
             $paid = min($received, $total);
             $due = round($total - $paid, 2);

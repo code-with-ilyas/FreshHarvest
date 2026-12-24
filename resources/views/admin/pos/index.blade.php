@@ -26,45 +26,7 @@
         </div>
     </header>
 
-    <main class="flex-1 grid lg:grid-cols-[1fr_36rem] gap-4 p-4 sm:p-6 items-start">
-        {{-- Products --}}
-        <section class="min-w-0">
-            <div class="flex flex-wrap gap-2 mb-3">
-                <div class="relative flex-1 min-w-56">
-                    <input x-model="search" @keydown.enter.prevent="barcodeEnter()" type="search"
-                           placeholder="Search dry fruit, SKU or scan barcode + Enter…"
-                           class="w-full rounded-xl border-slate-300 pl-4 pr-3 py-3 text-base shadow-sm focus:border-brand-500 focus:ring-brand-500">
-                </div>
-                <div class="flex rounded-xl overflow-hidden ring-1 ring-slate-300 bg-white text-sm font-semibold">
-                    <button type="button" @click="priceType='retail'; refreshRates()" :class="priceType==='retail' ? 'bg-brand-600 text-white' : 'text-slate-600'" class="px-4 py-2 whitespace-nowrap">Retail</button>
-                    <button type="button" @click="priceType='wholesale'; refreshRates()" :class="priceType==='wholesale' ? 'bg-brand-600 text-white' : 'text-slate-600'" class="px-4 py-2 whitespace-nowrap">Wholesale</button>
-                </div>
-            </div>
-            <div class="flex gap-2 overflow-x-auto pb-2 mb-2">
-                <button type="button" @click="categoryId=null" :class="!categoryId ? 'bg-brand-600 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200'" class="rounded-full px-4 py-1.5 text-sm font-semibold whitespace-nowrap">All</button>
-                @foreach ($categories as $category)
-                    <button type="button" @click="categoryId={{ $category->id }}" :class="categoryId==={{ $category->id }} ? 'bg-brand-600 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200'" class="rounded-full px-4 py-1.5 text-sm font-semibold whitespace-nowrap">{{ $category->name }}</button>
-                @endforeach
-            </div>
-            <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-8 xl:grid-cols-10 gap-2">
-                <template x-for="p in filtered" :key="p.id">
-                    <button type="button" @click="add(p)"
-                            class="text-left rounded-xl bg-white ring-1 ring-slate-200 shadow-sm overflow-hidden hover:ring-brand-500 hover:shadow transition">
-                        <div class="h-14 bg-brand-50 flex items-center justify-center overflow-hidden">
-                            <template x-if="p.image"><img :src="p.image" alt="" class="h-full w-full object-cover"></template>
-                            <template x-if="!p.image"><img src="{{ \App\Support\DryFruitPhotos::url('badam') }}" alt="" class="h-full w-full object-cover"></template>
-                        </div>
-                        <div class="p-1.5">
-                            <p class="font-bold text-[11px] leading-tight truncate" x-text="p.name"></p>
-                            <p class="text-[10px] leading-tight text-slate-500 truncate" x-text="p.category || ''"></p>
-                            <p class="mt-0.5 font-extrabold text-[11px] leading-tight text-brand-700 truncate">Rs <span x-text="fmt(rate(p))"></span></p>
-                        </div>
-                    </button>
-                </template>
-            </div>
-            <p x-show="filtered.length===0" class="text-center text-slate-500 py-10">No item found.</p>
-        </section>
-
+    <main class="flex-1 grid lg:grid-cols-[3fr_1fr] gap-4 p-4 sm:p-6 items-start">
         {{-- Cart --}}
         <aside class="rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm lg:sticky lg:top-20 overflow-hidden">
             <div class="px-4 py-3 border-b border-slate-100 flex items-center gap-2">
@@ -73,7 +35,7 @@
             </div>
             <div class="px-4 pt-3 flex gap-2">
                 <select x-model="customerId" class="flex-1 min-w-0 rounded-lg border-slate-300 text-sm focus:border-brand-500 focus:ring-brand-500">
-                    <option value="">Walk-in Customer</option>
+                    <option value="">Walk-in Customer (optional)</option>
                     <template x-for="c in customers" :key="c.id">
                         <option :value="c.id" x-text="c.name + (c.phone ? ' · '+c.phone : '') + (c.current_balance>0 ? ' · Due Rs '+fmt(c.current_balance) : '')"></option>
                     </template>
@@ -147,6 +109,44 @@
                 </div>
             </div>
         </aside>
+        {{-- Products --}}
+        <section class="min-w-0">
+            <div class="flex flex-wrap gap-2 mb-3">
+                <div class="relative flex-1 min-w-56">
+                    <input x-model="search" @keydown.enter.prevent="barcodeEnter()" type="search"
+                           placeholder="Search dry fruit, SKU or scan barcode + Enter…"
+                           class="w-full rounded-xl border-slate-300 pl-4 pr-3 py-3 text-base shadow-sm focus:border-brand-500 focus:ring-brand-500">
+                </div>
+                <div class="flex rounded-xl overflow-hidden ring-1 ring-slate-300 bg-white text-sm font-semibold">
+                    <button type="button" @click="priceType='retail'; refreshRates()" :class="priceType==='retail' ? 'bg-brand-600 text-white' : 'text-slate-600'" class="px-4 py-2 whitespace-nowrap">Retail</button>
+                    <button type="button" @click="priceType='wholesale'; refreshRates()" :class="priceType==='wholesale' ? 'bg-brand-600 text-white' : 'text-slate-600'" class="px-4 py-2 whitespace-nowrap">Wholesale</button>
+                </div>
+            </div>
+            <div class="flex gap-2 overflow-x-auto pb-2 mb-2">
+                <button type="button" @click="categoryId=null" :class="!categoryId ? 'bg-brand-600 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200'" class="rounded-full px-4 py-1.5 text-sm font-semibold whitespace-nowrap">All</button>
+                @foreach ($categories as $category)
+                    <button type="button" @click="categoryId={{ $category->id }}" :class="categoryId==={{ $category->id }} ? 'bg-brand-600 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200'" class="rounded-full px-4 py-1.5 text-sm font-semibold whitespace-nowrap">{{ $category->name }}</button>
+                @endforeach
+            </div>
+            <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-3 gap-2">
+                <template x-for="p in filtered" :key="p.id">
+                    <button type="button" @click="add(p)"
+                            class="text-left rounded-xl bg-white ring-1 ring-slate-200 shadow-sm overflow-hidden hover:ring-brand-500 hover:shadow transition">
+                        <div class="h-14 bg-brand-50 flex items-center justify-center overflow-hidden">
+                            <template x-if="p.image"><img :src="p.image" alt="" class="h-full w-full object-cover"></template>
+                            <template x-if="!p.image"><img src="{{ \App\Support\DryFruitPhotos::url('badam') }}" alt="" class="h-full w-full object-cover"></template>
+                        </div>
+                        <div class="p-1.5">
+                            <p class="font-bold text-[11px] leading-tight truncate" x-text="p.name"></p>
+                            <p class="text-[10px] leading-tight text-slate-500 truncate" x-text="p.category || ''"></p>
+                            <p class="mt-0.5 font-extrabold text-[11px] leading-tight text-brand-700 truncate">Rs <span x-text="fmt(rate(p))"></span></p>
+                        </div>
+                    </button>
+                </template>
+            </div>
+            <p x-show="filtered.length===0" class="text-center text-slate-500 py-10">No item found.</p>
+        </section>
+
     </main>
 
     {{-- Quick customer --}}
@@ -237,7 +237,8 @@ function pos() {
             } catch (e) { this.showToast('Customer save nahi hua.', true); }
         },
         async complete(printFormat = null) {
-            if (this.due > 0 && !this.customerId) return this.showToast('Credit (udhar) ke liye customer select karen.', true);
+            if (!this.customerId && this.received <= 0) this.payments = [{ method: 'cash', amount: this.total }];
+            if (this.due > 0 && !this.customerId) return this.showToast('Credit (udhar) ke liye customer select karen, ya poori payment likhen.', true);
             this.busy = true;
             try {
                 const r = await fetch('{{ route('admin.pos.store') }}', {

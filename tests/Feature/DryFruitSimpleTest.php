@@ -72,15 +72,31 @@ test('pos 10 per row, sales print buttons, S.No, logo prints, dry demo data', fu
     expect($kaju->imageUrl())->toStartWith('data:image/jpeg;base64,');
     $sale = drySale(today(), 3400, [[$kaju,1,3400]]);
     $this->actingAs($admin)->get('/admin/pos')->assertOk()
-        ->assertSee('xl:grid-cols-10')->assertSee('Thermal Print')->assertSee('A4 Print')
+        ->assertSee('lg:grid-cols-[3fr_1fr]')->assertSee('Walk-in Customer (optional)')->assertSee('Thermal Print')->assertSee('A4 Print')
         ->assertDontSee('Sale Completed');
     $this->actingAs($admin)->get('/admin/sales')->assertOk()
         ->assertSee('S.No')->assertSee('Thermal Print')->assertSee('A4 Print');
     $this->actingAs($admin)->get('/admin/products')->assertOk()->assertSee('S.No');
     $this->actingAs($admin)->get("/admin/sales/{$sale->id}/print?format=thermal")->assertOk()
-        ->assertSee('dry-fruit-logo.svg')->assertSee('Kaju');
+        ->assertSee('dry-fruit-logo.svg')->assertSee('Kaju')->assertSee('S.No')->assertSee('Qty')->assertSee('Rate')->assertSee('Amount')->assertSee('GRAND TOTAL')->assertSee('Walk-in Customer');
     $this->actingAs($admin)->get("/admin/sales/{$sale->id}/print?format=a4")->assertOk()
         ->assertSee('dry-fruit-logo.svg')->assertSee('S.No')->assertSee('Dry Fruit');
     // Sticky sidebar, aligned links
     $this->actingAs($admin)->get('/dashboard')->assertOk()->assertSee('lg:sticky lg:top-0 lg:h-screen');
+});
+
+
+test('walk-in sale saves without customer and without payment entry', function () {
+    $admin = dryAdmin();
+    $cat = Category::create(['name'=>'Kaju Pista','slug'=>'kaju-pista-w','is_active'=>true]);
+    $kaju = Product::create(['category_id'=>$cat->id,'name'=>'Kaju','sku'=>'KAJU-W','unit'=>'kg','unit_conversion_factor'=>1,'selling_price'=>3400,'retail_price'=>3400,'is_active'=>true,'current_stock'=>0]);
+    $this->actingAs($admin)->postJson('/admin/pos/sales', [
+        'customer_id' => null, 'price_type' => 'retail', 'discount' => 0,
+        'items' => [['product_id'=>$kaju->id,'quantity'=>0.5,'rate'=>3400]],
+        'payments' => [],
+    ])->assertCreated()->assertJsonPath('sale.due_amount', 0)->assertJsonPath('sale.paid_amount', 1700);
+    $sale = Sale::latest('id')->first();
+    expect($sale->customer_id)->toBeNull()
+        ->and((float) $sale->paid_amount)->toBe(1700.0)
+        ->and($sale->payment_method)->toBe('cash');
 });
