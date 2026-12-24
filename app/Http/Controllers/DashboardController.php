@@ -233,7 +233,7 @@ class DashboardController extends Controller
         return SaleItem::query()
             ->join('sales', 'sales.id', '=', 'sale_items.sale_id')
             ->join('products', 'products.id', '=', 'sale_items.product_id')
-            ->whereNull('sales.deleted_at')
+            ->whereNull('sales.deleted_at')->where('products.is_active', true)->whereNull('products.deleted_at')
             ->select('products.name', 'products.unit', DB::raw('SUM(sale_items.quantity) as qty'))
             ->groupBy('products.id', 'products.name', 'products.unit')
             ->orderByDesc('qty')
@@ -308,7 +308,7 @@ class DashboardController extends Controller
         return SaleItem::query()
             ->join('sales', 'sales.id', '=', 'sale_items.sale_id')
             ->join('products', 'products.id', '=', 'sale_items.product_id')
-            ->whereNull('sales.deleted_at')
+            ->whereNull('sales.deleted_at')->where('products.is_active', true)->whereNull('products.deleted_at')
             ->select(
                 'products.name',
                 'products.unit',

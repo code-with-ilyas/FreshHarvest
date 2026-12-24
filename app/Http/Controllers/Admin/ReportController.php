@@ -77,7 +77,12 @@ class ReportController extends Controller
 
         $categories = [];
         foreach ($items as $item) {
-            $catName = $item->product?->category?->name ?? 'Uncategorized';
+            // Sirf active dry-fruit catalogue report mein naam se ayega.
+            // Purani fruit sales (Seasonal/Imported, Grapes/Mango...) ka amount
+            // neeche "Other Sale" mein jata hai taake total match rahe, lekin
+            // purane fruit naam report mein nazar nahi aate.
+            if (! $item->product?->is_active || ! $item->product?->category?->is_active) continue;
+            $catName = $item->product->category->name;
             $prodName = $item->product?->name ?? 'Deleted product';
             $unit = strtoupper($item->product?->baseUnit() ?? $item->product?->unit ?? '');
             $qty = max(0, (float) $item->quantity - (float) $item->returned_quantity);
@@ -188,7 +193,7 @@ class ReportController extends Controller
                 return $this->result(['Date','Product','Type','Quantity','Cost (Rs)'],$rows,['Total Wastage Cost'=>'Rs '.$this->money($q->sum('cost_amount'))]);
             case 'stock-valuation':
                 $rows=[];$total=0;
-                foreach(Product::orderBy('name')->get() as $p){
+                foreach(Product::where('is_active',true)->orderBy('name')->get() as $p){
                     $value=(float)PurchaseBatch::where('product_id',$p->id)->where('quantity_remaining','>',0)->get()->sum(fn($b)=>$b->quantity_remaining*$b->unit_cost);
                     if($value==0 && $p->current_stock>0) $value=$p->current_stock*(float)$p->purchase_price;
                     $total+=$value;
@@ -218,7 +223,7 @@ class ReportController extends Controller
                 $rows=$q->map(fn($p)=>[$p->payment_date->format('d-m-Y'),ucfirst(str_replace('_',' ',$p->type)),$p->customer?->name ?? $p->supplier?->name ?? '—',ucfirst($p->method),$this->money($p->amount)])->all();
                 return $this->result(['Date','Type','Party','Method','Amount (Rs)'],$rows,['Total Payments'=>'Rs '.$this->money($q->sum('amount'))]);
             case 'best-selling': case 'slow-moving':
-                $items=SaleItem::with('product')->whereHas('sale',fn($q)=>$q->whereBetween(DB::raw('date(sale_date)'),[$from,$to]))->get();
+                $items=SaleItem::with('product')->whereHas('product',fn($q)=>$q->where('is_active',true))->whereHas('sale',fn($q)=>$q->whereBetween(DB::raw('date(sale_date)'),[$from,$to]))->get();
                 $grouped=$items->groupBy('product_id')->map(fn($g)=>[
                     'name'=>$g->first()->product?->name,'qty'=>$g->sum('quantity'),'revenue'=>$g->sum('total'),'profit'=>$g->sum('profit')]);
                 if($type==='slow-moving'){

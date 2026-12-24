@@ -16,12 +16,12 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans antialiased bg-[#FBF6EA] text-[#1E293B]">
-        <div class="min-h-screen flex" x-data="{ sidebarOpen: false }">
+        <div class="min-h-screen" x-data="{ sidebarOpen: false }">
             {{-- Mobile overlay --}}
             <div x-show="sidebarOpen" x-cloak @click="sidebarOpen = false" class="fixed inset-0 z-30 bg-navy-950/60 lg:hidden"></div>
 
             {{-- Sidebar --}}
-            <aside class="fixed inset-y-0 left-0 z-40 w-64 bg-navy-900 text-white flex flex-col transform transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:shrink-0 lg:translate-x-0"
+            <aside class="fixed inset-y-0 left-0 z-40 flex h-[100dvh] w-64 flex-col overflow-hidden bg-navy-900 text-white transform transition-transform duration-200 lg:translate-x-0" data-fixed-sidebar
                    :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'">
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-3 px-5 py-5 border-b border-white/10">
                     <x-freshharvest-mark class="h-11 w-11" />
@@ -31,7 +31,7 @@
                     </span>
                 </a>
 
-                <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1 text-sm">
+                <nav class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 space-y-1 text-sm">
                     @can('dashboard.view')
                         <a href="{{ route('dashboard') }}"
                            class="flex h-11 items-center gap-3 px-3 rounded-lg whitespace-nowrap leading-none {{ request()->routeIs('dashboard') ? 'bg-brand-600 text-white font-semibold' : 'text-navy-100 hover:bg-white/10' }}">
@@ -139,8 +139,8 @@
                 </div>
             </aside>
 
-            {{-- Main column --}}
-            <div class="flex-1 min-w-0 flex flex-col">
+            {{-- Main column (sidebar fixed hai, page scroll se disturb nahi hota) --}}
+            <div class="flex min-h-screen min-w-0 flex-col lg:ml-64">
                 <header class="sticky top-0 z-20 bg-white border-b border-slate-200">
                     <div class="flex items-center gap-3 px-4 sm:px-6 py-3">
                         <button type="button" @click="sidebarOpen = true" class="lg:hidden p-2 -ml-2 rounded-md text-slate-600 hover:bg-slate-100" aria-label="Open menu">

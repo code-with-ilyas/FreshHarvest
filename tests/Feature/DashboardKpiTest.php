@@ -125,7 +125,7 @@ test('phase 2 dashboard calculates every kpi chart and section from real records
         ->assertSee('Weekly Sales Overview')
         ->assertSee('Monthly Revenue')
         ->assertSee('Profit &amp; Loss Analysis', false)
-        ->assertSee('Best Selling Fruits')
+        ->assertSee('Best Selling Dry Fruits')
         ->assertSee('Purchase vs Sales')
         ->assertSee('Expense Categories')
         ->assertSee('Recent Payments')

@@ -111,7 +111,7 @@
                 @endif
             </div>
             <div class="rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm px-5 py-5">
-                <h3 class="font-bold text-navy-900">Best Selling Fruits</h3>
+                <h3 class="font-bold text-navy-900">Best Selling Dry Fruits</h3>
                 @if ($charts['bestSelling']->isEmpty())
                     <p class="mt-10 text-sm text-slate-500 text-center">No sales yet — best sellers will appear here.</p>
                 @else

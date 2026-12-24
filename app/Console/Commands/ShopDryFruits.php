@@ -117,9 +117,9 @@ class ShopDryFruits extends Command
             foreach ($remove as $product) {
                 $product->delete(); // soft delete — recoverable, no history uses it
             }
-            // Old categories left with no active products: deactivate, keep record.
+            // Saari purani (fruit) categories deactivate — Seasonal, Imported
+            // waghera kahin active nahi rahengi; record history ke liye mehfooz.
             Category::whereNotIn('slug', array_keys(self::CATEGORIES))
-                ->whereDoesntHave('products', fn ($q) => $q->where('is_active', true))
                 ->update(['is_active' => false]);
         });
 
