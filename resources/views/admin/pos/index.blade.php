@@ -41,11 +41,20 @@
             </div>
             <input x-model="search" @keydown.enter.prevent="barcodeEnter()" type="search" placeholder="Search dry fruit, SKU or barcode + Enter…"
                    class="sm:hidden mt-2 w-full rounded-xl border-slate-300 py-2.5 text-sm focus:border-brand-500 focus:ring-brand-500">
-            <div class="flex flex-wrap gap-1.5 py-2">
-                <button type="button" @click="categoryId=null" :class="!categoryId ? 'bg-brand-600 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200'" class="rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap">All</button>
-                @foreach ($categories as $category)
-                    <button type="button" @click="categoryId={{ $category->id }}" :class="categoryId==={{ $category->id }} ? 'bg-brand-600 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200'" class="rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap">{{ $category->name }}</button>
-                @endforeach
+            {{-- Category searchable dropdown --}}
+            <div class="relative py-2" @click.outside="categoryOpen=false">
+                <input x-model="categorySearch" @focus="categoryOpen=true" @input="categoryOpen=true"
+                       @keydown.enter.prevent="pickFirstCategory()" @keydown.escape="categoryOpen=false"
+                       type="search" placeholder="All Categories — search category…"
+                       class="w-full rounded-xl border-slate-300 bg-white py-2.5 pl-3 pr-9 text-sm font-semibold focus:border-brand-500 focus:ring-brand-500">
+                <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">▼</span>
+                <div x-show="categoryOpen" x-cloak class="absolute left-0 right-0 top-full z-30 mt-1 max-h-56 overflow-y-auto rounded-xl bg-white shadow-xl ring-1 ring-slate-200 py-1">
+                    <button type="button" @click="selectCategory(null)" class="w-full px-3 py-2 text-left text-sm font-semibold hover:bg-brand-50" :class="!categoryId ? 'text-brand-800 bg-brand-50' : ''">All Categories</button>
+                    <template x-for="cat in filteredCategories" :key="cat.id">
+                        <button type="button" @click="selectCategory(cat)" class="w-full px-3 py-2 text-left text-sm hover:bg-brand-50" :class="categoryId===cat.id ? 'font-bold text-brand-800 bg-brand-50' : ''" x-text="cat.name"></button>
+                    </template>
+                    <p x-show="filteredCategories.length===0" class="px-3 py-2 text-sm text-slate-500">No category found.</p>
+                </div>
             </div>
             <div class="grid grid-cols-3 lg:grid-cols-2 gap-2.5 lg:overflow-y-auto lg:min-h-0 pr-0.5 pb-1">
                 <template x-for="p in filtered" :key="p.id">
@@ -65,18 +74,44 @@
 
         {{-- Current Sale invoice (center) --}}
         <section class="rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm flex flex-col lg:min-h-0 overflow-hidden order-1 lg:order-2">
-            <div class="px-4 pt-3 flex items-center gap-2">
-                <h2 class="font-extrabold text-navy-900 flex-1 truncate">Current Sale — Walk-in Customer (optional)</h2>
-                <button type="button" x-show="cart.length" @click="clearCart()" class="text-xs font-semibold text-red-600 hover:underline whitespace-nowrap">Clear</button>
-            </div>
-            <div class="px-4 pt-2 flex gap-2">
-                <select x-model="customerId" class="flex-1 min-w-0 rounded-lg border-slate-300 text-sm focus:border-brand-500 focus:ring-brand-500">
-                    <option value="">Walk-in Customer (optional) — search customer…</option>
-                    <template x-for="c in customers" :key="c.id">
-                        <option :value="c.id" x-text="c.name + (c.phone ? ' · '+c.phone : '') + (c.current_balance>0 ? ' · Due Rs '+fmt(c.current_balance) : '')"></option>
-                    </template>
-                </select>
-                <button type="button" @click="showCustomer=true" class="rounded-lg bg-accent-500 text-navy-950 px-3 text-sm font-extrabold whitespace-nowrap hover:bg-accent-400">+ Add</button>
+            <div class="px-4 pt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {{-- Searchable customer select (Walk-in default) --}}
+                <div class="relative min-w-0" @click.outside="customerOpen=false">
+                    <div class="flex gap-1.5">
+                        <input x-model="customerSearch" @focus="customerOpen=true" @input="customerOpen=true"
+                               @keydown.enter.prevent="pickFirstCustomer()" @keydown.escape="customerOpen=false"
+                               type="search" placeholder="Walk-in — search customer…"
+                               class="flex-1 min-w-0 rounded-lg border-slate-300 text-sm focus:border-brand-500 focus:ring-brand-500">
+                        <button type="button" @click="showCustomer=true" title="Add customer" class="rounded-lg bg-accent-500 text-navy-950 px-2.5 text-sm font-extrabold whitespace-nowrap hover:bg-accent-400">+ Add</button>
+                    </div>
+                    <div x-show="customerOpen" x-cloak class="absolute left-0 right-0 top-full z-30 mt-1 max-h-56 overflow-y-auto rounded-xl bg-white shadow-xl ring-1 ring-slate-200 py-1">
+                        <button type="button" @click="selectCustomer(null)" class="w-full px-3 py-2 text-left text-sm font-semibold hover:bg-brand-50" :class="!customerId ? 'text-brand-800 bg-brand-50' : ''">Walk-in Customer</button>
+                        <template x-for="c in filteredCustomers" :key="c.id">
+                            <button type="button" @click="selectCustomer(c)" class="w-full px-3 py-2 text-left text-sm hover:bg-brand-50 truncate" :class="customerId===c.id ? 'font-bold text-brand-800 bg-brand-50' : ''"
+                                    x-text="c.name + (c.phone ? ' · '+c.phone : '') + (c.current_balance>0 ? ' · Due Rs '+fmt(c.current_balance) : '')"></button>
+                        </template>
+                        <p x-show="filteredCustomers.length===0" class="px-3 py-2 text-sm text-slate-500">No customer found.</p>
+                    </div>
+                </div>
+                {{-- Searchable product select: type, list, select = add to cart --}}
+                <div class="relative min-w-0" @click.outside="productOpen=false">
+                    <div class="flex gap-1.5">
+                        <input x-model="productSearch" @focus="productOpen=true" @input="productOpen=true"
+                               @keydown.enter.prevent="pickFirstProduct()" @keydown.escape="productOpen=false"
+                               type="search" placeholder="Select product — search…"
+                               class="flex-1 min-w-0 rounded-lg border-slate-300 text-sm focus:border-brand-500 focus:ring-brand-500">
+                        <button type="button" x-show="cart.length" @click="clearCart()" class="rounded-lg ring-1 ring-red-200 px-2.5 text-xs font-bold text-red-600 hover:bg-red-50 whitespace-nowrap">Clear</button>
+                    </div>
+                    <div x-show="productOpen" x-cloak class="absolute left-0 right-0 top-full z-30 mt-1 max-h-64 overflow-y-auto rounded-xl bg-white shadow-xl ring-1 ring-slate-200 py-1">
+                        <template x-for="p in filteredProducts" :key="p.id">
+                            <button type="button" @click="selectProduct(p)" class="w-full px-3 py-2 text-left text-sm hover:bg-brand-50 flex items-center gap-2">
+                                <span class="flex-1 min-w-0 truncate font-semibold" x-text="p.name"></span>
+                                <span class="shrink-0 text-xs text-slate-500 whitespace-nowrap">Rs <span x-text="fmt(rate(p))"></span>/<span x-text="p.base_unit"></span></span>
+                            </button>
+                        </template>
+                        <p x-show="filteredProducts.length===0" class="px-3 py-2 text-sm text-slate-500">No product found.</p>
+                    </div>
+                </div>
             </div>
 
             {{-- 12 cart items clear, one line each, no early scroll --}}
@@ -187,7 +222,11 @@ function pos() {
     return {
         products: @json($productsJson),
         customers: @json($customers),
+        categories: @json($categories->map(fn ($c) => ['id' => $c->id, 'name' => $c->name])->values()),
         search: '', categoryId: null, priceType: 'retail',
+        categorySearch: '', categoryOpen: false,
+        customerSearch: '', customerOpen: false,
+        productSearch: '', productOpen: false,
         cart: [], customerId: '', discount: 0,
         payments: [{ method: 'cash', amount: '' }],
         busy: false, toast: '', toastError: false,
@@ -199,6 +238,34 @@ function pos() {
                 (!this.categoryId || p.category_id === this.categoryId) &&
                 (!q || p.name.toLowerCase().includes(q) || (p.sku||'').toLowerCase().includes(q) || (p.barcode||'').toLowerCase().includes(q)));
         },
+        get filteredCategories() {
+            const q = this.categorySearch.trim().toLowerCase();
+            if (!q || q === 'all categories') return this.categories;
+            return this.categories.filter(c => c.name.toLowerCase().includes(q));
+        },
+        selectCategory(cat) {
+            this.categoryId = cat ? cat.id : null;
+            this.categorySearch = cat ? cat.name : '';
+            this.categoryOpen = false;
+        },
+        pickFirstCategory() { this.selectCategory(this.filteredCategories[0] || null); },
+        get filteredCustomers() {
+            const q = this.customerSearch.trim().toLowerCase();
+            if (!q) return this.customers;
+            return this.customers.filter(c => c.name.toLowerCase().includes(q) || (c.phone||'').includes(q));
+        },
+        selectCustomer(c) {
+            this.customerId = c ? c.id : '';
+            this.customerSearch = c ? c.name : '';
+            this.customerOpen = false;
+        },
+        pickFirstCustomer() { const c = this.filteredCustomers[0]; if (c) this.selectCustomer(c); },
+        get filteredProducts() {
+            const q = this.productSearch.trim().toLowerCase();
+            return this.products.filter(p => !q || p.name.toLowerCase().includes(q) || (p.sku||'').toLowerCase().includes(q) || (p.barcode||'').toLowerCase().includes(q));
+        },
+        selectProduct(p) { this.add(p); this.productSearch = ''; this.productOpen = false; },
+        pickFirstProduct() { const p = this.filteredProducts[0]; if (p) this.selectProduct(p); },
         rate(p) { return this.priceType === 'wholesale' ? p.wholesale_rate : p.retail_rate; },
         refreshRates() { this.cart.forEach(i => { const p = this.products.find(x => x.id === i.id); if (p) i.rate = this.rate(p); }); },
         add(p) {
@@ -243,7 +310,7 @@ function pos() {
                 const data = await r.json();
                 if (!r.ok) return this.showToast(data.message || 'Customer save nahi hua.', true);
                 this.customers.push(data.customer);
-                this.customerId = data.customer.id;
+                this.customerId = data.customer.id; this.customerSearch = data.customer.name;
                 this.showCustomer = false;
                 this.newCustomer = { name: '', phone: '', opening_balance: 0 };
                 this.showToast('Customer add ho gaya.');
@@ -271,7 +338,7 @@ function pos() {
                     return this.showToast(msg, true);
                 }
                 const sale = data.sale;
-                this.clearCart(); this.customerId = '';
+                this.clearCart(); this.customerId = ''; this.customerSearch = ''; this.productSearch = '';
                 this.showToast('Sale completed — ' + sale.invoice_no);
                 if (printFormat) {
                     window.open(sale.print_url + '?format=' + printFormat, '_blank', printFormat === 'thermal' ? 'width=380,height=640' : 'width=900,height=700');
