@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Admin\ReportController;
 use App\Models\Customer;
 use App\Models\Expense;
 use App\Models\Payment;
@@ -92,6 +93,8 @@ class DashboardController extends Controller
             'profileComplete' => trim($shop['shop_phone']) !== '' && trim($shop['shop_address']) !== '',
             'kpis' => [
                 'todaySales' => $todaySales,
+                'yesterdaySales' => $this->sumOn(Sale::query(), 'sale_date', $today->subDay(), 'total_amount'),
+                'todayInvoices' => Sale::query()->whereDate('sale_date', $today)->count(),
                 'todayPurchases' => $todayPurchases,
                 'todayExpenses' => $todayExpenses,
                 'grossProfit' => $todayGrossProfit,
@@ -111,6 +114,7 @@ class DashboardController extends Controller
                 'purchaseVsSales' => $monthly,
                 'expenseCategories' => $this->expenseCategories($monthStart, $monthEnd),
             ],
+            'categoryToday' => ReportController::categoryDailyData($today->toDateString()),
             'recentSales' => Sale::query()->with('customer')
                 ->orderByDesc('sale_date')->orderByDesc('id')->limit(5)->get(),
             'recentPurchases' => Purchase::query()->with('supplier')

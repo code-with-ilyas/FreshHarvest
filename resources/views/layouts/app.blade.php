@@ -58,28 +58,12 @@
                         </a>
                     @endcan
 
-                    @can('suppliers.view')
-                        <a href="{{ route('admin.suppliers.index') }}"
-                           class="flex items-center gap-3 px-3 py-2.5 rounded-lg whitespace-nowrap {{ request()->routeIs('admin.suppliers.*') ? 'bg-brand-600 text-white font-semibold' : 'text-navy-100 hover:bg-white/10' }}">
-                            <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg>
-                            Suppliers
-                        </a>
-                    @endcan
-
-                    @can('purchases.view')
-                        <a href="{{ route('admin.purchases.index') }}"
-                           class="flex items-center gap-3 px-3 py-2.5 rounded-lg whitespace-nowrap {{ request()->routeIs('admin.purchases.*') ? 'bg-brand-600 text-white font-semibold' : 'text-navy-100 hover:bg-white/10' }}">
-                            <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7h15l-1.5 9h-12zM6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>
-                            Purchases
-                        </a>
-                    @endcan
-
 
                     @can('sales.create')
                         <a href="{{ route('admin.pos.index') }}"
                            class="flex items-center gap-3 px-3 py-2.5 rounded-lg whitespace-nowrap {{ request()->routeIs('admin.pos.*') ? 'bg-brand-600 text-white font-semibold' : 'text-navy-100 hover:bg-white/10' }}">
                             <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9l1.5-5h15L21 9M3 9h18M3 9v10a1 1 0 001 1h16a1 1 0 001-1V9M9 13h6"/></svg>
-                            POS
+                            POS Sale
                         </a>
                     @endcan
                     @can('sales.view')
@@ -98,35 +82,11 @@
                         </a>
                     @endcan
 
-                    @can('inventory.view')
-                        <a href="{{ route('admin.inventory.index') }}"
-                           class="flex items-center gap-3 px-3 py-2.5 rounded-lg whitespace-nowrap {{ request()->routeIs('admin.inventory.*') ? 'bg-brand-600 text-white font-semibold' : 'text-navy-100 hover:bg-white/10' }}">
-                            <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9-5 9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8"/></svg>
-                            Inventory
-                        </a>
-                    @endcan
-
-                    @can('wastage.view')
-                        <a href="{{ route('admin.wastage.index') }}"
-                           class="flex items-center gap-3 px-3 py-2.5 rounded-lg whitespace-nowrap {{ request()->routeIs('admin.wastage.*') ? 'bg-brand-600 text-white font-semibold' : 'text-navy-100 hover:bg-white/10' }}">
-                            <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2m3 0l-.8 12.2A2 2 0 0115.2 21H8.8a2 2 0 01-2-1.8L6 7"/></svg>
-                            Wastage
-                        </a>
-                    @endcan
-
                     @can('expenses.view')
                         <a href="{{ route('admin.expenses.index') }}"
                            class="flex items-center gap-3 px-3 py-2.5 rounded-lg whitespace-nowrap {{ request()->routeIs('admin.expenses.*') || request()->routeIs('admin.expense-categories.*') ? 'bg-brand-600 text-white font-semibold' : 'text-navy-100 hover:bg-white/10' }}">
                             <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m3.5-15.5c-.7-1-2-1.5-3.5-1.5-2 0-3.5 1.1-3.5 2.7 0 3.9 7 2 7 5.1 0 1.7-1.6 2.7-3.5 2.7-1.6 0-3-.7-3.7-1.8"/></svg>
                             Expenses
-                        </a>
-                    @endcan
-
-                    @can('reports.view')
-                        <a href="{{ route('admin.cashbook.index') }}"
-                           class="flex items-center gap-3 px-3 py-2.5 rounded-lg whitespace-nowrap {{ request()->routeIs('admin.cashbook.*') ? 'bg-brand-600 text-white font-semibold' : 'text-navy-100 hover:bg-white/10' }}">
-                            <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>
-                            Cashbook
                         </a>
                     @endcan
 
@@ -154,11 +114,11 @@
                         </a>
                     @endcan
 
-                    @can('settings.view')
-                        <a href="{{ route('admin.activity.index') }}"
-                           class="flex items-center gap-3 px-3 py-2.5 rounded-lg whitespace-nowrap {{ request()->routeIs('admin.activity.*') ? 'bg-brand-600 text-white font-semibold' : 'text-navy-100 hover:bg-white/10' }}">
-                            <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                            Activity Log
+                    @can('settings.update')
+                        <a href="{{ route('admin.backup.index') }}"
+                           class="flex items-center gap-3 px-3 py-2.5 rounded-lg whitespace-nowrap {{ request()->routeIs('admin.backup.*') ? 'bg-brand-600 text-white font-semibold' : 'text-navy-100 hover:bg-white/10' }}">
+                            <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7a2 2 0 012-2h4l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2V7zM12 11v6m0 0l-2.5-2.5M12 17l2.5-2.5"/></svg>
+                            Backup
                         </a>
                     @endcan
 

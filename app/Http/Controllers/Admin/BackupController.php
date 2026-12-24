@@ -7,9 +7,15 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Symfony\Component\HttpFoundation\StreamedResponse;
+use Illuminate\View\View;
 
 class BackupController extends Controller
 {
+    public function index(): View
+    {
+        abort_unless(request()->user()?->hasRole('Super Admin'), 403);
+        return view('admin.backup.index');
+    }
     public function download(): StreamedResponse
     {
         abort_unless(request()->user()?->hasRole('Super Admin'), 403);

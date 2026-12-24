@@ -48,15 +48,15 @@
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3">
                 <template x-for="p in filtered" :key="p.id">
-                    <button type="button" @click="add(p)" :disabled="p.stock<=0"
-                            class="text-left rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm overflow-hidden hover:ring-brand-500 hover:shadow transition disabled:opacity-50">
+                    <button type="button" @click="add(p)"
+                            class="text-left rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm overflow-hidden hover:ring-brand-500 hover:shadow transition">
                         <div class="h-24 bg-brand-50 flex items-center justify-center overflow-hidden">
                             <template x-if="p.image"><img :src="p.image" alt="" class="h-full w-full object-contain bg-[#FBF3E4]"></template>
                             <template x-if="!p.image"><img src="{{ asset('images/dry-fruits/badam.svg') }}" alt="" class="h-full w-full object-contain bg-[#FBF3E4]"></template>
                         </div>
                         <div class="p-3">
                             <p class="font-bold text-sm truncate" x-text="p.name"></p>
-                            <p class="text-xs text-slate-500" x-text="(p.category||'') + ' · Stock ' + fmtQty(p.stock) + ' ' + p.base_unit"></p>
+                            <p class="text-xs text-slate-500" x-text="p.category || ''"></p>
                             <p class="mt-1 font-extrabold text-brand-700">Rs <span x-text="fmt(rate(p))"></span><span class="text-xs font-semibold text-slate-500" x-text="' / '+p.base_unit"></span></p>
                         </div>
                     </button>
@@ -205,13 +205,11 @@ function pos() {
         add(p) {
             const found = this.cart.find(i => i.id === p.id);
             if (found) { this.setQty(found, found.qty + 1); return; }
-            if (p.stock <= 0) return this.showToast(p.name + ' out of stock hai.', true);
-            this.cart.push({ id: p.id, name: p.name, base_unit: p.base_unit, stock: p.stock, qty: Math.min(1, p.stock), rate: this.rate(p) });
+            this.cart.push({ id: p.id, name: p.name, base_unit: p.base_unit, stock: p.stock, qty: 1, rate: this.rate(p) });
         },
         setQty(item, qty) {
             qty = Math.round((parseFloat(qty) || 0) * 1000) / 1000;
             if (qty <= 0) { this.cart = this.cart.filter(i => i.id !== item.id); return; }
-            if (qty > item.stock) { qty = item.stock; this.showToast('Sirf ' + this.fmtQty(item.stock) + ' ' + item.base_unit + ' stock hai.', true); }
             item.qty = qty;
         },
         clearCart() { this.cart = []; this.discount = 0; this.payments = [{ method: 'cash', amount: '' }]; },
@@ -271,9 +269,7 @@ function pos() {
                 if (!r.ok) {
                     const msg = data.errors ? Object.values(data.errors).flat()[0] : (data.message || 'Sale save nahi hui.');
                     return this.showToast(msg, true);
-                }
-                this.cart.forEach(i => { const p = this.products.find(x => x.id === i.id); if (p) p.stock = Math.round((p.stock - i.qty) * 1000) / 1000; });
-                this.invoice = data.sale;
+                }                this.invoice = data.sale;
                 this.clearCart(); this.customerId = '';
                 this.showToast('Sale completed — ' + data.sale.invoice_no);
             } catch (e) { this.showToast('Sale save nahi hui.', true); }

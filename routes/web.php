@@ -154,8 +154,11 @@ Route::middleware('auth')->group(function () {
 
         // Phase 10: Reports + backup/restore (Super Admin only)
         Route::get('/reports', [ReportController::class, 'index'])->middleware('can:reports.view')->name('reports.index');
+        Route::get('/reports/category-daily', [ReportController::class, 'categoryDaily'])->middleware('can:reports.view')->name('reports.category-daily');
+        Route::get('/reports/category-daily/print', [ReportController::class, 'categoryDailyPrint'])->middleware('can:reports.view')->name('reports.category-daily.print');
         Route::get('/reports/print', [ReportController::class, 'print'])->middleware('can:reports.view')->name('reports.print');
         Route::get('/reports/export', [ReportController::class, 'export'])->middleware('can:reports.export')->name('reports.export');
+        Route::get('/backup', [BackupController::class, 'index'])->middleware('can:settings.update')->name('backup.index');
         Route::get('/backup/download', [BackupController::class, 'download'])->middleware('can:settings.update')->name('backup.download');
         Route::post('/backup/restore', [BackupController::class, 'restore'])->middleware('can:settings.update')->name('backup.restore');
 
