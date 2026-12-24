@@ -18,7 +18,7 @@
                         <span class="font-semibold text-slate-800">{{ $expense->title }}</span>
                         @if ($expense->notes)<span class="block text-xs text-slate-500">{{ $expense->notes }}</span>@endif
                     </td>
-                    <td class="px-6 py-3.5 hidden md:table-cell"><span class="inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ring-1 bg-emerald-50 text-emerald-700 ring-emerald-200 whitespace-nowrap">{{ $expense->category?->name ?? '—' }}</span></td>
+                    <td class="px-6 py-3.5 hidden md:table-cell"><span class="inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ring-1 bg-brand-50 text-brand-700 ring-brand-200 whitespace-nowrap">{{ $expense->category?->name ?? '—' }}</span></td>
                     <td class="px-6 py-3.5 hidden md:table-cell text-slate-600 whitespace-nowrap">{{ ucfirst($expense->payment_method) }}</td>
                     <td class="px-6 py-3.5 whitespace-nowrap text-right font-bold text-red-600">Rs {{ number_format((float) $expense->amount, 2) }}</td>
                     <td class="px-6 py-3.5 whitespace-nowrap text-right">

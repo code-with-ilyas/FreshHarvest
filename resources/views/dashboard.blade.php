@@ -25,9 +25,21 @@
                         Every figure below comes from real records; a fresh shop honestly shows zero.
                     </p>
                 </div>
-                <span class="rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold ring-1 ring-white/20">
-                    {{ now()->format('l, '.config('freshharvest.date_format')) }}
-                </span>
+                <div class="flex flex-col items-start sm:items-end gap-3">
+                    <span class="rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold ring-1 ring-white/20">
+                        {{ now()->format('l, '.config('freshharvest.date_format')) }}
+                    </span>
+                    <div class="flex items-center gap-2">
+                        <span class="flex -space-x-3">
+                            @foreach (['kaju','pista','badam','khajoor'] as $fruit)
+                                <img src="{{ asset('images/dry-fruits/'.$fruit.'.svg') }}" alt="{{ ucfirst($fruit) }}" class="h-11 w-14 rounded-xl object-cover ring-2 ring-white/70 shadow">
+                            @endforeach
+                        </span>
+                        <a href="{{ route('home') }}" class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-brand-800 shadow transition hover:-translate-y-0.5">
+                            <i data-lucide="home" class="h-4 w-4"></i> Homepage
+                        </a>
+                    </div>
+                </div>
             </div>
             @unless ($profileComplete)
                 @can('settings.view')

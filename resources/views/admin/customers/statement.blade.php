@@ -35,7 +35,7 @@
         <div>
             @if ($logoUrl)<img src="{{ $logoUrl }}" alt="" style="height:48px;margin-bottom:6px">@endif
             <div class="shop">{{ $shopName }}</div>
-            <div class="tag">Freshness Meets Technology</div>
+            <div class="tag">Kaju, Pista, Badam — Fresh & Pure</div>
         </div>
         <div class="inv">
             <b>Customer Statement</b><br>

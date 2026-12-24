@@ -36,7 +36,7 @@ test('production seed creates exactly one super admin, roles and no demo users',
         ->and(User::first()->hasRole('Super Admin'))->toBeTrue()
         ->and(Role::count())->toBe(5)
         ->and(Permission::count())->toBe(count(RolePermissionSeeder::PERMISSIONS))
-        ->and(Setting::shopName())->toBe('FreshHarvest');
+        ->and(Setting::shopName())->toBe('Dry Fruit Shop');
 });
 
 test('seeder rerun is idempotent and updates the admin on env change', function () {

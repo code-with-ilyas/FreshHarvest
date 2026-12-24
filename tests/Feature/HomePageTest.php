@@ -7,8 +7,8 @@ use Database\Seeders\RolePermissionSeeder;
 test('guest sees premium home page with brand and features', function () {
     $this->get('/')
         ->assertOk()
-        ->assertSee('FreshHarvest')
-        ->assertSee('Freshness Meets')
+        ->assertSee('Dry Fruit Shop')
+        ->assertSee('Kaju, Pista, Badam')
         ->assertSee('Staff Login')
         ->assertSee('FIFO Batch Inventory')
         ->assertSee('Wastage Control')
@@ -43,4 +43,24 @@ test('login page loads with redesigned form', function () {
         ->assertSee('Staff Sign In')
         ->assertSee('Remember me')
         ->assertSee('Forgot your password?');
+});
+
+test('home page shows local dry fruit images and dashboard links back to homepage', function () {
+    foreach (['kaju','pista','badam','akhrot','kishmish','khajoor'] as $fruit) {
+        expect(file_exists(public_path("images/dry-fruits/{$fruit}.svg")))->toBeTrue();
+    }
+    $this->get('/')->assertOk()->assertSee('images/dry-fruits/kaju.svg')->assertSee('Khajoor Dates');
+
+    $this->seed(RolePermissionSeeder::class);
+    $user = User::factory()->create(['is_active' => true]);
+    $user->syncRoles(['Cashier']);
+    $this->actingAs($user)->get('/dashboard')->assertOk()
+        ->assertSee('Homepage')->assertSee(route('home'));
+});
+
+test('settings shop name still wins over Dry Fruit Shop default', function () {
+    Setting::set('shop_name', 'Dry Fruit Shop');
+    expect(Setting::shopName())->toBe('Dry Fruit Shop');
+    Setting::set('shop_name', 'My Own Shop');
+    $this->get('/')->assertOk()->assertSee('My Own Shop');
 });

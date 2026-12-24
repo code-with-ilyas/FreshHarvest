@@ -15,7 +15,7 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased bg-[#F8FAFC] text-[#1E293B]">
+    <body class="font-sans antialiased bg-[#FBF6EA] text-[#1E293B]">
         <div class="min-h-screen flex" x-data="{ sidebarOpen: false }">
             {{-- Mobile overlay --}}
             <div x-show="sidebarOpen" x-cloak @click="sidebarOpen = false" class="fixed inset-0 z-30 bg-navy-950/60 lg:hidden"></div>
@@ -39,7 +39,11 @@
                             Dashboard
                         </a>
                     @endcan
-
+                    <a href="{{ route('home') }}"
+                       class="flex items-center gap-3 px-3 py-2.5 rounded-lg whitespace-nowrap text-navy-100 hover:bg-white/10">
+                        <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 11.5L12 4l9 7.5M5.5 10v9.5h13V10M9.5 19.5v-5h5v5"/></svg>
+                        Homepage
+                    </a>
 
                     @can('products.view')
                         <a href="{{ route('admin.categories.index') }}"
@@ -213,7 +217,8 @@
                                         <span class="block text-xs text-slate-500 truncate">{{ auth()->user()->email }}</span>
                                     </span>
                                 </div>
-                                <a href="{{ route('dashboard') }}" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">Home</a>
+                                <a href="{{ route('dashboard') }}" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">Dashboard</a>
+                                <a href="{{ route('home') }}" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">Homepage</a>
                                 <a href="{{ route('profile.edit') }}" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">Profile</a>
                                 <form method="POST" action="{{ route('logout') }}">
                                     @csrf
