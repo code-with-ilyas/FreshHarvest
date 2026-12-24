@@ -191,8 +191,10 @@ test('dashboard design 1 classic gold real records chart and category bars', fun
     drySale(today(), 3400, [[$kaju,1,3400]]);
     drySale(today()->subDay(), 1700, [[$kaju,0.5,3400]]);
     $html = $this->actingAs($admin)->get('/dashboard')->assertOk()
-        ->assertSee('data-dashboard-design1', false)->assertSee('Welcome back')
-        ->assertSee('Design 1 — Classic Gold')->assertSee('Today Sale')->assertSee('Yesterday Sale')
+        ->assertSee('data-dashboard-clean', false)->assertSee('Dashboard &mdash; Welcome back', false)
+        ->assertDontSee('Design 1 — Classic Gold')->assertDontSee('Homepage →')
+        ->assertDontSee('Purchase vs Sales')->assertDontSee('Wastage Summary')->assertDontSee('Modules')
+        ->assertDontSee('#15803D')->assertDontSee('text-emerald-600')->assertSee('Today Sale')->assertSee('Yesterday Sale')
         ->assertSee('Expenses (Today)')->assertSee('Profit (Today)')
         ->assertSee('Last 7 Days Sale')->assertSee('Today Category-wise Sale')
         ->assertSee('Daily Sale Report')->assertSee('A4 Print')
