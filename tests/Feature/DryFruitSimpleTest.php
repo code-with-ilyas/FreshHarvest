@@ -172,3 +172,14 @@ test('sidebar design 1 classic dark brown exact order and footer design 2', func
     sort($sorted);
     expect($positions)->toBe($sorted);
 });
+
+test('scrollbar line hidden whole software simple scroll remains', function () {
+    $css = file_get_contents(__DIR__.'/../../resources/css/app.css');
+    expect($css)->toContain('scrollbar-width:none')
+        ->toContain('-ms-overflow-style:none')
+        ->toContain('*::-webkit-scrollbar')
+        ->toContain('display:none!important')
+        // scroll band nahi hua: overflow hidden sirf horizontal par hai
+        ->not->toContain('overflow-y:hidden')
+        ->not->toContain('overflow:hidden}');
+});
