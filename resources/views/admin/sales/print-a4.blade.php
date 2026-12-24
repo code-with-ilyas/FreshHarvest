@@ -3,15 +3,15 @@
 <title>{{ $sale->invoice_no }} — {{ \App\Models\Setting::shopName() }}</title>
 <style>
     body{font-family:Arial,Helvetica,sans-serif;color:#1E293B;margin:32px}
-    .head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #15803D;padding-bottom:14px}
-    .shop{font-size:24px;font-weight:800;color:#166534}.tag{font-size:12px;color:#64748B}
-    .inv{text-align:right;font-size:13px}.inv b{font-size:16px;color:#166534}
+    .head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #B45309;padding-bottom:14px}
+    .shop{font-size:24px;font-weight:800;color:#78350F}.tag{font-size:12px;color:#64748B}
+    .inv{text-align:right;font-size:13px}.inv b{font-size:16px;color:#78350F}
     table{width:100%;border-collapse:collapse;margin-top:18px;font-size:13px}
-    th{background:#166534;color:#fff;text-align:left;padding:8px 10px}
+    th{background:#78350F;color:#fff;text-align:left;padding:8px 10px}
     td{padding:8px 10px;border-bottom:1px solid #E2E8F0}.right{text-align:right}
     .totals{margin-left:auto;width:300px;margin-top:16px;font-size:13px}
     .totals div{display:flex;justify-content:space-between;padding:4px 0}
-    .grand{border-top:2px solid #15803D;font-weight:800;font-size:15px;color:#166534}
+    .grand{border-top:2px solid #B45309;font-weight:800;font-size:15px;color:#78350F}
     .due{font-weight:800;color:#DC2626}
     .foot{margin-top:28px;font-size:11px;color:#94A3B8;text-align:center}
     @media print{body{margin:12px}}
@@ -19,7 +19,7 @@
 <body>
     <div class="head">
         <div>
-            @if (\App\Models\Setting::logoUrl())<img src="{{ \App\Models\Setting::logoUrl() }}" alt="" style="height:48px;margin-bottom:6px">@endif
+            <img src="{{ \App\Models\Setting::logoUrl() }}" alt="logo" style="height:56px;margin-bottom:6px">
             <div class="shop">{{ \App\Models\Setting::shopName() }}</div>
             <div class="tag">{{ \App\Models\Setting::tagline() }}</div>
             <div class="tag">{{ \App\Models\Setting::get('shop_address') }} {{ \App\Models\Setting::get('shop_phone') }}</div>
@@ -29,10 +29,10 @@
             Cashier: {{ $sale->creator?->name ?? '—' }}</div>
     </div>
     <table>
-        <thead><tr><th>Fruit</th><th class="right">Qty</th><th class="right">Rate</th><th class="right">Total</th></tr></thead>
+        <thead><tr><th>S.No</th><th>Dry Fruit</th><th class="right">Qty</th><th class="right">Rate</th><th class="right">Total</th></tr></thead>
         <tbody>
         @foreach ($sale->items as $item)
-            <tr><td>{{ $item->product->name }}</td>
+            <tr><td>{{ $loop->iteration }}</td><td>{{ $item->product->name }}</td>
                 <td class="right">{{ rtrim(rtrim(number_format($item->quantity,3),'0'),'.') }} {{ strtoupper($item->product->baseUnit()) }}</td>
                 <td class="right">Rs {{ number_format($item->rate,2) }}</td>
                 <td class="right">Rs {{ number_format($item->total,2) }}</td></tr>

@@ -121,10 +121,6 @@
                         <option value="80" @selected(($shop['printer_thermal_width'] ?? '80') === '80')>80mm</option>
                     </select>
                 </div>
-                <div>
-                    <x-input-label for="backup_keep_days" value="Keep Safety Backups (days)" />
-                    <input id="backup_keep_days" name="backup_keep_days" type="number" min="1" max="90" value="{{ old('backup_keep_days', $shop['backup_keep_days'] ?? '7') }}" class="mt-1 block w-full rounded-lg border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-brand-500 focus:ring-brand-500">
-                </div>
             </div>
 
             <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-end">
@@ -133,26 +129,6 @@
         </form>
 
 
-        @role('Super Admin')
-        <section class="rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm px-6 py-5 space-y-4">
-            <div>
-                <h3 class="font-bold text-navy-900">Database Backup & Restore</h3>
-                <p class="text-sm text-slate-500">Download a full JSON backup of the database. Restore replaces current data — a safety backup is saved on the server first.</p>
-            </div>
-            <a href="{{ route('admin.backup.download') }}" class="inline-flex rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 whitespace-nowrap">Download Backup</a>
-            <form method="POST" action="{{ route('admin.backup.restore') }}" enctype="multipart/form-data" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end border-t border-slate-100 pt-4"
-                  onsubmit="return confirm('Restore will REPLACE current data. Continue?')">
-                @csrf
-                <div><label class="text-sm font-semibold text-slate-700">Backup File (.json)</label>
-                    <input type="file" name="backup_file" accept=".json,application/json" required class="mt-1 w-full text-sm"></div>
-                <div><label class="text-sm font-semibold text-slate-700">Type RESTORE to confirm</label>
-                    <input name="confirm" required class="mt-1 w-full rounded-lg border-slate-300 px-3 py-2 text-sm"></div>
-                <div><label class="text-sm font-semibold text-slate-700">Your Password</label>
-                    <input type="password" name="password" required class="mt-1 w-full rounded-lg border-slate-300 px-3 py-2 text-sm"></div>
-                <button class="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white whitespace-nowrap">Restore Database</button>
-            </form>
-        </section>
-        @endrole
 
         <section class="rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm px-6 py-5">
             <h3 class="font-bold text-navy-900">System Conventions</h3>

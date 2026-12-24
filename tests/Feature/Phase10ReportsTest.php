@@ -42,7 +42,7 @@ test('settings tax payment printer backup options save', function(){
         ->and(Setting::get('tax_percent'))->toBe('5')
         ->and(Setting::get('pay_bank'))->toBe('0')
         ->and(Setting::get('printer_thermal_width'))->toBe('58');
-    $this->actingAs($admin)->get('/admin/settings')->assertOk()->assertSee('Database Backup');
+    $this->actingAs($admin)->get('/admin/settings')->assertOk()->assertDontSee('Database Backup');
 });
 test('backup download and guarded restore round trip', function(){
     $admin=reportUser('Super Admin'); seedReportData();

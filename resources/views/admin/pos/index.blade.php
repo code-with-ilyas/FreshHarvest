@@ -26,7 +26,7 @@
         </div>
     </header>
 
-    <main class="flex-1 grid lg:grid-cols-[1fr_26rem] gap-4 p-4 sm:p-6 items-start">
+    <main class="flex-1 grid lg:grid-cols-[1fr_36rem] gap-4 p-4 sm:p-6 items-start">
         {{-- Products --}}
         <section class="min-w-0">
             <div class="flex flex-wrap gap-2 mb-3">
@@ -46,18 +46,18 @@
                     <button type="button" @click="categoryId={{ $category->id }}" :class="categoryId==={{ $category->id }} ? 'bg-brand-600 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200'" class="rounded-full px-4 py-1.5 text-sm font-semibold whitespace-nowrap">{{ $category->name }}</button>
                 @endforeach
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3">
+            <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-8 xl:grid-cols-10 gap-2">
                 <template x-for="p in filtered" :key="p.id">
                     <button type="button" @click="add(p)"
-                            class="text-left rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm overflow-hidden hover:ring-brand-500 hover:shadow transition">
-                        <div class="h-24 bg-brand-50 flex items-center justify-center overflow-hidden">
-                            <template x-if="p.image"><img :src="p.image" alt="" class="h-full w-full object-contain bg-[#FBF3E4]"></template>
-                            <template x-if="!p.image"><img src="{{ asset('images/dry-fruits/badam.svg') }}" alt="" class="h-full w-full object-contain bg-[#FBF3E4]"></template>
+                            class="text-left rounded-xl bg-white ring-1 ring-slate-200 shadow-sm overflow-hidden hover:ring-brand-500 hover:shadow transition">
+                        <div class="h-14 bg-brand-50 flex items-center justify-center overflow-hidden">
+                            <template x-if="p.image"><img :src="p.image" alt="" class="h-full w-full object-cover"></template>
+                            <template x-if="!p.image"><img src="{{ \App\Support\DryFruitPhotos::url('badam') }}" alt="" class="h-full w-full object-cover"></template>
                         </div>
-                        <div class="p-3">
-                            <p class="font-bold text-sm truncate" x-text="p.name"></p>
-                            <p class="text-xs text-slate-500" x-text="p.category || ''"></p>
-                            <p class="mt-1 font-extrabold text-brand-700">Rs <span x-text="fmt(rate(p))"></span><span class="text-xs font-semibold text-slate-500" x-text="' / '+p.base_unit"></span></p>
+                        <div class="p-1.5">
+                            <p class="font-bold text-[11px] leading-tight truncate" x-text="p.name"></p>
+                            <p class="text-[10px] leading-tight text-slate-500 truncate" x-text="p.category || ''"></p>
+                            <p class="mt-0.5 font-extrabold text-[11px] leading-tight text-brand-700 truncate">Rs <span x-text="fmt(rate(p))"></span></p>
                         </div>
                     </button>
                 </template>
@@ -137,8 +137,14 @@
                 <p x-show="due>0 && !customerId" class="text-xs font-semibold text-red-600">Credit (udhar) ke liye customer select karen.</p>
                 <button type="button" @click="complete()" :disabled="busy || cart.length===0"
                         class="w-full rounded-xl bg-brand-600 py-3.5 text-base font-extrabold text-white hover:bg-brand-700 disabled:opacity-50">
-                    <span x-text="busy ? 'Saving…' : 'Complete Sale'"></span>
+                    <span x-text="busy ? 'Saving…' : 'Complete'"></span>
                 </button>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" @click="complete('thermal')" :disabled="busy || cart.length===0"
+                            class="rounded-xl bg-navy-900 py-3 text-sm font-extrabold text-white hover:bg-navy-950 disabled:opacity-50 whitespace-nowrap">Thermal Print</button>
+                    <button type="button" @click="complete('a4')" :disabled="busy || cart.length===0"
+                            class="rounded-xl ring-1 ring-slate-300 py-3 text-sm font-extrabold hover:bg-slate-50 disabled:opacity-50 whitespace-nowrap">A4 Print</button>
+                </div>
             </div>
         </aside>
     </main>
@@ -160,26 +166,6 @@
         </div>
     </div>
 
-    {{-- Invoice dialog (in-page, returns to POS) --}}
-    <div x-show="invoice" x-cloak class="fixed inset-0 z-40 bg-navy-950/60 flex items-center justify-center p-4">
-        <div class="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl text-center" x-show="invoice">
-            <div class="mx-auto mb-3 h-12 w-12 rounded-full bg-brand-50 flex items-center justify-center text-brand-600 text-2xl font-extrabold">✓</div>
-            <h3 class="font-extrabold text-navy-900">Sale Completed</h3>
-            <p class="text-sm text-slate-500" x-text="invoice?.invoice_no"></p>
-            <div class="my-4 space-y-1 text-sm text-left">
-                <div class="flex justify-between"><span class="text-slate-500">Total</span><b>Rs <span x-text="fmt(invoice?.total_amount||0)"></span></b></div>
-                <div class="flex justify-between"><span class="text-slate-500">Received</span><b class="text-brand-700">Rs <span x-text="fmt(invoice?.received_amount||0)"></span></b></div>
-                <div class="flex justify-between" x-show="(invoice?.due_amount||0)>0"><span class="text-slate-500">Due</span><b class="text-red-600">Rs <span x-text="fmt(invoice?.due_amount||0)"></span></b></div>
-                <div class="flex justify-between" x-show="(invoice?.change_amount||0)>0"><span class="text-slate-500">Change</span><b class="text-amber-700">Rs <span x-text="fmt(invoice?.change_amount||0)"></span></b></div>
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-                <button type="button" @click="printInvoice('thermal')" class="rounded-lg bg-navy-900 py-2.5 text-sm font-bold text-white">Print Receipt</button>
-                <button type="button" @click="printInvoice('a4')" class="rounded-lg ring-1 ring-slate-300 py-2.5 text-sm font-bold">A4 Invoice</button>
-            </div>
-            <button type="button" @click="invoice=null" class="mt-2 w-full rounded-lg bg-brand-600 py-3 text-sm font-extrabold text-white hover:bg-brand-700">New Sale</button>
-        </div>
-    </div>
-
     <div x-show="toast" x-cloak x-transition class="fixed bottom-5 right-5 z-50 max-w-sm rounded-lg px-4 py-3 text-sm font-medium shadow-lg text-white" :class="toastError ? 'bg-red-600' : 'bg-brand-600'" x-text="toast"></div>
 </div>
 
@@ -191,7 +177,7 @@ function pos() {
         search: '', categoryId: null, priceType: 'retail',
         cart: [], customerId: '', discount: 0,
         payments: [{ method: 'cash', amount: '' }],
-        busy: false, invoice: null, toast: '', toastError: false,
+        busy: false, toast: '', toastError: false,
         showCustomer: false, newCustomer: { name: '', phone: '', opening_balance: 0 },
         init() {},
         get filtered() {
@@ -250,7 +236,7 @@ function pos() {
                 this.showToast('Customer add ho gaya.');
             } catch (e) { this.showToast('Customer save nahi hua.', true); }
         },
-        async complete() {
+        async complete(printFormat = null) {
             if (this.due > 0 && !this.customerId) return this.showToast('Credit (udhar) ke liye customer select karen.', true);
             this.busy = true;
             try {
@@ -269,15 +255,15 @@ function pos() {
                 if (!r.ok) {
                     const msg = data.errors ? Object.values(data.errors).flat()[0] : (data.message || 'Sale save nahi hui.');
                     return this.showToast(msg, true);
-                }                this.invoice = data.sale;
+                }
+                const sale = data.sale;
                 this.clearCart(); this.customerId = '';
-                this.showToast('Sale completed — ' + data.sale.invoice_no);
+                this.showToast('Sale completed — ' + sale.invoice_no);
+                if (printFormat) {
+                    window.open(sale.print_url + '?format=' + printFormat, '_blank', printFormat === 'thermal' ? 'width=380,height=640' : 'width=900,height=700');
+                }
             } catch (e) { this.showToast('Sale save nahi hui.', true); }
             finally { this.busy = false; }
-        },
-        printInvoice(format) {
-            if (!this.invoice) return;
-            window.open(this.invoice.print_url + '?format=' + format, '_blank', format === 'thermal' ? 'width=380,height=640' : 'width=900,height=700');
         },
     };
 }

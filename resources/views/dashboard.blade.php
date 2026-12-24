@@ -32,7 +32,7 @@
                     <div class="flex items-start gap-3 sm:gap-4">
                         @foreach ([['kaju','Kaju'],['pista','Pista'],['badam','Badam'],['khajoor','Khajoor']] as [$fruit,$label])
                             <figure class="text-center">
-                                <img src="{{ asset('images/dry-fruits/'.$fruit.'.svg') }}" alt="{{ $label }}" class="h-16 w-20 sm:h-[4.5rem] sm:w-24 rounded-2xl object-cover ring-2 ring-white/80 shadow-lg">
+                                <img src="{{ \App\Support\DryFruitPhotos::url($fruit) }}" alt="{{ $label }}" class="h-16 w-20 sm:h-[4.5rem] sm:w-24 rounded-2xl object-cover ring-2 ring-white/80 shadow-lg">
                                 <figcaption class="mt-1.5 text-[11px] font-bold tracking-wide text-brand-50 whitespace-nowrap">{{ $label }}</figcaption>
                             </figure>
                         @endforeach

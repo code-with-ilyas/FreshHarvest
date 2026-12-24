@@ -37,7 +37,7 @@ test('demo:fill creates 14 days of reconciled trading and dashboard is alive', f
     }
 
     $this->actingAs($admin)->get('/dashboard')->assertOk();
-    $this->actingAs($admin)->get('/admin/pos')->assertOk()->assertSee('Apple');
+    $this->actingAs($admin)->get('/admin/pos')->assertOk()->assertSee('Kaju');
 });
 
 test('demo:fill second run refuses, --force refills without duplicates', function () {

@@ -1,7 +1,7 @@
 <div class="overflow-x-auto">
     <table class="w-full text-sm">
         <thead>
-            <tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+            <tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500"><th class="px-4 py-3 font-semibold">S.No</th>
                 <th class="px-6 py-3 font-semibold">Product</th>
                 <th class="px-6 py-3 font-semibold hidden md:table-cell">Category</th>
                 <th class="px-6 py-3 font-semibold">Current Stock</th>
@@ -12,7 +12,7 @@
         </thead>
         <tbody class="divide-y divide-slate-100">
             @forelse ($products as $product)
-                <tr class="hover:bg-slate-50">
+                <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-semibold text-slate-500 whitespace-nowrap">{{ $loop->iteration + ($products->firstItem() ? $products->firstItem() - 1 : 0) }}</td>
                     <td class="px-6 py-3.5">
                         <span class="flex items-center gap-3">
                             @if ($product->imageUrl())
@@ -49,7 +49,7 @@
                     </td>
                 </tr>
             @empty
-                <tr><td colspan="6" class="px-6 py-10 text-center text-slate-500">No products found.</td></tr>
+                <tr><td colspan="7" class="px-6 py-10 text-center text-slate-500">No products found.</td></tr>
             @endforelse
         </tbody>
     </table>

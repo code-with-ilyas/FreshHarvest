@@ -1,7 +1,7 @@
 <div class="overflow-x-auto">
     <table class="w-full text-sm">
         <thead>
-            <tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+            <tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500"><th class="px-4 py-3 font-semibold">S.No</th>
                 <th class="px-6 py-3 font-semibold">Product</th>
                 <th class="px-6 py-3 font-semibold hidden md:table-cell">Category</th>
                 <th class="px-6 py-3 font-semibold hidden lg:table-cell">Purchase</th>
@@ -13,13 +13,13 @@
         </thead>
         <tbody class="divide-y divide-slate-100">
             @forelse ($products as $product)
-                <tr class="hover:bg-slate-50">
+                <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-semibold text-slate-500 whitespace-nowrap">{{ $loop->iteration + ($products->firstItem() ? $products->firstItem() - 1 : 0) }}</td>
                     <td class="px-6 py-3.5">
                         <span class="flex items-center gap-3">
                             @if ($product->imageUrl())
                                 <img src="{{ $product->imageUrl() }}" alt="" class="h-10 w-10 rounded-lg object-contain bg-[#FBF3E4] ring-1 ring-slate-200">
                             @else
-                                <img src="{{ asset('images/dry-fruits/kaju.svg') }}" alt="" class="h-10 w-12 rounded-lg object-contain bg-[#FBF3E4] ring-1 ring-slate-200">
+                                <img src="{{ \App\Support\DryFruitPhotos::url('kaju') }}" alt="" class="h-10 w-12 rounded-lg object-contain bg-[#FBF3E4] ring-1 ring-slate-200">
                             @endif
                             <span class="min-w-0">
                                 <span class="block font-semibold text-slate-800">{{ $product->name }}</span>
@@ -54,7 +54,7 @@
                     </td>
                 </tr>
             @empty
-                <tr><td colspan="7" class="px-6 py-10 text-center text-slate-500">No products found. Add your first fruit.</td></tr>
+                <tr><td colspan="8" class="px-6 py-10 text-center text-slate-500">No products found. Add your first fruit.</td></tr>
             @endforelse
         </tbody>
     </table>

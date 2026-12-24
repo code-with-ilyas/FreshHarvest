@@ -1,7 +1,7 @@
 <div class="overflow-x-auto">
     <table class="w-full text-sm">
         <thead>
-            <tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+            <tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500"><th class="px-4 py-3 font-semibold">S.No</th>
                 <th class="px-6 py-3 font-semibold">Category</th>
                 <th class="px-6 py-3 font-semibold hidden md:table-cell">Expenses</th>
                 <th class="px-6 py-3 font-semibold">Status</th>
@@ -10,7 +10,7 @@
         </thead>
         <tbody class="divide-y divide-slate-100">
             @forelse ($categories as $category)
-                <tr class="hover:bg-slate-50">
+                <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-semibold text-slate-500 whitespace-nowrap">{{ $loop->iteration + ($categories->firstItem() ? $categories->firstItem() - 1 : 0) }}</td>
                     <td class="px-6 py-3.5">
                         <span class="font-semibold text-slate-800">{{ $category->name }}</span>
                         @if ($category->description)<span class="block text-xs text-slate-500">{{ $category->description }}</span>@endif
@@ -37,7 +37,7 @@
                     </td>
                 </tr>
             @empty
-                <tr><td colspan="4" class="px-6 py-10 text-center text-slate-500">No expense categories found.</td></tr>
+                <tr><td colspan="5" class="px-6 py-10 text-center text-slate-500">No expense categories found.</td></tr>
             @endforelse
         </tbody>
     </table>

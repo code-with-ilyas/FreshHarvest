@@ -43,7 +43,7 @@ test('pos page loads for cashier and barcode lookup works', function () {
     posBatch($mango, 10, 300, 2);
 
     $this->actingAs($cashier)->get('/admin/pos')->assertOk()
-        ->assertSee('Complete Sale')->assertSee('Mango');
+        ->assertSee('Complete')->assertSee('Thermal Print')->assertSee('A4 Print')->assertDontSee('Sale Completed')->assertSee('Mango');
     $this->actingAs($cashier)->getJson('/admin/pos/barcode/890123456')->assertOk()
         ->assertJsonPath('product.name', 'Mango')
         ->assertJsonPath('product.retail_rate', 500);

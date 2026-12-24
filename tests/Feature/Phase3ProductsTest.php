@@ -130,5 +130,5 @@ test('demo product seeder is idempotent', function () {
     $this->seed(DemoProductSeeder::class);
     expect(Product::count())->toBe(8)
         ->and(Category::count())->toBe(3)
-        ->and(Product::where('name', 'Banana')->first()->toBaseQuantity(2))->toBe(24.0);
+        ->and(Product::where('name', 'Kaju')->first()->toBaseQuantity(2))->toBe(2.0);
 });

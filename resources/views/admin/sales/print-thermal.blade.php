@@ -11,7 +11,7 @@
 </style></head>
 <body>
     <div class="center">
-        @if (\App\Models\Setting::logoUrl())<img src="{{ \App\Models\Setting::logoUrl() }}" alt="" style="height:44px">@endif
+        <img src="{{ \App\Models\Setting::logoUrl() }}" alt="logo" style="height:52px">
         <div class="shop">{{ \App\Models\Setting::shopName() }}</div>
         <div class="tag">{{ \App\Models\Setting::tagline() }}</div>
         @if (\App\Models\Setting::get('shop_address'))<div class="tag">{{ \App\Models\Setting::get('shop_address') }}</div>@endif

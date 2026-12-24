@@ -209,21 +209,21 @@ class DemoFillService
     private function masterData(): array
     {
         $cats = [];
-        foreach ([['Fresh Fruits', 'fresh-fruits'], ['Seasonal', 'seasonal'], ['Imported', 'imported']] as [$name, $slug]) {
+        foreach ([['Kaju Pista', 'kaju-pista'], ['Badam Akhrot', 'badam-akhrot'], ['Khajoor Kishmish', 'khajoor-kishmish']] as [$name, $slug]) {
             $cats[$slug] = Category::updateOrCreate(['slug' => $slug], ['name' => $name, 'is_active' => true]);
         }
         // name, cat, unit, factor, purchase, retail
         $rows = [
-            ['Apple', 'fresh-fruits', 'kg', 1, 240, 360],
-            ['Banana', 'fresh-fruits', 'dozen', 12, 110, 180],
-            ['Mango', 'seasonal', 'kg', 1, 320, 520],
-            ['Orange', 'fresh-fruits', 'kg', 1, 160, 260],
-            ['Grapes', 'seasonal', 'kg', 1, 280, 450],
-            ['Watermelon', 'seasonal', 'piece', 1, 350, 550],
-            ['Strawberry', 'imported', 'kg', 1, 600, 950],
-            ['Pomegranate', 'imported', 'kg', 1, 450, 700],
-            ['Peach', 'seasonal', 'kg', 1, 260, 420],
-            ['Guava', 'fresh-fruits', 'kg', 1, 140, 230],
+            ['Kaju', 'kaju-pista', 'kg', 1, 2600, 3400],
+            ['Pista', 'kaju-pista', 'kg', 1, 3200, 4200],
+            ['Badam', 'badam-akhrot', 'kg', 1, 2200, 3000],
+            ['Akhrot', 'badam-akhrot', 'kg', 1, 1400, 2000],
+            ['Kishmish', 'khajoor-kishmish', 'kg', 1, 700, 1000],
+            ['Khajoor', 'khajoor-kishmish', 'kg', 1, 600, 900],
+            ['Anjeer', 'khajoor-kishmish', 'kg', 1, 1800, 2600],
+            ['Chilgoza', 'kaju-pista', 'kg', 1, 6000, 8000],
+            ['Moongphali', 'badam-akhrot', 'kg', 1, 500, 750],
+            ['Mix Dry Fruit', 'kaju-pista', 'kg', 1, 2400, 3300],
         ];
         $products = [];
         foreach ($rows as $i => [$name, $cat, $unit, $factor, $buy, $sell]) {
@@ -235,7 +235,7 @@ class DemoFillService
                     'unit' => $unit, 'unit_conversion_factor' => $factor,
                     'purchase_price' => $buy, 'selling_price' => $sell, 'retail_price' => $sell,
                     'wholesale_price' => round($sell * 0.88, 2),
-                    'minimum_stock' => $unit === 'dozen' ? 60 : 20,
+                    'minimum_stock' => 5,
                     'description' => self::MARKER, 'is_active' => true,
                 ]
             );
@@ -248,12 +248,12 @@ class DemoFillService
     {
         $out = [];
         foreach ([
-            ['Al-Madina Fruit Mandi', 'Haji Sahab', '0300-9900001'],
-            ['Fresh Farms Wholesale', 'Imran Bhai', '0300-9900002'],
-            ['City Fruit Traders', 'Shahid', '0300-9900003'],
+            ['Al-Madina Dry Fruit Mandi', 'Haji Sahab', '0300-9900001'],
+            ['Khattak Dry Fruit Wholesale', 'Imran Bhai', '0300-9900002'],
+            ['City Dry Fruit Traders', 'Shahid', '0300-9900003'],
         ] as [$name, $person, $phone]) {
             $out[] = Supplier::updateOrCreate(['phone' => $phone], [
-                'name' => $name, 'contact_person' => $person, 'address' => 'Fruit Mandi',
+                'name' => $name, 'contact_person' => $person, 'address' => 'Dry Fruit Mandi',
                 'opening_balance' => 0, 'is_active' => true,
             ]);
         }
@@ -539,8 +539,8 @@ class DemoFillService
         Customer::where('phone', 'like', '0321-99000%')->each(fn ($c) => $c->update(['current_balance' => $c->opening_balance]));
         Supplier::where('phone', 'like', '0300-99000%')->update(['current_balance' => 0]);
         // Old demo seeder leftovers (DEMO-APPLE, FRUIT-APPLE etc.): trading
-        // is cleared above, so remove them to avoid duplicate fruit names.
-        $legacy = Product::where(fn ($q) => $q->where('sku', 'like', 'DEMO-%')->orWhere('sku', 'like', 'FRUIT-%'))
+        // is cleared above, so remove them to avoid duplicate dry fruit names.
+        $legacy = Product::where(fn ($q) => $q->where('sku', 'like', 'DEMO-%')->orWhere('sku', 'like', 'FRUIT-%')->orWhere('sku', 'like', 'DRY-%'))
             ->where('sku', 'not like', self::MARKER.'%')->get();
         foreach ($legacy as $product) {
             SaleItem::where('product_id', $product->id)->delete();

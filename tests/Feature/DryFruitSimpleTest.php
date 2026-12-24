@@ -22,13 +22,14 @@ function drySale($date, float $total, array $lines): Sale {
 test('sidebar is slim with backup and no extra modules', function () {
     $admin = dryAdmin();
     $html = $this->actingAs($admin)->get('/dashboard')->assertOk()->getContent();
-    foreach (['POS Sale','Sales','Categories','Products','Customers','Expenses','Employees','Users','Reports','Backup','Settings','Homepage'] as $label) {
+    foreach (['POS Sale','Sales','Categories','Products','Customers','Expenses','Employees','Users','Reports','Settings','Homepage'] as $label) {
         expect($html)->toContain($label);
     }
-    foreach (['>Suppliers<','>Purchases<','>Inventory<','>Wastage<','>Cashbook<','>Activity Log<'] as $label) {
+    foreach (['>Suppliers<','>Purchases<','>Inventory<','>Wastage<','>Cashbook<','>Activity Log<','>Backup<'] as $label) {
         expect($html)->not->toContain($label);
     }
     $this->actingAs($admin)->get('/admin/backup')->assertOk()->assertSee('Download Backup');
+    $this->actingAs($admin)->get('/admin/settings')->assertOk()->assertDontSee('Database Backup & Restore')->assertDontSee('Download Backup');
 });
 
 test('category wise daily sale report with previous day and A4 print', function () {
@@ -51,12 +52,35 @@ test('category wise daily sale report with previous day and A4 print', function 
 
 test('reports page shows category report first and dashboard banner is pro', function () {
     $admin = dryAdmin();
+    // Reports khulte hi category-wise report default, search ke sath; sidebar mein ek hi Reports link.
     $html = $this->actingAs($admin)->get('/admin/reports')->assertOk()
-        ->assertSee('Main Report')->assertSee('Category-wise Daily Sale Report')
-        ->assertSee('Open Report')->assertSee('Daily Sale Report')->getContent();
-    expect(strpos($html, 'Category-wise Daily Sale Report'))->toBeLessThan(strpos($html, 'Daily Sales'));
+        ->assertSee('Category-wise Daily Sale Report')->assertSee('Search')
+        ->assertSee('Other Reports')->getContent();
+    expect(substr_count($html, '>Daily Sale Report<'))->toBe(0);
+    $this->actingAs($admin)->get('/admin/reports?q=Kaju')->assertOk()->assertSee('Kaju');
+    $this->actingAs($admin)->get('/admin/reports?report=daily-sales')->assertOk()->assertSee('Daily Sales');
     $this->actingAs($admin)->get('/dashboard')->assertOk()
         ->assertSee('Welcome back')->assertSee('Kaju')->assertSee('Pista')
         ->assertDontSee('Every figure below comes from real records')
         ->assertDontSee('KajuPistaBadamKhajoor');
+});
+
+test('pos 10 per row, sales print buttons, S.No, logo prints, dry demo data', function () {
+    $admin = dryAdmin();
+    $cat = Category::create(['name'=>'Kaju Pista','slug'=>'kaju-pista','is_active'=>true]);
+    $kaju = Product::create(['category_id'=>$cat->id,'name'=>'Kaju','sku'=>'KAJU-9','unit'=>'kg','unit_conversion_factor'=>1,'selling_price'=>3400,'retail_price'=>3400,'is_active'=>true,'current_stock'=>0]);
+    expect($kaju->imageUrl())->toStartWith('data:image/jpeg;base64,');
+    $sale = drySale(today(), 3400, [[$kaju,1,3400]]);
+    $this->actingAs($admin)->get('/admin/pos')->assertOk()
+        ->assertSee('xl:grid-cols-10')->assertSee('Thermal Print')->assertSee('A4 Print')
+        ->assertDontSee('Sale Completed');
+    $this->actingAs($admin)->get('/admin/sales')->assertOk()
+        ->assertSee('S.No')->assertSee('Thermal Print')->assertSee('A4 Print');
+    $this->actingAs($admin)->get('/admin/products')->assertOk()->assertSee('S.No');
+    $this->actingAs($admin)->get("/admin/sales/{$sale->id}/print?format=thermal")->assertOk()
+        ->assertSee('dry-fruit-logo.svg')->assertSee('Kaju');
+    $this->actingAs($admin)->get("/admin/sales/{$sale->id}/print?format=a4")->assertOk()
+        ->assertSee('dry-fruit-logo.svg')->assertSee('S.No')->assertSee('Dry Fruit');
+    // Sticky sidebar, aligned links
+    $this->actingAs($admin)->get('/dashboard')->assertOk()->assertSee('lg:sticky lg:top-0 lg:h-screen');
 });
