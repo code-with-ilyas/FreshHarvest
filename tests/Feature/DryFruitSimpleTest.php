@@ -183,3 +183,19 @@ test('scrollbar line hidden whole software simple scroll remains', function () {
         ->not->toContain('overflow-y:hidden')
         ->not->toContain('overflow:hidden}');
 });
+
+test('dashboard design 1 classic gold real records chart and category bars', function () {
+    $admin = dryAdmin();
+    $cat = Category::create(['name'=>'Kaju Pista','slug'=>'kaju-pista-dash','is_active'=>true]);
+    $kaju = Product::create(['category_id'=>$cat->id,'name'=>'Kaju','sku'=>'KAJU-DASH','unit'=>'kg','unit_conversion_factor'=>1,'selling_price'=>3400,'retail_price'=>3400,'is_active'=>true,'current_stock'=>0]);
+    drySale(today(), 3400, [[$kaju,1,3400]]);
+    drySale(today()->subDay(), 1700, [[$kaju,0.5,3400]]);
+    $html = $this->actingAs($admin)->get('/dashboard')->assertOk()
+        ->assertSee('data-dashboard-design1', false)->assertSee('Welcome back')
+        ->assertSee('Design 1 — Classic Gold')->assertSee('Today Sale')->assertSee('Yesterday Sale')
+        ->assertSee('Expenses (Today)')->assertSee('Profit (Today)')
+        ->assertSee('Last 7 Days Sale')->assertSee('Today Category-wise Sale')
+        ->assertSee('Daily Sale Report')->assertSee('A4 Print')
+        ->assertSee('Rs 3,400.00')->assertSee('Rs 1,700.00')->getContent();
+    expect(substr_count($html, 'Today Category-wise Sale'))->toBe(1);
+});
