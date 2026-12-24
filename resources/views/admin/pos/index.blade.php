@@ -12,141 +12,158 @@
     <style>[x-cloak]{display:none!important} input[type=number]::-webkit-inner-spin-button{opacity:1}</style>
 </head>
 <body class="font-sans antialiased bg-[#FBF6EA] text-[#1E293B]">
-<div x-data="pos()" x-init="init()" class="min-h-screen flex flex-col">
+<div x-data="pos()" x-init="init()" class="min-h-screen lg:h-dvh lg:overflow-hidden flex flex-col">
     {{-- Top bar (sidebar hidden on POS only) --}}
     <header class="sticky top-0 z-20 bg-navy-900 text-white">
-        <div class="flex items-center gap-3 px-4 sm:px-6 py-3">
-            <x-freshharvest-mark class="h-9 w-9 shrink-0" />
-            <div class="min-w-0 flex-1 leading-tight">
-                <p class="font-bold truncate">{{ \App\Models\Setting::shopName() }} <span class="text-accent-300">POS</span></p>
-                <p class="text-xs text-navy-200 truncate">{{ auth()->user()->name }} · {{ now()->format(config('freshharvest.date_format')) }}</p>
+        <div class="flex items-center gap-3 px-4 py-2.5">
+            <x-freshharvest-mark class="h-8 w-8 shrink-0" />
+            <p class="font-bold truncate whitespace-nowrap">{{ \App\Models\Setting::shopName() }}</p>
+            <span class="hidden md:inline rounded-full bg-accent-500 text-navy-950 px-3 py-1 text-xs font-extrabold whitespace-nowrap">POS — Invoice Style</span>
+            <div class="flex-1"></div>
+            <div class="relative w-56 hidden sm:block">
+                <input x-model="search" @keydown.enter.prevent="barcodeEnter()" type="search" placeholder="Search product…"
+                       class="w-full rounded-full border-0 py-2 pl-4 pr-3 text-sm text-slate-800 focus:ring-2 focus:ring-accent-400">
             </div>
             <a href="{{ route('admin.sales.index') }}" class="rounded-lg bg-white/10 px-3 py-2 text-sm font-semibold hover:bg-white/20 whitespace-nowrap">Sales</a>
-            <a href="{{ route('dashboard') }}" class="rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold hover:bg-brand-700 whitespace-nowrap">Dashboard</a>
+            <a href="{{ route('dashboard') }}" class="text-sm font-bold hover:underline whitespace-nowrap">Dashboard</a>
         </div>
     </header>
 
-    <main class="flex-1 grid lg:grid-cols-[3fr_1fr] gap-4 p-4 sm:p-6 items-start">
-        {{-- Cart --}}
-        <aside class="rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm lg:sticky lg:top-20 overflow-hidden">
-            <div class="px-4 py-3 border-b border-slate-100 flex items-center gap-2">
-                <h2 class="font-bold text-navy-900 flex-1">Cart <span class="text-slate-400 font-semibold" x-text="'('+cart.length+')'"></span></h2>
+    <main class="flex-1 grid gap-4 p-4 lg:grid-cols-[340px_minmax(0,1fr)_260px] lg:min-h-0 lg:overflow-hidden items-stretch">
+        {{-- Products (left) --}}
+        <section class="min-w-0 flex flex-col lg:min-h-0 order-2 lg:order-1">
+            <div class="flex items-center gap-2">
+                <h2 class="font-extrabold text-navy-900 flex-1">Products</h2>
+                <div class="flex rounded-lg overflow-hidden ring-1 ring-slate-300 bg-white text-xs font-semibold">
+                    <button type="button" @click="priceType='retail'; refreshRates()" :class="priceType==='retail' ? 'bg-brand-600 text-white' : 'text-slate-600'" class="px-3 py-1.5 whitespace-nowrap">Retail</button>
+                    <button type="button" @click="priceType='wholesale'; refreshRates()" :class="priceType==='wholesale' ? 'bg-brand-600 text-white' : 'text-slate-600'" class="px-3 py-1.5 whitespace-nowrap">Wholesale</button>
+                </div>
+            </div>
+            <input x-model="search" @keydown.enter.prevent="barcodeEnter()" type="search" placeholder="Search dry fruit, SKU or barcode + Enter…"
+                   class="sm:hidden mt-2 w-full rounded-xl border-slate-300 py-2.5 text-sm focus:border-brand-500 focus:ring-brand-500">
+            <div class="flex gap-1.5 overflow-x-auto py-2">
+                <button type="button" @click="categoryId=null" :class="!categoryId ? 'bg-brand-600 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200'" class="rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap">All</button>
+                @foreach ($categories as $category)
+                    <button type="button" @click="categoryId={{ $category->id }}" :class="categoryId==={{ $category->id }} ? 'bg-brand-600 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200'" class="rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap">{{ $category->name }}</button>
+                @endforeach
+            </div>
+            <div class="grid grid-cols-3 lg:grid-cols-2 gap-2.5 lg:overflow-y-auto lg:min-h-0 pr-0.5 pb-1">
+                <template x-for="p in filtered" :key="p.id">
+                    <div class="rounded-xl bg-white ring-1 ring-slate-200 shadow-sm p-2 text-center">
+                        <div class="h-14 rounded-lg overflow-hidden bg-brand-50">
+                            <template x-if="p.image"><img :src="p.image" alt="" class="h-full w-full object-cover"></template>
+                            <template x-if="!p.image"><img src="{{ \App\Support\DryFruitPhotos::url('badam') }}" alt="" class="h-full w-full object-cover"></template>
+                        </div>
+                        <p class="mt-1.5 font-bold text-xs leading-tight truncate" x-text="p.name"></p>
+                        <p class="text-[11px] leading-tight text-slate-500 truncate">Rs <span x-text="fmt(rate(p))"></span>/<span x-text="p.base_unit"></span></p>
+                        <button type="button" @click="add(p)" class="mt-1.5 w-full rounded-lg bg-brand-600 py-1.5 text-xs font-extrabold text-white hover:bg-brand-700">Add</button>
+                    </div>
+                </template>
+            </div>
+            <p x-show="filtered.length===0" class="text-center text-slate-500 py-8">No item found.</p>
+        </section>
+
+        {{-- Current Sale invoice (center) --}}
+        <section class="rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm flex flex-col lg:min-h-0 overflow-hidden order-1 lg:order-2">
+            <div class="px-4 pt-3 flex items-center gap-2">
+                <h2 class="font-extrabold text-navy-900 flex-1 truncate">Current Sale — Walk-in Customer (optional)</h2>
                 <button type="button" x-show="cart.length" @click="clearCart()" class="text-xs font-semibold text-red-600 hover:underline whitespace-nowrap">Clear</button>
             </div>
-            <div class="px-4 pt-3 flex gap-2">
+            <div class="px-4 pt-2 flex gap-2">
                 <select x-model="customerId" class="flex-1 min-w-0 rounded-lg border-slate-300 text-sm focus:border-brand-500 focus:ring-brand-500">
-                    <option value="">Walk-in Customer (optional)</option>
+                    <option value="">Walk-in Customer (optional) — search customer…</option>
                     <template x-for="c in customers" :key="c.id">
                         <option :value="c.id" x-text="c.name + (c.phone ? ' · '+c.phone : '') + (c.current_balance>0 ? ' · Due Rs '+fmt(c.current_balance) : '')"></option>
                     </template>
                 </select>
-                <button type="button" @click="showCustomer=true" class="rounded-lg bg-brand-50 text-brand-700 px-3 text-sm font-bold whitespace-nowrap hover:bg-brand-100">+ Customer</button>
+                <button type="button" @click="showCustomer=true" class="rounded-lg bg-accent-500 text-navy-950 px-3 text-sm font-extrabold whitespace-nowrap hover:bg-accent-400">+ Add</button>
             </div>
 
-            {{-- At least 10 cart items visible on desktop --}}
-            <div class="px-4 py-3 space-y-2 max-h-[26rem] overflow-y-auto">
-                <p x-show="cart.length===0" class="text-sm text-slate-500 text-center py-6">Tap an item to add it here.</p>
+            {{-- 12 cart items clear, one line each, no early scroll --}}
+            <div class="px-3 py-2 flex-1 lg:min-h-0 lg:overflow-y-auto">
+                <p x-show="cart.length===0" class="text-sm text-slate-500 text-center py-10">Tap an item to add it here.</p>
                 <template x-for="(item, i) in cart" :key="item.id">
-                    <div class="rounded-xl bg-slate-50 ring-1 ring-slate-100 px-3 py-2">
-                        <div class="flex items-center gap-2">
-                            <p class="font-semibold text-sm flex-1 min-w-0 truncate" x-text="item.name"></p>
-                            <span class="text-xs text-slate-500 whitespace-nowrap" x-text="'Rs '+fmt(item.rate)+' / '+item.base_unit"></span>
-                            <p class="font-bold text-sm whitespace-nowrap">Rs <span x-text="fmt(item.qty*item.rate)"></span></p>
-                            <button type="button" @click="cart.splice(i,1)" class="text-red-500 font-bold px-1" aria-label="Remove">×</button>
-                        </div>
-                        <div class="mt-1.5 flex items-center gap-1.5">
-                            <button type="button" @click="setQty(item, item.qty-0.25)" class="rounded-md bg-white ring-1 ring-slate-200 px-2 py-1 text-sm font-bold">−</button>
+                    <div class="flex items-center gap-2 border-b border-slate-100 py-[5px]">
+                        <span class="h-6 w-6 shrink-0 rounded-full bg-brand-50 text-brand-800 text-[11px] font-extrabold flex items-center justify-center" x-text="i+1"></span>
+                        <p class="font-semibold text-sm flex-1 min-w-0 truncate" x-text="item.name"></p>
+                        <div class="flex items-center gap-1 shrink-0 rounded-full bg-slate-50 ring-1 ring-slate-100 px-1 py-0.5">
+                            <button type="button" @click="setQty(item, item.qty-0.25)" class="px-1.5 font-extrabold text-slate-600" aria-label="Decrease">−</button>
                             <input type="number" step="0.001" min="0.001" x-model.number="item.qty" @change="setQty(item, item.qty)"
-                                   class="w-24 rounded-md border-slate-300 py-1 text-sm text-center focus:border-brand-500 focus:ring-brand-500">
-                            <span class="text-xs font-semibold text-slate-500" x-text="item.base_unit"></span>
-                            <button type="button" @click="setQty(item, item.qty+0.25)" class="rounded-md bg-white ring-1 ring-slate-200 px-2 py-1 text-sm font-bold">+</button>
-                            <template x-for="q in [0.25,0.5,1]" :key="q">
-                                <button type="button" @click="setQty(item,q)" class="rounded-md bg-brand-50 text-brand-700 px-2 py-1 text-xs font-bold" x-text="q"></button>
-                            </template>
+                                   class="w-14 border-0 bg-transparent p-0 text-center text-sm font-semibold focus:ring-0">
+                            <span class="text-[11px] font-bold text-slate-500 uppercase" x-text="item.base_unit"></span>
+                            <button type="button" @click="setQty(item, item.qty+0.25)" class="px-1.5 font-extrabold text-slate-600" aria-label="Increase">+</button>
                         </div>
+                        <p class="w-24 shrink-0 text-right font-extrabold text-sm whitespace-nowrap">Rs <span x-text="fmt(item.qty*item.rate)"></span></p>
+                        <button type="button" @click="cart.splice(i,1)" aria-label="Delete item" title="Delete item"
+                                class="shrink-0 rounded-md p-1.5 text-red-600 hover:bg-red-50">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5 h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                        </button>
                     </div>
                 </template>
             </div>
 
-            <div class="border-t border-slate-100 px-4 py-3 space-y-2 text-sm">
+            <div class="px-4 pb-3 pt-1">
+                <div class="grid grid-cols-3 gap-2 text-sm">
+                    <div class="rounded-xl bg-brand-50 px-3 py-2 flex items-center justify-between gap-2"><span class="text-slate-600">Total</span><b class="whitespace-nowrap">Rs <span x-text="fmt(total)"></span></b></div>
+                    <div class="rounded-xl bg-brand-50 px-3 py-2 flex items-center justify-between gap-2"><span class="text-slate-600">Received</span><b class="whitespace-nowrap">Rs <span x-text="fmt(received || total)"></span></b></div>
+                    <div class="rounded-xl px-3 py-2 flex items-center justify-between gap-2" :class="due>0 && received>0 ? 'bg-red-50' : 'bg-brand-50'"><span class="text-slate-600">Due</span><b class="whitespace-nowrap">Rs <span x-text="fmt(received>0 ? due : 0)"></span></b></div>
+                </div>
+                <p x-show="due>0 && received>0 && !customerId" class="mt-1.5 text-xs font-semibold text-red-600">Credit (udhar) ke liye customer select karen.</p>
+                <div class="mt-2 grid grid-cols-3 gap-2">
+                    <button type="button" @click="complete()" :disabled="busy || cart.length===0"
+                            class="rounded-xl bg-green-700 py-3 text-sm font-extrabold text-white hover:bg-green-800 disabled:opacity-50 whitespace-nowrap"><span x-text="busy ? 'Saving…' : '✓ Complete'"></span></button>
+                    <button type="button" @click="complete('thermal')" :disabled="busy || cart.length===0"
+                            class="rounded-xl bg-brand-700 py-3 text-sm font-extrabold text-white hover:bg-brand-800 disabled:opacity-50 whitespace-nowrap">Thermal Print</button>
+                    <button type="button" @click="complete('a4')" :disabled="busy || cart.length===0"
+                            class="rounded-xl bg-accent-500 py-3 text-sm font-extrabold text-navy-950 hover:bg-accent-400 disabled:opacity-50 whitespace-nowrap">A4 Print</button>
+                </div>
+            </div>
+        </section>
+
+        {{-- Today + payment (right) --}}
+        <aside class="flex flex-col gap-3 lg:min-h-0 lg:overflow-y-auto order-3">
+            <h2 class="font-extrabold text-navy-900">Today</h2>
+            <div class="rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm px-4 py-3 text-center">
+                <p class="text-sm font-bold">Today Sale</p>
+                <p class="text-sm text-slate-600">Rs {{ number_format((float) $todaySale, 2) }}</p>
+            </div>
+            <div class="rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm px-4 py-3 text-center">
+                <p class="text-sm font-bold">Invoices</p>
+                <p class="text-sm text-slate-600">{{ $todayInvoices }}</p>
+            </div>
+            <div class="rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm px-4 py-3 text-center">
+                <p class="text-sm font-bold">Walk-in</p>
+                <p class="text-sm text-slate-600">{{ $todayWalkIn }}</p>
+            </div>
+
+            <div class="rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm p-4 space-y-2.5 text-sm">
+                <h3 class="font-extrabold text-navy-900">Payment</h3>
                 <div class="flex justify-between"><span class="text-slate-500">Subtotal</span><b>Rs <span x-text="fmt(subtotal)"></span></b></div>
                 <div class="flex items-center justify-between gap-3">
                     <label class="text-slate-500">Discount (Rs)</label>
-                    <input type="number" min="0" step="0.01" x-model.number="discount" class="w-28 rounded-lg border-slate-300 py-1.5 text-sm text-right focus:border-brand-500 focus:ring-brand-500">
+                    <input type="number" min="0" step="0.01" x-model.number="discount" class="w-24 rounded-lg border-slate-300 py-1.5 text-sm text-right focus:border-brand-500 focus:ring-brand-500">
                 </div>
-                <div class="flex justify-between text-lg font-extrabold text-navy-900 border-t border-dashed border-slate-200 pt-2">
-                    <span>Grand Total</span><span>Rs <span x-text="fmt(total)"></span></span>
-                </div>
-
                 <template x-for="(pay, i) in payments" :key="i">
-                    <div class="flex gap-2">
+                    <div class="flex gap-1.5">
                         <select x-model="pay.method" class="rounded-lg border-slate-300 text-sm focus:border-brand-500 focus:ring-brand-500">
                             <option value="cash">Cash</option><option value="bank">Bank</option>
                             <option value="jazzcash">JazzCash</option><option value="easypaisa">Easypaisa</option>
                         </select>
                         <input type="number" min="0" step="0.01" x-model.number="pay.amount" placeholder="Received"
                                class="flex-1 min-w-0 rounded-lg border-slate-300 py-1.5 text-sm text-right focus:border-brand-500 focus:ring-brand-500">
-                        <button type="button" x-show="payments.length>1" @click="payments.splice(i,1)" class="text-red-500 font-bold px-1">×</button>
+                        <button type="button" x-show="payments.length>1" @click="payments.splice(i,1)" aria-label="Delete payment" class="rounded-md p-1.5 text-red-600 hover:bg-red-50">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                        </button>
                     </div>
                 </template>
                 <button type="button" @click="payments.push({method:'cash',amount:''})" class="text-xs font-bold text-brand-700 hover:underline">+ Split payment</button>
-
-                <div class="grid grid-cols-3 gap-2 text-center">
-                    <div class="rounded-xl bg-brand-50 py-2"><p class="text-[11px] font-bold text-brand-700">RECEIVED</p><p class="font-extrabold text-brand-800">Rs <span x-text="fmt(received)"></span></p></div>
-                    <div class="rounded-xl py-2" :class="due>0 ? 'bg-red-50' : 'bg-slate-50'"><p class="text-[11px] font-bold" :class="due>0 ? 'text-red-600' : 'text-slate-500'">DUE</p><p class="font-extrabold" :class="due>0 ? 'text-red-700' : 'text-slate-700'">Rs <span x-text="fmt(due)"></span></p></div>
-                    <div class="rounded-xl bg-amber-50 py-2"><p class="text-[11px] font-bold text-amber-700">CHANGE</p><p class="font-extrabold text-amber-800">Rs <span x-text="fmt(change)"></span></p></div>
-                </div>
-                <p x-show="due>0 && !customerId" class="text-xs font-semibold text-red-600">Credit (udhar) ke liye customer select karen.</p>
-                <button type="button" @click="complete()" :disabled="busy || cart.length===0"
-                        class="w-full rounded-xl bg-brand-600 py-3.5 text-base font-extrabold text-white hover:bg-brand-700 disabled:opacity-50">
-                    <span x-text="busy ? 'Saving…' : 'Complete'"></span>
-                </button>
-                <div class="grid grid-cols-2 gap-2">
-                    <button type="button" @click="complete('thermal')" :disabled="busy || cart.length===0"
-                            class="rounded-xl bg-navy-900 py-3 text-sm font-extrabold text-white hover:bg-navy-950 disabled:opacity-50 whitespace-nowrap">Thermal Print</button>
-                    <button type="button" @click="complete('a4')" :disabled="busy || cart.length===0"
-                            class="rounded-xl ring-1 ring-slate-300 py-3 text-sm font-extrabold hover:bg-slate-50 disabled:opacity-50 whitespace-nowrap">A4 Print</button>
+                <div class="grid grid-cols-3 gap-1.5 text-center">
+                    <div class="rounded-xl bg-brand-50 py-2"><p class="text-[10px] font-bold text-brand-700">RECEIVED</p><p class="text-xs font-extrabold text-brand-800">Rs <span x-text="fmt(received)"></span></p></div>
+                    <div class="rounded-xl py-2" :class="due>0 ? 'bg-red-50' : 'bg-slate-50'"><p class="text-[10px] font-bold" :class="due>0 ? 'text-red-600' : 'text-slate-500'">DUE</p><p class="text-xs font-extrabold" :class="due>0 ? 'text-red-700' : 'text-slate-700'">Rs <span x-text="fmt(due)"></span></p></div>
+                    <div class="rounded-xl bg-amber-50 py-2"><p class="text-[10px] font-bold text-amber-700">CHANGE</p><p class="text-xs font-extrabold text-amber-800">Rs <span x-text="fmt(change)"></span></p></div>
                 </div>
             </div>
         </aside>
-        {{-- Products --}}
-        <section class="min-w-0">
-            <div class="flex flex-wrap gap-2 mb-3">
-                <div class="relative flex-1 min-w-56">
-                    <input x-model="search" @keydown.enter.prevent="barcodeEnter()" type="search"
-                           placeholder="Search dry fruit, SKU or scan barcode + Enter…"
-                           class="w-full rounded-xl border-slate-300 pl-4 pr-3 py-3 text-base shadow-sm focus:border-brand-500 focus:ring-brand-500">
-                </div>
-                <div class="flex rounded-xl overflow-hidden ring-1 ring-slate-300 bg-white text-sm font-semibold">
-                    <button type="button" @click="priceType='retail'; refreshRates()" :class="priceType==='retail' ? 'bg-brand-600 text-white' : 'text-slate-600'" class="px-4 py-2 whitespace-nowrap">Retail</button>
-                    <button type="button" @click="priceType='wholesale'; refreshRates()" :class="priceType==='wholesale' ? 'bg-brand-600 text-white' : 'text-slate-600'" class="px-4 py-2 whitespace-nowrap">Wholesale</button>
-                </div>
-            </div>
-            <div class="flex gap-2 overflow-x-auto pb-2 mb-2">
-                <button type="button" @click="categoryId=null" :class="!categoryId ? 'bg-brand-600 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200'" class="rounded-full px-4 py-1.5 text-sm font-semibold whitespace-nowrap">All</button>
-                @foreach ($categories as $category)
-                    <button type="button" @click="categoryId={{ $category->id }}" :class="categoryId==={{ $category->id }} ? 'bg-brand-600 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200'" class="rounded-full px-4 py-1.5 text-sm font-semibold whitespace-nowrap">{{ $category->name }}</button>
-                @endforeach
-            </div>
-            <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-3 gap-2">
-                <template x-for="p in filtered" :key="p.id">
-                    <button type="button" @click="add(p)"
-                            class="text-left rounded-xl bg-white ring-1 ring-slate-200 shadow-sm overflow-hidden hover:ring-brand-500 hover:shadow transition">
-                        <div class="h-14 bg-brand-50 flex items-center justify-center overflow-hidden">
-                            <template x-if="p.image"><img :src="p.image" alt="" class="h-full w-full object-cover"></template>
-                            <template x-if="!p.image"><img src="{{ \App\Support\DryFruitPhotos::url('badam') }}" alt="" class="h-full w-full object-cover"></template>
-                        </div>
-                        <div class="p-1.5">
-                            <p class="font-bold text-[11px] leading-tight truncate" x-text="p.name"></p>
-                            <p class="text-[10px] leading-tight text-slate-500 truncate" x-text="p.category || ''"></p>
-                            <p class="mt-0.5 font-extrabold text-[11px] leading-tight text-brand-700 truncate">Rs <span x-text="fmt(rate(p))"></span></p>
-                        </div>
-                    </button>
-                </template>
-            </div>
-            <p x-show="filtered.length===0" class="text-center text-slate-500 py-10">No item found.</p>
-        </section>
-
     </main>
 
     {{-- Quick customer --}}
