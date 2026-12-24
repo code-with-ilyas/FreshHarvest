@@ -1,4 +1,4 @@
-<div class="overflow-x-auto"><table class="min-w-full text-sm">
+<div class="overflow-x-hidden"><table class="min-w-full text-sm">
 <thead><tr class="text-left text-xs uppercase tracking-wide text-slate-500 border-b border-slate-100"><th class="px-4 py-3 font-semibold">S.No</th>
 <th class="px-6 py-3">Employee</th><th class="px-4 py-3">Designation</th><th class="px-4 py-3">Phone</th><th class="px-4 py-3 text-right">Monthly Salary</th><th class="px-4 py-3">Status</th><th class="px-6 py-3 text-right">Actions</th></tr></thead>
 <tbody>

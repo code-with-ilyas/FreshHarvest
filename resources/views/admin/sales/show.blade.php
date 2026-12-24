@@ -11,7 +11,7 @@
                 <a href="{{ route('admin.sales.print', $sale) }}?format=a4" target="_blank" class="rounded-lg ring-1 ring-slate-300 px-3 py-2 text-xs font-bold whitespace-nowrap">A4 Invoice</a>
                 <a href="{{ route('admin.sales.index') }}" class="rounded-lg ring-1 ring-slate-300 px-3 py-2 text-xs font-bold whitespace-nowrap">Back</a>
             </div>
-            <div class="overflow-x-auto"><table class="min-w-full text-sm">
+            <div class="overflow-x-hidden"><table class="min-w-full text-sm">
                 <thead><tr class="text-left text-xs uppercase tracking-wide text-slate-500 border-b border-slate-100">
                     <th class="px-6 py-3">Fruit</th><th class="px-3 py-3">Batch</th><th class="px-3 py-3 text-right">Qty</th>
                     <th class="px-3 py-3 text-right">Rate</th><th class="px-3 py-3 text-right">Total</th><th class="px-3 py-3 text-right">Profit</th><th class="px-6 py-3 text-right">Returned</th>

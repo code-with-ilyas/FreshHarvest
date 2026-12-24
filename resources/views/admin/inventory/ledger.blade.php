@@ -32,7 +32,7 @@
         @if ($batches->isNotEmpty())
             <section class="rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm overflow-hidden">
                 <div class="px-6 py-4 border-b border-slate-100"><h3 class="font-bold text-navy-900">Remaining Batches (FIFO order)</h3></div>
-                <div class="overflow-x-auto">
+                <div class="overflow-x-hidden">
                     <table class="w-full text-sm">
                         <thead><tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
                             <th class="px-6 py-3 font-semibold">Batch</th><th class="px-6 py-3 font-semibold">Purchase Date</th>
@@ -66,7 +66,7 @@
                     @endcan
                 </span>
             </div>
-            <div class="overflow-x-auto">
+            <div class="overflow-x-hidden">
                 <table class="w-full text-sm">
                     <thead><tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
                         <th class="px-6 py-3 font-semibold">Date</th><th class="px-6 py-3 font-semibold">Type</th>

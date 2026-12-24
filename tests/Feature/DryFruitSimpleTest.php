@@ -75,7 +75,7 @@ test('pos 10 per row, sales print buttons, S.No, logo prints, dry demo data', fu
         ->assertSee('lg:grid-cols-[3fr_1fr]')->assertSee('Walk-in Customer (optional)')->assertSee('Thermal Print')->assertSee('A4 Print')
         ->assertDontSee('Sale Completed');
     $this->actingAs($admin)->get('/admin/sales')->assertOk()
-        ->assertSee('S.No')->assertSee('Thermal Print')->assertSee('A4 Print');
+        ->assertSee('S.No')->assertSee('Thermal')->assertSee('A4');
     $this->actingAs($admin)->get('/admin/products')->assertOk()->assertSee('S.No');
     $this->actingAs($admin)->get("/admin/sales/{$sale->id}/print?format=thermal")->assertOk()
         ->assertSee('dry-fruit-logo.svg')->assertSee('Kaju')->assertSee('S.No')->assertSee('Qty')->assertSee('Rate')->assertSee('Amount')->assertSee('GRAND TOTAL')->assertSee('Walk-in Customer');

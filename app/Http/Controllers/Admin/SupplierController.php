@@ -29,7 +29,7 @@ class SupplierController extends Controller
                     ->orWhere('contact_person', 'like', "%{$search}%");
             }))
             ->orderBy('name')
-            ->paginate(5)->withQueryString();
+            ->paginate(100)->withQueryString();
 
         $totalPayable = (float) Supplier::sum('current_balance');
 
@@ -56,9 +56,9 @@ class SupplierController extends Controller
 
     public function show(Supplier $supplier): View
     {
-        $purchases = $supplier->purchases()->latest('purchase_date')->latest('id')->paginate(5, ['*'], 'purchases_page');
+        $purchases = $supplier->purchases()->latest('purchase_date')->latest('id')->paginate(100, ['*'], 'purchases_page');
         $payments = $supplier->payments()->where('type', 'supplier_payment')
-            ->latest('payment_date')->latest('id')->paginate(5, ['*'], 'payments_page');
+            ->latest('payment_date')->latest('id')->paginate(100, ['*'], 'payments_page');
 
         return view('admin.suppliers.show', compact('supplier', 'purchases', 'payments'));
     }

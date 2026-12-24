@@ -12,8 +12,8 @@
                     <a href="{{ route('admin.purchases.index') }}" class="rounded-lg bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50">Back</a>
                 </span>
             </div>
-            <div class="overflow-x-auto">
-                <table class="w-full text-sm min-w-[760px]">
+            <div class="overflow-x-hidden">
+                <table class="w-full text-sm">
                     <thead>
                         <tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
                             <th class="px-6 py-3 font-semibold">Fruit</th>

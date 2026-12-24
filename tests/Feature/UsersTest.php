@@ -13,14 +13,14 @@ function usersAdmin(): User
     return $user;
 }
 
-test('admin sees the users list with five per page', function () {
+test('admin sees the users list with 100 per page', function () {
     $admin = usersAdmin();
     User::factory()->count(6)->create();
 
     $response = $this->actingAs($admin)->get('/admin/users');
 
     $response->assertOk()->assertSee('Staff Accounts');
-    expect($response->viewData('users')->count())->toBe(5)
+    expect($response->viewData('users')->count())->toBe(7)
         ->and($response->viewData('users')->total())->toBe(7);
 });
 

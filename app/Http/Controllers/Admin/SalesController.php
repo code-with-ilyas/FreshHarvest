@@ -243,7 +243,7 @@ class SalesController extends Controller
                 ->where('invoice_no', 'like', "%{$search}%")
                 ->orWhereHas('customer', fn ($c) => $c->where('name', 'like', "%{$search}%")
                     ->orWhere('phone', 'like', "%{$search}%"))))
-            ->latest('sale_date')->latest('id')->paginate(5)->withQueryString();
+            ->latest('sale_date')->latest('id')->paginate(100)->withQueryString();
 
         if ($request->ajax()) {
             return response()->json(['html' => view('admin.sales._table', compact('sales'))->render()]);

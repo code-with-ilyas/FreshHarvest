@@ -35,7 +35,7 @@ class ProductController extends Controller
                 });
             })
             ->orderBy('name')
-            ->paginate(5)->withQueryString();
+            ->paginate(100)->withQueryString();
 
         if ($request->ajax()) {
             return response()->json(['html' => view('admin.products._table', compact('products'))->render()]);

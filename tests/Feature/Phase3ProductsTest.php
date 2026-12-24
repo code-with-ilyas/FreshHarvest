@@ -16,14 +16,14 @@ function productsAdmin(string $role = 'Admin'): User
     return $user;
 }
 
-test('category CRUD with live search and five per page', function () {
+test('category CRUD with live search and 100 per page', function () {
     $admin = productsAdmin();
     foreach (range(1, 6) as $i) {
         Category::create(['name' => "Cat {$i}", 'slug' => "cat-{$i}", 'is_active' => true]);
     }
 
     $this->actingAs($admin)->get('/admin/categories')->assertOk()->assertSee('Categories');
-    expect($this->actingAs($admin)->get('/admin/categories')->viewData('categories')->count())->toBe(5);
+    expect($this->actingAs($admin)->get('/admin/categories')->viewData('categories')->count())->toBe(6);
 
     $this->actingAs($admin)->post('/admin/categories', ['name' => 'Citrus', 'is_active' => 1])
         ->assertRedirect(route('admin.categories.index'));

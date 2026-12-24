@@ -41,7 +41,7 @@ class PurchaseController extends Controller
                         ->orWhere('phone', 'like', "%{$search}%"));
             }))
             ->latest('purchase_date')->latest('id')
-            ->paginate(5)->withQueryString();
+            ->paginate(100)->withQueryString();
 
         if ($request->ajax()) {
             return response()->json(['html' => view('admin.purchases._table', compact('purchases'))->render()]);

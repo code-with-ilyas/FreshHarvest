@@ -45,8 +45,8 @@
                     <h3 class="font-bold text-navy-900 flex-1">Fruits</h3>
                     <button type="button" id="add-line" class="inline-flex items-center gap-1.5 rounded-lg bg-navy-900 px-3.5 py-2 text-sm font-semibold text-white hover:bg-navy-700 whitespace-nowrap">+ Add Fruit</button>
                 </div>
-                <div class="mt-3 overflow-x-auto">
-                    <table class="w-full text-sm min-w-[720px]">
+                <div class="mt-3 overflow-x-hidden">
+                    <table class="w-full text-sm">
                         <thead>
                             <tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
                                 <th class="px-3 py-2.5 font-semibold">Fruit</th>

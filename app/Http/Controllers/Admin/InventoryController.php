@@ -35,7 +35,7 @@ class InventoryController extends Controller
                 ->orWhere('sku', 'like', "%{$search}%")
                 ->orWhere('barcode', 'like', "%{$search}%")))
             ->orderBy('name')
-            ->paginate(5)->withQueryString();
+            ->paginate(100)->withQueryString();
 
         $products->getCollection()->transform(function (Product $product) {
             $product->stock_value = StockService::stockValueFor($product);
@@ -88,7 +88,7 @@ class InventoryController extends Controller
                 ->orWhereHas('product', fn ($p) => $p->where('name', 'like', "%{$search}%"))
                 ->orWhereHas('supplier', fn ($s) => $s->where('name', 'like', "%{$search}%"))))
             ->orderByDesc('purchase_date')->orderByDesc('id')
-            ->paginate(5)->withQueryString();
+            ->paginate(100)->withQueryString();
 
         if ($request->ajax()) {
             return response()->json(['html' => view('admin.inventory._batches_table', compact('batches'))->render()]);
@@ -108,7 +108,7 @@ class InventoryController extends Controller
                 ->orWhere('notes', 'like', "%{$search}%")
                 ->orWhereHas('product', fn ($p) => $p->where('name', 'like', "%{$search}%"))))
             ->latest('movement_date')->latest('id')
-            ->paginate(5)->withQueryString();
+            ->paginate(100)->withQueryString();
 
         if ($request->ajax()) {
             return response()->json(['html' => view('admin.inventory._movements_table', compact('movements'))->render()]);

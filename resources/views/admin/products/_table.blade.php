@@ -1,4 +1,4 @@
-<div class="overflow-x-auto">
+<div class="overflow-x-hidden">
     <table class="w-full text-sm">
         <thead>
             <tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500"><th class="px-4 py-3 font-semibold">S.No</th>

@@ -30,13 +30,13 @@ function phase4Product(array $attrs = []): Product
     ], $attrs));
 }
 
-test('supplier CRUD, opening balance and live search five per page', function () {
+test('supplier CRUD, opening balance and live search 100 per page', function () {
     $admin = purchasesAdmin();
     foreach (range(1, 6) as $i) {
         Supplier::create(['name' => "Supplier {$i}", 'phone' => "0300-{$i}", 'is_active' => true]);
     }
     expect($this->actingAs($admin)->get('/admin/suppliers')->assertOk()
-        ->viewData('suppliers')->count())->toBe(5);
+        ->viewData('suppliers')->count())->toBe(6);
 
     $this->actingAs($admin)->post('/admin/suppliers', [
         'name' => 'Mandi Supplier', 'phone' => '0300-999', 'opening_balance' => 5000, 'is_active' => 1,
