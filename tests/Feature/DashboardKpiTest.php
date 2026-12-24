@@ -116,30 +116,21 @@ test('phase 2 dashboard calculates every kpi chart and section from real records
     $response = $this->actingAs($admin)->get('/dashboard');
 
     $response->assertOk()
-        ->assertSee('Rs 3,000.00')  // today's sales
-        ->assertSee('Rs 400.00')    // net: 900 - 400 expense - 100 wastage
-        ->assertSee('Weekly Sales Overview')
-        ->assertSee('Monthly Revenue')
-        ->assertSee('Profit &amp; Loss Analysis', false)
-        ->assertSee('Best Selling Dry Fruits')
-        ->assertSee('Purchase vs Sales')
-        ->assertSee('Expense Categories')
-        ->assertSee('Recent Payments')
-        ->assertSee('Wastage Summary')
-        ->assertSee('Rotten')
-        ->assertSee('Top Customers')
-        ->assertSee('Top Selling Products')
-        ->assertSee('2.5 kg sold');
+        ->assertSee('Rs 3,000.00')
+        ->assertSee('Rs 400.00') // net: 900 - 400 expenses - 100 wastage
+        ->assertSee('Last 7 Days Sale')
+        ->assertSee('Today Category-wise Sale')
+        ->assertSee('Recent Sales')
+        ->assertDontSee('Monthly Revenue')
+        ->assertDontSee('Purchase vs Sales')
+        ->assertDontSee('Wastage Summary')
+        ->assertDontSee('Top Customers')
+        ->assertDontSee('#15803D');
 
     $charts = $response->viewData('charts');
     expect(collect($charts['weeklySales'])->last()['sales'])->toBe(3000.0)
-        ->and(collect($charts['monthlyRevenue'])->last()['revenue'])->toBe(3000.0)
-        ->and(collect($charts['purchaseVsSales'])->last()['purchases'])->toBe(6000.0)
-        ->and(collect($charts['profitLoss'])->last()['grossProfit'])->toBe(900.0)
-        ->and(collect($charts['profitLoss'])->last()['expenses'])->toBe(500.0)
-        ->and(collect($charts['profitLoss'])->last()['netProfit'])->toBe(400.0)
-        ->and($charts['bestSelling'][0]['qty'])->toBe(2.5)
-        ->and($charts['expenseCategories'][0])->toBe(['name' => 'Shop Rent', 'total' => 400.0]);
+        ->and($response->viewData('kpis')['netProfit'])->toBe(400.0)
+        ->and($response->viewData('counts')['products'])->toBe(1);
 });
 
 test('dashboard alert cards stay hidden when stock is healthy', function () {
@@ -162,7 +153,7 @@ test('dashboard alert cards stay hidden when stock is healthy', function () {
         ->assertDontSee('Low Stock Alerts')
         ->assertDontSee('Expiring / Aging Stock Alerts')
         ->assertSee('No sales recorded yet.')
-        ->assertSee('No payments recorded yet.');
+        ->assertDontSee('Recent Payments');
 });
 
 test('dashboard requires dashboard view permission', function () {

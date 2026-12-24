@@ -67,7 +67,7 @@ test('repair migration adds missing columns to bare skeleton tables and dashboar
     $this->actingAs($admin)->get('/dashboard')
         ->assertOk()
         ->assertSee('Rs 2,500.00')   // today's sales
-        ->assertSee('Rs 6,000.00')   // today's purchases
+        ->assertDontSee('Rs 6,000.00') // purchases dashboard par nahi
         ->assertSee('Rs 450.00');    // net profit 800 - 200 - 150
 
     $this->get('/')->assertOk();
