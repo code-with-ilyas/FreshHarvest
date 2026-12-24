@@ -199,5 +199,6 @@ test('dashboard design 1 classic gold real records chart and category bars', fun
         ->assertSee('Last 7 Days Sale')->assertSee('Today Category-wise Sale')
         ->assertSee('Daily Sale Report')->assertSee('A4 Print')
         ->assertSee('Rs 3,400.00')->assertSee('Rs 1,700.00')->getContent();
-    expect(substr_count($html, 'Today Category-wise Sale'))->toBe(1);
+    expect(substr_count($html, 'Today Category-wise Sale'))->toBe(1)
+        ->and(substr_count($html, 'Dashboard &mdash; Welcome back'))->toBe(1);
 });

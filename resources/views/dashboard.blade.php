@@ -1,7 +1,8 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex items-center justify-between gap-3">
-            <h2 class="font-bold text-lg text-navy-900 leading-tight whitespace-nowrap">Dashboard</h2>
+        <div class="min-w-0">
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#241305] leading-tight whitespace-nowrap truncate">Dashboard &mdash; Welcome back, {{ auth()->user()->name }}</h2>
+            <p class="mt-0.5 text-xs sm:text-sm text-[#8A6D3B] whitespace-nowrap truncate">{{ $shop['shop_name'] }} &bull; {{ now()->format('l, '.config('freshharvest.date_format')) }}</p>
         </div>
     </x-slot>
 
@@ -14,10 +15,6 @@
     @endphp
 
     <div class="max-w-7xl mx-auto space-y-4" data-dashboard-clean>
-        <div class="min-w-0">
-            <h3 class="text-2xl sm:text-[28px] font-extrabold text-[#241305] whitespace-nowrap truncate">Dashboard &mdash; Welcome back, {{ auth()->user()->name }}</h3>
-            <p class="mt-0.5 text-sm text-[#8A6D3B] whitespace-nowrap truncate">{{ $shop['shop_name'] }} &bull; {{ now()->format('l, '.config('freshharvest.date_format')) }}</p>
-        </div>
 
         <section class="rounded-[22px] bg-[#3A1D08] text-white px-5 sm:px-7 py-5 shadow-md overflow-hidden">
             <div class="flex flex-wrap items-center justify-between gap-5">
