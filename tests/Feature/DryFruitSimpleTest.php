@@ -28,13 +28,15 @@ test('sidebar is slim with backup and no extra modules', function () {
     // Sidebar links tarteeb se: Dashboard ke foran baad POS Sale (Homepage sidebar se removed).
     preg_match('/<nav[^>]*>(.*?)<\/nav>/s', $html, $navMatch);
     $positions = [];
-    foreach (['Dashboard','POS Sale','Sales','Categories','Products','Customers','Expenses','Employees','Users','Reports','Settings'] as $label) {
+    foreach (['Dashboard','POS Sale','Sales','Categories','Products','Customers','Expenses','Employees','Users','Reports'] as $label) {
         $positions[] = strpos($navMatch[1], $label);
     }
     $sorted = $positions;
     sort($sorted);
     expect($positions)->toBe($sorted)->and($positions)->not->toContain(false);
-    expect($navMatch[1])->not->toContain('Homepage');
+    expect($navMatch[1])->not->toContain('Homepage')->not->toContain('Settings');
+    // Settings sirf top-right dropdown mein hai.
+    expect($html)->toContain('data-dropdown-link="settings"');
     foreach (['>Suppliers<','>Purchases<','>Inventory<','>Wastage<','>Cashbook<','>Activity Log<','>Backup<'] as $label) {
         expect($html)->not->toContain($label);
     }
@@ -167,7 +169,7 @@ test('sidebar design 1 classic dark brown exact order and footer design 2', func
         ->toContain('h-[100dvh]')
         ->toContain('data-sidebar-footer');
 
-    $labels = ['Dashboard', 'POS Sale', 'Sales', 'Categories', 'Products', 'Customers', 'Expenses', 'Employees', 'Users', 'Reports', 'Settings'];
+    $labels = ['Dashboard', 'POS Sale', 'Sales', 'Categories', 'Products', 'Customers', 'Expenses', 'Employees', 'Users', 'Reports'];
     $positions = array_map(fn ($label) => strpos($html, "\n                            {$label}") ?: strpos($html, $label), $labels);
     $sorted = $positions;
     sort($sorted);

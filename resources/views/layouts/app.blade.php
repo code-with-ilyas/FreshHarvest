@@ -108,13 +108,6 @@
                         </a>
                     @endcan
 
-                    @can('settings.view')
-                        <a href="{{ route('admin.settings.edit') }}"
-                           class="flex h-10 items-center gap-3 px-3 rounded-xl whitespace-nowrap leading-none {{ request()->routeIs('admin.settings.*') ? 'bg-[#C9962E] text-white font-semibold shadow-md shadow-black/25' : 'text-[#F3E3C2] hover:bg-white/5 hover:text-white' }}">
-                            <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M10.3 4.3a1.7 1.7 0 013.4 0 1.7 1.7 0 002.9 1.2 1.7 1.7 0 012.9 1.7 1.7 1.7 0 002.1 2.1 1.7 1.7 0 010 3.4 1.7 1.7 0 00-1.2 2.9 1.7 1.7 0 01-2.9 2.9 1.7 1.7 0 00-2.9 1.2 1.7 1.7 0 01-3.4 0 1.7 1.7 0 00-2.9-1.2 1.7 1.7 0 01-2.9-2.9 1.7 1.7 0 00-1.2-2.9 1.7 1.7 0 010-3.4 1.7 1.7 0 002.1-2.1 1.7 1.7 0 012.9-1.7 1.7 1.7 0 002.9-1.2z"/><circle cx="12" cy="12" r="3"/></svg>
-                            Settings
-                        </a>
-                    @endcan
                 </nav>
 
                 {{-- Sidebar footer Design 2 — Dark Premium Bar --}}

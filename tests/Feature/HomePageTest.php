@@ -96,7 +96,7 @@ test('home design 5 shows settings phone address and only real categories and pr
         ->assertDontSee('Band Category');
 });
 
-test('dropdown design 1 classic white icon links with permissions and sidebar has no homepage', function () {
+test('dropdown design 1 classic white icon links with permissions and sidebar has no homepage or settings', function () {
     $this->seed(RolePermissionSeeder::class);
     $admin = User::factory()->create(['is_active' => true, 'name' => 'Super Admin', 'phone' => '0300 5998277']);
     $admin->syncRoles(['Super Admin']);
@@ -112,9 +112,9 @@ test('dropdown design 1 classic white icon links with permissions and sidebar ha
     foreach (['My Profile', 'Settings', 'Homepage', 'Dashboard', 'POS Sale', 'Logout'] as $label) {
         expect($html)->toContain($label);
     }
-    // Sidebar nav mein Homepage nahi, dropdown mein hai.
+    // Sidebar nav mein Homepage aur Settings nahi, dono dropdown mein hain.
     preg_match('/<nav[^>]*>(.*?)<\/nav>/s', $html, $navMatch);
-    expect($navMatch[1])->not->toContain('Homepage');
+    expect($navMatch[1])->not->toContain('Homepage')->not->toContain('Settings');
 
     // Cashier ko Settings link nahi dikhta (permission nahi), baaki links icons ke sath.
     $cashier = User::factory()->create(['is_active' => true]);
