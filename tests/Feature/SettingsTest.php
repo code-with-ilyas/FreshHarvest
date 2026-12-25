@@ -40,6 +40,26 @@ test('admin can update settings and the new name reflects everywhere', function 
     $this->get('/login')->assertOk()->assertSee('FreshHarvest Main Branch');
 });
 
+test('settings page shows design 5 minimal rows with every real field', function () {
+    $admin = settingsAdmin();
+
+    $response = $this->actingAs($admin)->get('/admin/settings')->assertOk()
+        ->assertSee('data-settings-design5', false)
+        ->assertSee('Shop Profile')
+        ->assertSee('Tax, Payment Methods, Printer & Backup')
+        ->assertSee('System Conventions')
+        ->assertSee('Save Settings')
+        ->assertDontSee('Database Backup & Restore')
+        ->assertDontSee('Download Backup');
+
+    foreach (['shop_name', 'shop_tagline', 'shop_phone', 'shop_email', 'shop_address',
+        'currency', 'invoice_prefix', 'receipt_footer', 'footer_text', 'logo',
+        'tax_enabled', 'tax_percent', 'pay_cash', 'pay_bank', 'pay_jazzcash',
+        'pay_easypaisa', 'printer_thermal_width'] as $field) {
+        $response->assertSee('name="'.$field.'"', false);
+    }
+});
+
 test('settings validation rejects a bad email and an empty name', function () {
     $admin = settingsAdmin();
 
