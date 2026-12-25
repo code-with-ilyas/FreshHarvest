@@ -19,7 +19,7 @@ test('guests are redirected from the dashboard to login', function () {
 });
 
 test('root is the public home page for guests and staff', function () {
-    $this->get('/')->assertOk()->assertSee('Staff Login');
+    $this->get('/')->assertOk()->assertSee('data-home-design5', false)->assertSee('>Login<', false);
 
     $this->actingAs(foundationUser('Cashier'))
         ->get('/')
