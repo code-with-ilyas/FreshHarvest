@@ -33,6 +33,8 @@
         .login-btn{margin-top:22px;width:100%;height:52px;border:0;border-radius:14px;background:linear-gradient(90deg,#C9962E,#E8B84B);color:#2B1607;font-size:17px;font-weight:800;cursor:pointer;white-space:nowrap}
         .login-btn:hover{filter:brightness(1.06)}
         .card-foot{margin-top:18px;text-align:center;font-size:13px;color:#E8C98A;white-space:nowrap}
+        .home-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;width:100%;justify-content:center;height:44px;border:1px solid rgba(201,150,46,.75);border-radius:12px;color:#FFF7E8;text-decoration:none;font-size:15px;font-weight:700;white-space:nowrap}
+        .home-link:hover{background:rgba(201,150,46,.16)}
         .status{margin-top:14px;background:rgba(201,150,46,.18);border:1px solid rgba(201,150,46,.5);border-radius:10px;padding:9px 12px;font-size:13px}
         .brand{position:absolute;right:56px;top:50%;transform:translateY(-50%);text-align:right;max-width:760px}
         .brand .mark{margin-left:auto;width:64px;height:64px;border-radius:50%;background:#C9962E;border:3px solid #E8C98A;color:#2B1607;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;overflow:hidden}
@@ -78,6 +80,8 @@
             </div>
             <button type="submit" class="login-btn">Login &rarr;</button>
         </form>
+
+        <a href="{{ route('home') }}" class="home-link">&larr; Homepage</a>
 
         <p class="card-foot">
             @if (\App\Models\Setting::get('shop_phone')){{ \App\Models\Setting::get('shop_phone') }} &bull; @endif Fresh &amp; Pure
