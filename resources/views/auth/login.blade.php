@@ -1,66 +1,111 @@
-<x-guest-layout>
-    <div class="text-center lg:text-left">
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-extrabold uppercase tracking-widest text-brand-700 ring-1 ring-brand-100">
-            <i data-lucide="leaf" class="h-3.5 w-3.5"></i> Welcome back
-        </span>
-        <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-navy-950">Staff Sign In</h2>
-        <p class="mt-1.5 text-sm text-slate-500">Use the account created for you by the administrator.</p>
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{{ \App\Models\Setting::shopName() }} — Login</title>
+    <link rel="icon" href="{{ \App\Models\Setting::logoUrl() ?? asset('favicon.svg') }}">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800&display=swap" rel="stylesheet">
+    <style>
+        *{box-sizing:border-box;margin:0;padding:0}
+        html,body{height:100dvh;overflow:hidden}
+        body{font-family:Figtree,ui-sans-serif,system-ui,sans-serif;color:#FFF7E8}
+        .dry-login-design2{position:relative;height:100dvh;overflow:hidden;background:#2B1607 url('{{ \App\Support\DryFruitPhotos::url('pista') }}') center/cover no-repeat}
+        .dry-login-design2::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,22,7,.55),rgba(43,22,7,.08) 45%,rgba(43,22,7,.62))}
+        .login-card{position:absolute;left:80px;top:50%;transform:translateY(-50%);width:400px;max-width:calc(100vw - 32px);background:rgba(43,22,7,.92);border:1px solid #C9962E;border-radius:24px;padding:36px 38px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+        .login-card h1{font-size:32px;font-weight:800;white-space:nowrap}
+        .login-card .sub{margin-top:6px;font-size:12.5px;color:#E8C98A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .field{margin-top:20px}
+        .field label{display:block;font-size:14px;font-weight:700;margin-bottom:7px}
+        .field input{width:100%;height:48px;border-radius:12px;border:1px solid rgba(201,150,46,.65);background:rgba(255,247,232,.08);color:#FFF7E8;padding:0 14px;font-size:15px;outline:none}
+        .field input:focus{border-color:#E8B84B;box-shadow:0 0 0 3px rgba(201,150,46,.3)}
+        .field input::placeholder{color:rgba(255,247,232,.55)}
+        .pass-wrap{position:relative}
+        .pass-wrap button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#E8C98A;cursor:pointer;font-size:12px;font-weight:700;padding:6px}
+        .error{margin-top:6px;font-size:13px;color:#FCA5A5}
+        .row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font-size:14px;white-space:nowrap}
+        .row label{display:flex;align-items:center;gap:7px;font-weight:600;cursor:pointer}
+        .row input{accent-color:#C9962E;width:16px;height:16px}
+        .row a{color:#FFF7E8;text-decoration:none}
+        .row a:hover{text-decoration:underline}
+        .login-btn{margin-top:22px;width:100%;height:52px;border:0;border-radius:14px;background:linear-gradient(90deg,#C9962E,#E8B84B);color:#2B1607;font-size:17px;font-weight:800;cursor:pointer;white-space:nowrap}
+        .login-btn:hover{filter:brightness(1.06)}
+        .card-foot{margin-top:18px;text-align:center;font-size:13px;color:#E8C98A;white-space:nowrap}
+        .status{margin-top:14px;background:rgba(201,150,46,.18);border:1px solid rgba(201,150,46,.5);border-radius:10px;padding:9px 12px;font-size:13px}
+        .brand{position:absolute;right:56px;top:50%;transform:translateY(-50%);text-align:right;max-width:760px}
+        .brand .mark{margin-left:auto;width:64px;height:64px;border-radius:50%;background:#C9962E;border:3px solid #E8C98A;color:#2B1607;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;overflow:hidden}
+        .brand .mark img{width:100%;height:100%;object-fit:cover}
+        .brand h2{margin-top:14px;font-size:33px;font-weight:800;line-height:1.05;text-shadow:0 3px 14px rgba(0,0,0,.55);white-space:nowrap}
+        .brand p{margin-top:8px;font-size:17px;color:#F3D9A4;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+        .chips{margin-top:18px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:nowrap}
+        .chips span{background:rgba(43,22,7,.88);border:1px solid #C9962E;color:#F3D9A4;border-radius:999px;padding:7px 18px;font-size:14px;font-weight:700;white-space:nowrap}
+        @media (max-width:1023px){.brand{display:none}.login-card{left:50%;transform:translate(-50%,-50%)}}
+        @media (max-width:480px){.login-card{padding:28px 24px}.login-card h1{font-size:27px}}
+    </style>
+</head>
+<body>
+<div class="dry-login-design2">
+    <div class="login-card">
+        <h1>Welcome Back</h1>
+        <p class="sub">Login karen — {{ \App\Models\Setting::shopName() }}</p>
+
+        @if (session('status'))
+            <div class="status">{{ session('status') }}</div>
+        @endif
+
+        <form method="POST" action="{{ route('login') }}">
+            @csrf
+            <div class="field">
+                <label for="email">Email</label>
+                <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username">
+                @error('email')<p class="error">{{ $message }}</p>@enderror
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <div class="pass-wrap">
+                    <input id="password" type="password" name="password" required autocomplete="current-password">
+                    <button type="button" id="toggle-password" aria-label="Show password">Show</button>
+                </div>
+                @error('password')<p class="error">{{ $message }}</p>@enderror
+            </div>
+            <div class="row">
+                <label for="remember_me"><input id="remember_me" type="checkbox" name="remember"> Remember me</label>
+                @if (Route::has('password.request'))
+                    <a href="{{ route('password.request') }}">Forgot password?</a>
+                @endif
+            </div>
+            <button type="submit" class="login-btn">Login &rarr;</button>
+        </form>
+
+        <p class="card-foot">
+            @if (\App\Models\Setting::get('shop_phone')){{ \App\Models\Setting::get('shop_phone') }} &bull; @endif Fresh &amp; Pure
+        </p>
     </div>
 
-    <x-auth-session-status class="mt-4" :status="session('status')" />
-
-    <form method="POST" action="{{ route('login') }}" class="mt-7" x-data="{ showPassword: false }">
-        @csrf
-
-        <div>
-            <x-input-label for="email" :value="__('Email')" class="font-bold text-slate-700" />
-            <div class="relative mt-1.5">
-                <i data-lucide="mail" class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"></i>
-                <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username"
-                       placeholder="you@freshharvest.local"
-                       class="block w-full rounded-2xl border-slate-200 bg-slate-50/70 py-3.5 pl-12 pr-4 text-base font-medium text-slate-800 shadow-inner transition placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/15">
-            </div>
-            <x-input-error :messages="$errors->get('email')" class="mt-2 text-sm" />
-        </div>
-
-        <div class="mt-5">
-            <x-input-label for="password" :value="__('Password')" class="font-bold text-slate-700" />
-            <div class="relative mt-1.5">
-                <i data-lucide="lock" class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"></i>
-                <input id="password" :type="showPassword ? 'text' : 'password'" name="password" required autocomplete="current-password"
-                       placeholder="••••••••"
-                       class="block w-full rounded-2xl border-slate-200 bg-slate-50/70 py-3.5 pl-12 pr-12 text-base font-medium text-slate-800 shadow-inner transition placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/15">
-                <button type="button" @click="showPassword = !showPassword" tabindex="-1"
-                        class="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 transition hover:bg-brand-50 hover:text-brand-700"
-                        :aria-label="showPassword ? 'Hide password' : 'Show password'">
-                    <i data-lucide="eye" class="h-5 w-5" x-show="!showPassword"></i>
-                    <i data-lucide="eye-off" class="h-5 w-5" x-show="showPassword" x-cloak></i>
-                </button>
-            </div>
-            <x-input-error :messages="$errors->get('password')" class="mt-2 text-sm" />
-        </div>
-
-        <div class="mt-5 flex items-center justify-between gap-3">
-            <label for="remember_me" class="inline-flex cursor-pointer items-center">
-                <input id="remember_me" type="checkbox" class="h-4.5 w-4.5 rounded-md border-slate-300 text-brand-600 shadow-sm focus:ring-brand-500" name="remember">
-                <span class="ms-2 text-sm font-medium text-slate-600">{{ __('Remember me') }}</span>
-            </label>
-
-            @if (Route::has('password.request'))
-                <a class="text-sm font-bold text-brand-700 transition hover:text-brand-800 hover:underline hover:underline-offset-4" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
-            @endif
-        </div>
-
-        <button type="submit"
-                class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-brand-600 via-brand-700 to-navy-800 px-6 py-4 text-base font-extrabold text-white shadow-xl shadow-brand-600/30 transition duration-300 hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-brand-600/40 focus:outline-none focus:ring-4 focus:ring-brand-500/30 active:translate-y-0">
-            <i data-lucide="log-in" class="h-5 w-5"></i> {{ __('Log in') }}
-        </button>
-
-        <p class="mt-5 flex items-center justify-center gap-1.5 text-center text-xs font-medium text-slate-400">
-            <i data-lucide="shield-check" class="h-4 w-4 text-brand-500"></i>
-            Secure staff access · No public registration
-        </p>
-    </form>
-</x-guest-layout>
+    <div class="brand">
+        <a href="{{ route('home') }}" style="text-decoration:none;color:inherit">
+            <span class="mark">
+                @if (\App\Models\Setting::logoUrl())
+                    <img src="{{ \App\Models\Setting::logoUrl() }}" alt="">
+                @else
+                    {{ mb_substr(\App\Models\Setting::shopName(), 0, 1) }}
+                @endif
+            </span>
+            <h2>{{ \App\Models\Setting::shopName() }}</h2>
+            <p>{{ \App\Models\Setting::tagline() }}</p>
+        </a>
+        <div class="chips"><span>Kaju</span><span>Pista</span><span>Badam</span><span>Khajoor</span></div>
+    </div>
+</div>
+<script>
+    document.getElementById('toggle-password').addEventListener('click', function () {
+        var input = document.getElementById('password');
+        var show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        this.textContent = show ? 'Hide' : 'Show';
+    });
+</script>
+</body>
+</html>
