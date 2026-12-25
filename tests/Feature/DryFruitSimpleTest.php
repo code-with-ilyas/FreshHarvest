@@ -22,18 +22,19 @@ function drySale($date, float $total, array $lines): Sale {
 test('sidebar is slim with backup and no extra modules', function () {
     $admin = dryAdmin();
     $html = $this->actingAs($admin)->get('/dashboard')->assertOk()->getContent();
-    foreach (['POS Sale','Sales','Categories','Products','Customers','Expenses','Employees','Users','Reports','Settings','Homepage'] as $label) {
+    foreach (['POS Sale','Sales','Categories','Products','Customers','Expenses','Employees','Users','Reports','Settings'] as $label) {
         expect($html)->toContain($label);
     }
-    // Sidebar links tarteeb se: POS Sale Homepage ke foran baad.
+    // Sidebar links tarteeb se: Dashboard ke foran baad POS Sale (Homepage sidebar se removed).
     preg_match('/<nav[^>]*>(.*?)<\/nav>/s', $html, $navMatch);
     $positions = [];
-    foreach (['Dashboard','Homepage','POS Sale','Sales','Categories','Products','Customers','Expenses','Employees','Users','Reports','Settings'] as $label) {
+    foreach (['Dashboard','POS Sale','Sales','Categories','Products','Customers','Expenses','Employees','Users','Reports','Settings'] as $label) {
         $positions[] = strpos($navMatch[1], $label);
     }
     $sorted = $positions;
     sort($sorted);
     expect($positions)->toBe($sorted)->and($positions)->not->toContain(false);
+    expect($navMatch[1])->not->toContain('Homepage');
     foreach (['>Suppliers<','>Purchases<','>Inventory<','>Wastage<','>Cashbook<','>Activity Log<','>Backup<'] as $label) {
         expect($html)->not->toContain($label);
     }
@@ -166,7 +167,7 @@ test('sidebar design 1 classic dark brown exact order and footer design 2', func
         ->toContain('h-[100dvh]')
         ->toContain('data-sidebar-footer');
 
-    $labels = ['Dashboard', 'Homepage', 'POS Sale', 'Sales', 'Categories', 'Products', 'Customers', 'Expenses', 'Employees', 'Users', 'Reports', 'Settings'];
+    $labels = ['Dashboard', 'POS Sale', 'Sales', 'Categories', 'Products', 'Customers', 'Expenses', 'Employees', 'Users', 'Reports', 'Settings'];
     $positions = array_map(fn ($label) => strpos($html, "\n                            {$label}") ?: strpos($html, $label), $labels);
     $sorted = $positions;
     sort($sorted);

@@ -39,11 +39,6 @@
                             Dashboard
                         </a>
                     @endcan
-                    <a href="{{ route('home') }}"
-                       class="flex h-10 items-center gap-3 px-3 rounded-xl whitespace-nowrap leading-none text-[#F3E3C2] hover:bg-white/5 hover:text-white">
-                        <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 11.5L12 4l9 7.5M5.5 10v9.5h13V10M9.5 19.5v-5h5v5"/></svg>
-                        Homepage
-                    </a>
 
                     @can('sales.create')
                         <a href="{{ route('admin.pos.index') }}"
@@ -168,31 +163,99 @@
                             @endisset
                         </div>
 
-                        <div class="relative" x-data="{ open: false }">
+                        {{-- Top-right profile dropdown — Design 1 Classic White --}}
+                        <div class="relative shrink-0" x-data="{ open: false }" data-dropdown-design1>
+                            @php
+                                $dropdownRole = auth()->user()->getRoleNames()->first() ?? 'Staff';
+                                $dropdownPhone = auth()->user()->phone ?: \App\Models\Setting::get('shop_phone');
+                            @endphp
                             <button type="button" @click="open = !open" @click.outside="open = false"
-                                    class="flex items-center gap-2.5 rounded-full pl-1 pr-3 py-1 hover:bg-slate-100">
-                                <x-user-avatar :user="auth()->user()" class="h-9 w-9 text-sm" />
-                                <span class="hidden sm:block text-left leading-tight">
-                                    <span class="block text-sm font-semibold text-slate-800 truncate max-w-[10rem]">{{ auth()->user()->name }}</span>
-                                    <span class="block text-xs text-slate-500">{{ auth()->user()->getRoleNames()->first() ?? 'Staff' }}</span>
+                                    class="flex items-center gap-2.5 rounded-full bg-[#FBF3E4] py-1 pl-1 pr-3 ring-1 ring-[#EAD09E] transition hover:bg-[#F7EBCB]"
+                                    aria-haspopup="true" :aria-expanded="open">
+                                <span class="relative shrink-0">
+                                    <x-user-avatar :user="auth()->user()" class="h-9 w-9 text-sm" />
+                                    <span class="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white" aria-hidden="true"></span>
                                 </span>
-                                <svg class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                                <span class="hidden text-left leading-tight sm:block">
+                                    <span class="block max-w-[10rem] truncate whitespace-nowrap text-sm font-bold text-[#2B1607]">{{ auth()->user()->name }}</span>
+                                    <span class="block whitespace-nowrap text-xs text-[#8A5A17]">{{ $dropdownRole }} &bull; Online</span>
+                                </span>
+                                <svg class="h-4 w-4 shrink-0 text-[#8A5A17]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                             </button>
-                            <div x-show="open" x-cloak x-transition class="absolute right-0 mt-2 w-60 rounded-xl bg-white shadow-lg ring-1 ring-slate-200 py-1.5 z-30">
-                                <div class="flex items-center gap-3 px-4 py-3 border-b border-slate-100">
-                                    <x-user-avatar :user="auth()->user()" class="h-10 w-10 text-sm" />
+                            <div x-show="open" x-cloak x-transition
+                                 class="absolute right-0 z-30 mt-2.5 w-[320px] max-w-[calc(100vw-2rem)] rounded-3xl bg-white p-2.5 shadow-2xl shadow-[#2B1607]/20 ring-1 ring-[#EAD09E]">
+                                <div class="flex items-center gap-3 px-2.5 pb-3 pt-2">
+                                    <span class="relative shrink-0">
+                                        <x-user-avatar :user="auth()->user()" class="h-11 w-11 text-base" />
+                                        <span class="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-emerald-500 ring-2 ring-white" aria-hidden="true"></span>
+                                    </span>
                                     <span class="min-w-0 leading-tight">
-                                        <span class="block text-sm font-semibold text-slate-800 truncate">{{ auth()->user()->name }}</span>
-                                        <span class="block text-xs text-slate-500 truncate">{{ auth()->user()->email }}</span>
+                                        <span class="block truncate whitespace-nowrap font-extrabold text-[#2B1607]">{{ auth()->user()->name }}</span>
+                                        <span class="mt-0.5 block truncate whitespace-nowrap text-xs text-slate-500">
+                                            {{ $dropdownRole }}@if ($dropdownPhone) &bull; {{ $dropdownPhone }}@endif &bull; Online
+                                        </span>
                                     </span>
                                 </div>
-                                <a href="{{ route('dashboard') }}" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">Dashboard</a>
-                                <a href="{{ route('home') }}" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">Homepage</a>
-                                <a href="{{ route('profile.edit') }}" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">Profile</a>
-                                <form method="POST" action="{{ route('logout') }}">
-                                    @csrf
-                                    <button type="submit" class="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">Log Out</button>
-                                </form>
+                                <div class="border-t border-[#F5E6C8] pt-1.5">
+                                    <a href="{{ route('profile.edit') }}" data-dropdown-link="profile"
+                                       class="flex items-center gap-3 rounded-2xl px-2.5 py-2.5 text-sm font-bold text-[#2B1607] transition hover:bg-[#FBF3E4]">
+                                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FBF3E4] text-[#A9781F]">
+                                            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                                        </span>
+                                        <span class="flex-1 whitespace-nowrap">My Profile</span>
+                                        <svg class="h-4 w-4 shrink-0 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg>
+                                    </a>
+                                    @can('settings.view')
+                                        <a href="{{ route('admin.settings.edit') }}" data-dropdown-link="settings"
+                                           class="flex items-center gap-3 rounded-2xl px-2.5 py-2.5 text-sm font-bold text-[#2B1607] transition hover:bg-[#FBF3E4]">
+                                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FBF3E4] text-[#A9781F]">
+                                                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M10.3 4.3a1.7 1.7 0 013.4 0 1.7 1.7 0 002.9 1.2 1.7 1.7 0 012.9 1.7 1.7 1.7 0 002.1 2.1 1.7 1.7 0 010 3.4 1.7 1.7 0 00-1.2 2.9 1.7 1.7 0 01-2.9 2.9 1.7 1.7 0 00-2.9 1.2 1.7 1.7 0 01-3.4 0 1.7 1.7 0 00-2.9-1.2 1.7 1.7 0 01-2.9-2.9 1.7 1.7 0 00-1.2-2.9 1.7 1.7 0 010-3.4 1.7 1.7 0 002.1-2.1 1.7 1.7 0 012.9-1.7 1.7 1.7 0 002.9-1.2z"/><circle cx="12" cy="12" r="3"/></svg>
+                                            </span>
+                                            <span class="flex-1 whitespace-nowrap">Settings</span>
+                                            <svg class="h-4 w-4 shrink-0 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg>
+                                        </a>
+                                    @endcan
+                                    <a href="{{ route('home') }}" data-dropdown-link="homepage"
+                                       class="flex items-center gap-3 rounded-2xl px-2.5 py-2.5 text-sm font-bold text-[#2B1607] transition hover:bg-[#FBF3E4]">
+                                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FBF3E4] text-[#A9781F]">
+                                            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 11.5L12 4l9 7.5M5.5 10v9.5h13V10M9.5 19.5v-5h5v5"/></svg>
+                                        </span>
+                                        <span class="flex-1 whitespace-nowrap">Homepage</span>
+                                        <svg class="h-4 w-4 shrink-0 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg>
+                                    </a>
+                                    @can('dashboard.view')
+                                        <a href="{{ route('dashboard') }}" data-dropdown-link="dashboard"
+                                           class="flex items-center gap-3 rounded-2xl px-2.5 py-2.5 text-sm font-bold text-[#2B1607] transition hover:bg-[#FBF3E4]">
+                                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FBF3E4] text-[#A9781F]">
+                                                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10-3a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1h-4a1 1 0 01-1-1v-7z"/></svg>
+                                            </span>
+                                            <span class="flex-1 whitespace-nowrap">Dashboard</span>
+                                            <svg class="h-4 w-4 shrink-0 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg>
+                                        </a>
+                                    @endcan
+                                    @can('sales.create')
+                                        <a href="{{ route('admin.pos.index') }}" data-dropdown-link="pos"
+                                           class="flex items-center gap-3 rounded-2xl px-2.5 py-2.5 text-sm font-bold text-[#2B1607] transition hover:bg-[#FBF3E4]">
+                                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FBF3E4] text-[#A9781F]">
+                                                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9l1.5-5h15L21 9M3 9h18M3 9v10a1 1 0 001 1h16a1 1 0 001-1V9M9 13h6"/></svg>
+                                            </span>
+                                            <span class="flex-1 whitespace-nowrap">POS Sale</span>
+                                            <svg class="h-4 w-4 shrink-0 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg>
+                                        </a>
+                                    @endcan
+                                </div>
+                                <div class="mt-1.5 border-t border-[#F5E6C8] pt-1.5">
+                                    <form method="POST" action="{{ route('logout') }}">
+                                        @csrf
+                                        <button type="submit" data-dropdown-link="logout"
+                                                class="flex w-full items-center gap-3 rounded-2xl px-2.5 py-2.5 text-left text-sm font-bold text-red-600 transition hover:bg-red-50">
+                                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600">
+                                                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v8m6.3-5.3a8 8 0 11-12.6 0"/></svg>
+                                            </span>
+                                            <span class="flex-1 whitespace-nowrap">Logout</span>
+                                        </button>
+                                    </form>
+                                </div>
                             </div>
                         </div>
                     </div>
