@@ -46,7 +46,10 @@ test('login page loads with redesigned form', function () {
         ->assertSee('data:image/jpeg;base64,', false)
         ->assertSee('Kaju')
         ->assertSee('Remember me')
-        ->assertSee('Forgot password?');
+        ->assertSee('Forgot password?')
+        ->assertSee('Homepage')
+        ->assertSee('home-link', false)
+        ->assertSee(route('home'));
 });
 
 test('home page shows local dry fruit images and dashboard links back to homepage', function () {
