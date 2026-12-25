@@ -40,9 +40,13 @@ test('authenticated user sees dashboard link on home page', function () {
 test('login page loads with redesigned form', function () {
     $this->get('/login')
         ->assertOk()
-        ->assertSee('Staff Sign In')
+        ->assertSee('Welcome Back')
+        ->assertSee('dry-login-design2', false)
+        ->assertSee('overflow:hidden', false)
+        ->assertSee('data:image/jpeg;base64,', false)
+        ->assertSee('Kaju')
         ->assertSee('Remember me')
-        ->assertSee('Forgot your password?');
+        ->assertSee('Forgot password?');
 });
 
 test('home page shows local dry fruit images and dashboard links back to homepage', function () {
