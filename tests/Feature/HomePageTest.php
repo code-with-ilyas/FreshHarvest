@@ -47,8 +47,10 @@ test('login page loads with redesigned form', function () {
         ->assertSee('Kaju')
         ->assertSee('Remember me')
         ->assertSee('Forgot password?')
-        ->assertSee('Homepage')
-        ->assertSee('home-link', false)
+        ->assertSee('home-icon', false)
+        ->assertSee('aria-label="Homepage"', false)
+        ->assertDontSee('Login karen')
+        ->assertDontSee('home-link', false)
         ->assertSee(route('home'));
 });
 
