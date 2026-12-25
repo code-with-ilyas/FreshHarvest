@@ -18,7 +18,12 @@ test('profile page shows role badge, phone and photo upload', function () {
         ->assertSee('Manager')
         ->assertSee('0300-1112223')
         ->assertSee('Profile Photo')
-        ->assertSee($user->initials());
+        ->assertSee($user->initials())
+        ->assertSee('data-profile-design5', false)
+        ->assertSee('Personal Information')
+        ->assertSee('Change Password')
+        ->assertSee('Save Changes')
+        ->assertSee('Change Photo');
 });
 
 test('first photo upload works, shows in top bar, replace and remove work', function () {
