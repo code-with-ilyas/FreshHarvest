@@ -7,7 +7,12 @@ use Illuminate\Support\Facades\Notification;
 test('reset password link screen can be rendered', function () {
     $response = $this->get('/forgot-password');
 
-    $response->assertStatus(200);
+    $response->assertStatus(200)
+        ->assertSee('dry-forgot-design2', false)
+        ->assertSee('Forgot Password')
+        ->assertSee('Send Reset Link')
+        ->assertSee('Back to Login')
+        ->assertDontSee('placeholder=', false);
 });
 
 test('reset password link can be requested', function () {
